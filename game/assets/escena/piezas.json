@@ -1,0 +1,454 @@
+{
+ "aviso_rojo_parpadea": {
+  "origen": "aviso_rojo",
+  "fondo": "f_consola",
+  "quien": "aviso_rojo",
+  "pose": "parpadea",
+  "x": 0.25,
+  "y": 0.42,
+  "w": 156,
+  "h": 41,
+  "planos": [
+   "e05p07",
+   "e05p10"
+  ]
+ },
+ "carnet_mano_boca_abajo": {
+  "origen": "carnet_boca_abajo",
+  "fondo": "f_lector",
+  "quien": "carnet_mano",
+  "pose": "boca abajo",
+  "x": 0.64,
+  "y": 1.0,
+  "w": 346,
+  "h": 157,
+  "planos": [
+   "e01p03"
+  ]
+ },
+ "carnet_mano_del_derecho": {
+  "origen": "carnet_derecho",
+  "fondo": "f_lector",
+  "quien": "carnet_mano",
+  "pose": "del derecho",
+  "x": 0.64,
+  "y": 1.0,
+  "w": 346,
+  "h": 157,
+  "planos": [
+   "e01p03"
+  ]
+ },
+ "estudiante_anda_de_espaldas_impermeable_0": {
+  "origen": "estudiante_anda_a",
+  "fondo": "f_adarve",
+  "quien": "estudiante",
+  "pose": "anda de espaldas, impermeable",
+  "x": 0.46,
+  "y": 0.9,
+  "w": 48,
+  "h": 92,
+  "planos": [
+   "e01p02"
+  ]
+ },
+ "estudiante_anda_de_espaldas_impermeable_1": {
+  "origen": "estudiante_anda_b",
+  "fondo": "f_adarve",
+  "quien": "estudiante",
+  "pose": "anda de espaldas, impermeable",
+  "x": 0.46,
+  "y": 0.9,
+  "w": 48,
+  "h": 92,
+  "planos": [
+   "e01p02"
+  ]
+ },
+ "estudiante_de_pie_brazos_arriba": {
+  "origen": "estudiante_brazos_arriba",
+  "fondo": "f_control_noche",
+  "quien": "estudiante",
+  "pose": "de pie, brazos arriba",
+  "x": 0.45,
+  "y": 0.92,
+  "w": 232,
+  "h": 148,
+  "planos": [
+   "e05p04"
+  ]
+ },
+ "estudiante_de_pie_mira_arriba": {
+  "origen": "estudiante_mira_arriba",
+  "fondo": "f_caverna",
+  "quien": "estudiante",
+  "pose": "de pie, mira arriba",
+  "x": 0.55,
+  "y": 0.95,
+  "w": 156,
+  "h": 70,
+  "planos": [
+   "e03p01"
+  ]
+ },
+ "estudiante_sentado_de_espaldas_movil_en_la_oreja": {
+  "origen": "estudiante_movil_oreja",
+  "fondo": "f_control_noche",
+  "quien": "estudiante",
+  "pose": "sentado de espaldas, móvil en la oreja",
+  "x": 0.45,
+  "y": 0.92,
+  "w": 124,
+  "h": 167,
+  "planos": [
+   "e05p02"
+  ]
+ },
+ "estudiante_de_pie_movil_en_alto": {
+  "origen": "estudiante_selfi",
+  "fondo": "f_control_noche",
+  "quien": "estudiante",
+  "pose": "de pie, móvil en alto",
+  "x": 0.45,
+  "y": 0.92,
+  "w": 228,
+  "h": 147,
+  "planos": [
+   "e05p04"
+  ]
+ },
+ "estudiante_sentado_de_espaldas": {
+  "origen": "estudiante_sentado_espaldas",
+  "fondo": "f_control_noche",
+  "quien": "estudiante",
+  "pose": "sentado de espaldas",
+  "x": 0.45,
+  "y": 0.92,
+  "w": 124,
+  "h": 167,
+  "planos": [
+   "e05p01"
+  ]
+ },
+ "estudiante_sentado_de_perfil_empapado": {
+  "origen": "estudiante_sentado_perfil",
+  "fondo": "f_despacho",
+  "quien": "estudiante",
+  "pose": "sentado de perfil, empapado",
+  "x": 0.72,
+  "y": 0.84,
+  "w": 124,
+  "h": 194,
+  "planos": [
+   "e02p01",
+   "e02p02",
+   "e02p05"
+  ]
+ },
+ "hoja_seguro_con_la_mano_de_varela": {
+  "origen": "hoja_seguro",
+  "fondo": "f_contrato",
+  "quien": "hoja_seguro",
+  "pose": "con la mano de Varela",
+  "x": 0.46,
+  "y": 0.9333,
+  "w": 442,
+  "h": 162,
+  "planos": [
+   "e02p03",
+   "e02p04"
+  ]
+ },
+ "led_interfono_parpadea": {
+  "origen": "led_interfono",
+  "fondo": "f_lector",
+  "quien": "led_interfono",
+  "pose": "parpadea",
+  "x": 0.47,
+  "y": 0.6333,
+  "w": 406,
+  "h": 171,
+  "planos": [
+   "e01p03"
+  ]
+ },
+ "luz_roja_encendida": {
+  "origen": "luz_roja",
+  "fondo": "f_lector",
+  "quien": "luz_roja",
+  "pose": "encendida",
+  "x": 0.47,
+  "y": 0.537,
+  "w": 406,
+  "h": 145,
+  "planos": [
+   "e01p03"
+  ]
+ },
+ "luz_verde_encendida": {
+  "origen": "luz_verde",
+  "fondo": "f_lector",
+  "quien": "luz_verde",
+  "pose": "encendida",
+  "x": 0.47,
+  "y": 0.5444,
+  "w": 406,
+  "h": 147,
+  "planos": [
+   "e01p03"
+  ]
+ },
+ "mano_estudiante_sobre_el_boton_tiembla": {
+  "origen": "mano_boton",
+  "fondo": "f_consola",
+  "quien": "mano_estudiante",
+  "pose": "sobre el botón, tiembla",
+  "x": 0.5,
+  "y": 1.0,
+  "w": 128,
+  "h": 124,
+  "planos": [
+   "e05p08",
+   "e05p10"
+  ]
+ },
+ "mano_estudiante_abierta_se_acerca": {
+  "origen": "mano_caja",
+  "fondo": "f_caja",
+  "quien": "mano_estudiante",
+  "pose": "abierta, se acerca",
+  "x": 0.52,
+  "y": 1.0,
+  "w": 474,
+  "h": 160,
+  "planos": [
+   "e03p02"
+  ]
+ },
+ "souto_plano_medio_dedo_arriba": {
+  "origen": "souto_dedo_arriba",
+  "fondo": "f_caverna_cerca",
+  "quien": "souto",
+  "pose": "plano medio, dedo arriba",
+  "x": 0.5,
+  "y": 1.0,
+  "w": 326,
+  "h": 240,
+  "planos": [
+   "e03p03"
+  ]
+ },
+ "souto_busto_en_pijama": {
+  "origen": "souto_pijama",
+  "fondo": "f_llamada",
+  "quien": "souto",
+  "pose": "busto en pijama",
+  "x": 0.27,
+  "y": 0.8,
+  "w": 192,
+  "h": 178,
+  "planos": [
+   "e07p01",
+   "e07p03",
+   "e07p04",
+   "e07p05",
+   "e07p06",
+   "e07p07"
+  ]
+ },
+ "souto_busto_en_pijama_cabeza_baja": {
+  "origen": "souto_pijama_cabeza_baja",
+  "fondo": "f_llamada",
+  "quien": "souto",
+  "pose": "busto en pijama, cabeza baja",
+  "x": 0.27,
+  "y": 0.8,
+  "w": 192,
+  "h": 178,
+  "planos": [
+   "e07p08",
+   "e07p09"
+  ]
+ },
+ "souto_busto_en_pijama_mira_a_camara": {
+  "origen": "souto_pijama_mira",
+  "fondo": "f_llamada",
+  "quien": "souto",
+  "pose": "busto en pijama, mira a cámara",
+  "x": 0.27,
+  "y": 0.8,
+  "w": 192,
+  "h": 178,
+  "planos": [
+   "e07p07",
+   "e07p08",
+   "e07p09"
+  ]
+ },
+ "souto_de_pie_en_pijama_mira_la_pantalla": {
+  "origen": "souto_pijama_pantalla",
+  "fondo": "f_jefes",
+  "quien": "souto",
+  "pose": "de pie en pijama, mira la pantalla",
+  "x": 0.66,
+  "y": 0.95,
+  "w": 134,
+  "h": 159,
+  "planos": [
+   "e08p02"
+  ]
+ },
+ "souto_de_pie_senala_arriba": {
+  "origen": "souto_senala_arriba",
+  "fondo": "f_caverna",
+  "quien": "souto",
+  "pose": "de pie, señala arriba",
+  "x": 0.4,
+  "y": 0.95,
+  "w": 178,
+  "h": 83,
+  "planos": [
+   "e03p01"
+  ]
+ },
+ "taza_cerca": {
+  "origen": "taza_consola",
+  "fondo": "f_consola",
+  "quien": "taza",
+  "pose": "tiembla de cerca",
+  "x": 0.2859,
+  "y": 0.7178,
+  "w": 260,
+  "h": 32,
+  "planos": [
+   "e05p07",
+   "e05p10"
+  ]
+ },
+ "taza": {
+  "origen": "taza_noche",
+  "fondo": "f_control_noche",
+  "quien": "taza",
+  "pose": "tiembla",
+  "x": 0.63,
+  "y": 0.7,
+  "w": 126,
+  "h": 29,
+  "planos": [
+   "e05p01",
+   "e05p02",
+   "e05p04"
+  ]
+ },
+ "varela_busto_conduciendo": {
+  "origen": "varela_conduce",
+  "fondo": "f_llamada",
+  "quien": "varela",
+  "pose": "busto conduciendo",
+  "x": 0.73,
+  "y": 0.8,
+  "w": 124,
+  "h": 143,
+  "planos": [
+   "e07p01",
+   "e07p03",
+   "e07p04",
+   "e07p05",
+   "e07p06",
+   "e07p07"
+  ]
+ },
+ "varela_busto_conduciendo_mira_a_camara": {
+  "origen": "varela_conduce_mira",
+  "fondo": "f_llamada",
+  "quien": "varela",
+  "pose": "busto conduciendo, mira a cámara",
+  "x": 0.73,
+  "y": 0.8,
+  "w": 124,
+  "h": 143,
+  "planos": [
+   "e07p07",
+   "e07p08",
+   "e07p09"
+  ]
+ },
+ "varela_inclinada_dedo_en_el_papel": {
+  "origen": "varela_inclinada",
+  "fondo": "f_despacho",
+  "quien": "varela",
+  "pose": "inclinada, dedo en el papel",
+  "x": 0.3,
+  "y": 0.8,
+  "w": 178,
+  "h": 191,
+  "planos": [
+   "e02p02"
+  ]
+ },
+ "varela_lee_el_carnet": {
+  "origen": "varela_lee_carnet",
+  "fondo": "f_despacho",
+  "quien": "varela",
+  "pose": "lee el carnet",
+  "x": 0.3,
+  "y": 0.8,
+  "w": 144,
+  "h": 194,
+  "planos": [
+   "e02p05"
+  ]
+ },
+ "varela_sentada_tras_la_mesa": {
+  "origen": "varela_sentada",
+  "fondo": "f_despacho",
+  "quien": "varela",
+  "pose": "sentada tras la mesa",
+  "x": 0.3,
+  "y": 0.8,
+  "w": 144,
+  "h": 193,
+  "planos": [
+   "e02p01"
+  ]
+ },
+ "varela_al_telefono_tapa_el_auricular": {
+  "origen": "varela_tapa_auricular",
+  "fondo": "f_jefes",
+  "quien": "varela",
+  "pose": "al teléfono, tapa el auricular",
+  "x": 0.34,
+  "y": 0.9704,
+  "w": 152,
+  "h": 172,
+  "planos": [
+   "e08p02"
+  ]
+ },
+ "varela_de_pie_al_telefono": {
+  "origen": "varela_telefono",
+  "fondo": "f_jefes",
+  "quien": "varela",
+  "pose": "de pie al teléfono",
+  "x": 0.34,
+  "y": 0.9704,
+  "w": 152,
+  "h": 172,
+  "planos": [
+   "e08p02"
+  ]
+ },
+ "varela_de_pie_en_la_ventana_de_espaldas": {
+  "origen": "varela_ventana",
+  "fondo": "f_despacho",
+  "quien": "varela",
+  "pose": "de pie en la ventana, de espaldas",
+  "x": 0.252,
+  "y": 1.0478,
+  "w": 178,
+  "h": 189,
+  "planos": [
+   "e02p06"
+  ]
+ }
+}

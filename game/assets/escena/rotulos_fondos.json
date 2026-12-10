@@ -1,0 +1,100 @@
+{
+ "fondos": {
+  "f_despacho": [],
+  "f_control_noche": [],
+  "f_lector": [],
+  "f_adarve": [],
+  "f_contrato": [
+   {
+    "texto": "CONTRATO DE FORMACIÓN",
+    "color": "#28283c",
+    "alinea": "centro",
+    "x": 0.4935,
+    "y": 0.0956,
+    "w": 0.2787,
+    "h": 0.0357,
+    "giro": 2.9
+   }
+  ],
+  "f_caja": [
+   {
+    "texto": "PROTOTIPOS",
+    "color": "#f0bf2e",
+    "alinea": "centro",
+    "x": 0.4271,
+    "y": 0.6483,
+    "w": 0.2767,
+    "h": 0.0572,
+    "giro": 29.4
+   },
+   {
+    "texto": "NI SE TE OCURRA",
+    "color": "#1e1e2a",
+    "alinea": "centro",
+    "x": 0.5187,
+    "y": 0.3866,
+    "w": 0.1532,
+    "h": 0.0136,
+    "giro": 19.0
+   }
+  ],
+  "f_consola": [
+   {
+    "texto": "SOLDADURA 12",
+    "color": "#9fe8ff",
+    "alinea": "centro",
+    "x": 0.1646,
+    "y": 0.3033,
+    "w": 0.1218,
+    "h": 0.0226,
+    "giro": -1.2
+   },
+   {
+    "texto": "DETECTOR",
+    "color": "#ff785a",
+    "alinea": "centro",
+    "x": 0.9817,
+    "y": 0.3185,
+    "w": 0.1042,
+    "h": 0.0252,
+    "giro": 2.1
+   },
+   {
+    "texto": "VOLCADO DEL HAZ",
+    "color": "#141418",
+    "alinea": "centro",
+    "x": 0.4942,
+    "y": 0.718,
+    "w": 0.108,
+    "h": 0.0075,
+    "giro": 2.0
+   }
+  ],
+  "f_llamada": [
+   {
+    "texto": "VIDEOLLAMADA",
+    "color": "#9fe8ff",
+    "alinea": "izquierda",
+    "x": 0.3129,
+    "y": 0.0537,
+    "w": 0.2313,
+    "h": 0.0407,
+    "giro": 0.0
+   }
+  ]
+ },
+ "piezas_fondo": {
+  "hoja_seguro": [
+   {
+    "texto": "SEGURO DE VIDA",
+    "color": "#282c46",
+    "alinea": "centro",
+    "x": 0.4717,
+    "y": 0.3947,
+    "w": 0.138,
+    "h": 0.0214,
+    "giro": 6.8
+   }
+  ]
+ }
+}
