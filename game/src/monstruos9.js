@@ -2,7 +2,7 @@
 // Todo lo de aquí se engancha con una línea por sitio en juego.js (paso, mata, efectoW, transforma, mundo) y en dibuja.js (monstruo y mundo).
 // Cada tipo nuevo lleva m9: true en TIPOS. Su paso, su dibujo, su muerte y lo que le hace la W viven en M9[tipo].
 // Los jefes se registran en JEFES9[id] = { entra(), reintento() } y niveles.js los llama desde entraJefe.
-// Modo de prueba: sacaEnte('jefeZ'), sacaEnte('bengala', 3). Física de cada uno en su ficha. Lo que es licencia se dice en RIGOR.
+// Física de cada uno en su ficha. Lo que es licencia se dice en RIGOR.
 globalThis.JEFES9 = globalThis.JEFES9 || {}; globalThis.NACE9 = globalThis.NACE9 || {};
 const M9 = {};
 const M9_GRIS = [0.6, 0.66, 0.75], M9_E = [0.35, 0.55, 1], M9_MU = [0.4, 0.95, 1], M9_TAU = [1, 0.55, 0.2], M9_ORO = [1, 0.82, 0.35];
@@ -15,7 +15,7 @@ const m9Lejos = (x, y) => [clamp(x, -LIM.x + 1, LIM.x - 1), clamp(y, LIM.y0 + 1,
 function m9Practica() { try { const UI = typeof window !== 'undefined' && window.COQ && window.COQ.ui; return !!(UI && UI.practica); } catch (e) { return false; } }
 function m9Radio(txt, quien, dur) {
   if (Array.isArray(txt)) txt = txt.join(' '); if (!txt || !String(txt).trim()) return;      /* Nunca una caja de radio vacía */
-  const UI = window.COQ && window.COQ.ui; if (!UI || !UI.t && UI.t !== 0) return; const r = { txt, t0: UI.t, dur: dur || 5.5, quien: quien || 'souto' };      /* UI vive dentro del cierre de principal.js, se coge por __coq */
+  const UI = window.COQ && window.COQ.ui; if (!UI || !UI.t && UI.t !== 0) return; const r = { txt, t0: UI.t, dur: dur || 5.5, quien: quien || 'souto' };      /* UI vive dentro del cierre de principal.js, se coge por window.COQ */
   if (UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur)) { UI.radioCola = (UI.radioCola || []).concat([r]).slice(-2); return; } UI.radio = r; SON.radio && SON.radio(); }
 // Un rayo de luz (fotón) que sale de (x, y) en la dirección ang y llega L metros. Daña lo que tiene carga en su línea y al físico si lo pilla.
 function m9Gamma(x, y, ang, L, de, danoJ, fuente) {
@@ -537,9 +537,9 @@ m9Ficha('xi', { n: 'Cascade', real: 'Xi baryon Ξ⁻', fam: 'Baryon with two str
 // lo que vive en interfaz.js se carga después. Se apunta cuando ya existe
 setTimeout(() => { for (const [id, e] of M9.tarde || []) { try { VIDA_CORTA[id] = e.vida; if (e.observa) OBSERVA[id] = e.observa; } catch (er) { } } }, 0);
 
-// ================= MODO DE PRUEBA =================
-// sacaEnte('jefeZ') saca un jefe. sacaEnte('bengala', 3) saca tres monstruos cerca del físico.
-window.__saca = function (id, n) {
+// ================= SACAR UN ENTE =================
+// sacaEnte('jefeZ') saca un jefe y sacaEnte('bengala', 3) tres monstruos cerca del físico. Lo usan las prácticas del bestiario.
+function sacaEnte(id, n) {
   if (!G) return null; const J = G.J;
   if (JEFES9[id]) { for (const o of G.mon) if (TIPOS[o.t] && TIPOS[o.t].jefe) o.muerto = true; G.jefe = null; G.higgs = null; G.jefePend = 0; G.jefeTipo = id; G.m9 = null; return JEFES9[id].entra(); }
   if (!TIPOS[id]) return null; const out = [];

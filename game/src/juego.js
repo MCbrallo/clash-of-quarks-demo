@@ -761,7 +761,7 @@ function jefeArm(m, fuerza, d) {
   const B = G.jefe; if (!B || m.je === 'entra' || m.je === 'centro' || m.je === 'choca') return 0; if (m.je === 'plasma') return fuerza === 1 ? 0.4 : 1;
   const k = m.je === 'abierto' ? (DIF.jefeViejo ? 1 : fuerza === 1 ? 1.6 : fuerza === 2 ? 2.4 : 1) : DIF.jefeViejo ? 0.35 : 0, real = d * k;      // cerrado no le entra nada. Abierto, el Gluon arranca nucleones al doble y la W cambia neutrones por protones
   if (fuerza === 1) { m.espa += real; if (m.espa >= 150) { m.espa -= 150; if (!m.dicho) { m.dicho = true; texto(m.x, m.y + 4.5, 'neutrons knocked out', GRIS); } suelta(m, 'neutron'); } }
-  if (B.fase === 2 && m.elem < 3) { m.prot += real; if (m.prot >= B.hpMax * 0.11) { m.prot = 0; m.elem++; m.tElem = G.t; suelta(m, 'proton'); texto(m.x, m.y + 4.5, 'ahora es ' + ELEMENTOS[m.elem], AMAR); SON.cambia(m.x, m.y); } }
+  if (B.fase === 2 && m.elem < 3) { m.prot += real; if (m.prot >= B.hpMax * 0.11) { m.prot = 0; m.elem++; m.tElem = G.t; suelta(m, 'proton'); texto(m.x, m.y + 4.5, 'now ' + ELEMENTO_N[ELEMENTOS[m.elem]].toLowerCase(), AMAR); SON.cambia(m.x, m.y); } }
   if (fuerza === 2 && k > 0 && !DIF.jefeViejo && G.t - (m.tElemW || -9) > 2) { m.tElemW = G.t; texto(m.x, m.y + 4.5, 'a neutron becomes a proton', VIOL); SON.cambia(m.x, m.y); }      // la W dentro del núcleo es desintegración beta: no cambia el elemento que enseña la fase 2, que arranca protones
   if (k < 1 && G.t - (m.tReb || -9) > 0.9) { m.tReb = G.t; texto(m.x + ent(-1, 1), m.y + 3, k === 0 ? 'closed. Make it crash' : 'rebota', [0.6, 0.66, 0.75]); }
   return k;
@@ -786,7 +786,7 @@ function jefePaso(m, dt) {
     if (m.temp <= 0) { m.muerto = true; G.jefe = null; G.jefeFrio++; G.tJefe = t - B.t0; texto(m.x, m.y + 3, 'the plasma has cooled', GRIS); SON.decae(m.x, m.y); tiembla(5);
       for (let i = 0; i < 6; i++) { const a = i * 1.047 + azar(), tp = ['pion', 'kaon', 'proton'][i % 3]; if (G.mon.filter(q => !q.muerto).length < 14) engendra(tp, clamp(m.x + Math.cos(a) * 5, -25, 25), clamp(m.y + Math.sin(a) * 5, -12, 12), { x: m.x, y: m.y }); } finOleada(1); }
     return; }
-  const fase = m.hp <= B.hpMax * 0.55 ? 2 : 1; if (fase !== B.fase && B.fase < 3 && (m.je === 'anda' || m.je === 'abierto')) { B.fase = fase; B.tFase = t; for (let i = 0; i < 15; i++) evento(6); texto(m.x, m.y + 5, 'Fase ' + fase, AMAR); SON.hito(); tiembla(5); }
+  const fase = m.hp <= B.hpMax * 0.55 ? 2 : 1; if (fase !== B.fase && B.fase < 3 && (m.je === 'anda' || m.je === 'abierto')) { B.fase = fase; B.tFase = t; for (let i = 0; i < 15; i++) evento(6); texto(m.x, m.y + 5, 'Phase ' + fase, AMAR); SON.hito(); tiembla(5); }
   if (m.je === 'entra') { const u = Math.min(1, m.jt / 1.7), e = 1 - Math.pow(1 - u, 3); m.x = m.ox + (m.nx - m.ox) * e; m.y = m.oy + (m.ny - m.oy) * e; m.plano = 1 - u; if (u >= 1) { m.je = 'anda'; m.jt = 0; m.plano = 0; SON.choque(m.x, m.y); tiembla(6); efecto({ k: 'onda', x: m.x, y: m.y, z: 0.2, r0: 30, r1: 200, dur: 0.6, col: AMAR, gr: 3 }); } return; }
   if (m.je === 'anda') { m.esp = dx < 0; if (d > T.r + 1.5) { m.x += ux * T.vel * dt; m.y += uy * T.vel * dt; m.dist += T.vel * dt; } if (d < T.r + 0.5) danaJugador(20, m.x, m.y, AMAR, 'nucleo'); m.cd -= dt;
     if (m.cd <= 0) { m.roza = B.fase === 2 && m.nAt % 2 === 0; m.nAt++; m.je = 'carga'; m.jt = 0; m.fijo = false; SON.carga(1.0, m.x, m.y); } return; }

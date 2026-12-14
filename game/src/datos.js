@@ -159,6 +159,14 @@ const PERSONAJES = {
   narrador: { n: '', cargo: '', ix: -1, col: '#e0fbff' },
 };
 // Lo que suena en la película, en el segundo en que pasa. Los sonidos son los del juego.
+const MUERTE = [
+  { q: 'varela', l: 'Right. Who\'s next on the intern list? Tell them it\'s a quiet job.' },
+  { q: 'souto', l: 'Somebody check the life insurance covers this. I think it does. Mostly.' },
+  { q: 'varela', l: '{n} isn\'t answering. Someone print another contract. Same wording.' },
+  { q: 'souto', l: 'Three hundred applications for this job, {n}. Tough luck.' },
+  { q: 'souto', l: 'Good try, {n}. The hall wins tonight. Tomorrow we cheat.' },
+  { q: 'varela', l: 'The data got out. The intern didn\'t. We\'ll work on the second part.' },
+];
 // El jefe comenta el final según lo que te tumbó. Si la causa no tiene línea, sale una de MUERTE al azar.
 const MUERTE_POR = { muon: { q: 'souto', l: 'Muons go through lead, {n}. You\'re a lot softer than lead.' }, proton: { q: 'souto', l: 'A golem. I said Gluon. I said it twice.' }, haz: { q: 'varela', l: 'The beam gives you a whole second of warning, {n}. A second is a long time.' }, lluvia: { q: 'varela', l: 'The sky fell on you. Literally. That\'s a first for the logbook.' }, nucleo: { q: 'souto', l: 'Two hundred and eight protons and neutrons against {n}. Hardly fair.' }, 'aniquilación': { q: 'varela', l: 'You\'re matter too, {n}. Now you\'ve checked.' }, chispa: { q: 'souto', l: 'Fried by a spark. A spark, {n}. I won\'t tell anyone.' }, rayo: { q: 'varela', l: 'Right in the crossing, {n}. That\'s where everything comes out swinging.' }, choque: { q: 'varela', l: 'You stood where two beams meet. Everything is born there. Then it hits you.' }, pion: { q: 'souto', l: 'A bat landed on you. Watch the shadows, {n}. The shadows!' }, kaon: { q: 'souto', l: 'The greyhound got you. Next time watch the spark on the floor.' }, neutron: { q: 'souto', l: 'The grey golem. The one with the hourglass. I did mention the hourglass.' }, delta: { q: 'souto', l: 'Three little golems held hands and that was that. Kill one early, {n}.' }, quarkjet: { q: 'souto', l: 'Run over by a comet. Sideways, {n}. Comets don\'t turn.' }, rho: { q: 'souto', l: 'The scissors closed on you. Sideways, not back. Always sideways.' }, plasma: { q: 'varela', l: 'Quark soup. Trillions of degrees. It wasn\'t a fair fight.' }, gota: { q: 'souto', l: 'The Drop ate you. Hit the cold edges next time, not the middle.' }, jefeZ: { q: 'varela', l: 'Flattened by a Z. CERN made millions of those and none of them did that.' }, jefeOmega: { q: 'souto', l: 'It used to be green and it still beat you. Gluon it every step down, {n}.' }, positron: { q: 'souto', l: 'An antispark. Same as a spark, just the other way round. Including the hurting.' } };
 const GANA = [

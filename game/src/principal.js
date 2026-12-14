@@ -483,8 +483,8 @@ function entrada() {
       { tipo: 'sigue', hito: true, txt: 'Between waves the machine takes a breather and I send down three parts. You keep one.', entra: () => { lec(4, 'Parts'); limpia(); G.tramo = 0; G.busca = null; G.fondoK = 1; } },
       { tipo: 'sigue', txt: 'Parts last until the level ends. The first ones are techniques. Special moves.' },
       { tipo: 'meta', txt: '', entra: () => { G.acceso = Math.max(G.acceso, 2); finOleada(); }, cumple: () => G.mejoras.length >= 1 },      /* con cuatro técnicas abiertas las tres piezas son técnicas. La pantalla de piezas se explica sola y aquí no sale ninguna caja */
-      { tipo: 'puerta', txt: () => { const T = TECNICAS[G.J.tec]; const art = T && { campo: 'the magnetic field', colimador: 'the collimator', tunel: 'the tunnel', liana: 'the vine' }[G.J.tec]; if (!art) return 'That\'s a skill. It recharges on its own. Try it on those over there.'; const el = art.startsWith('el ');      /* concuerda con cada técnica */
-          return 'Te has llevado ' + art + '. Se recarga ' + (el ? 'solo' : 'sola') + '. ' + (el ? 'Try it' : 'Try it') + ' con esos de ahí.'; }, obj: 'Use the skill.', pide: () => pideDe('Q key', 'Skill button'), entra: () => { const s = lejos(); for (let i = 0; i < 4; i++) pasivo('chispa', s * (6 + (i % 2) * 1.5), -3 + i * 1.6); G.J.tecCd = 0; fuerza = 0; }, foco: hud('tecnica'), cumple: () => tecPend || G.J.tecCd > 0 },
+      { tipo: 'puerta', txt: () => { const T = TECNICAS[G.J.tec]; const art = T && { campo: 'the magnetic field', colimador: 'the collimator', tunel: 'the tunnel', liana: 'the vine' }[G.J.tec]; if (!art) return 'That\'s a skill. It recharges on its own. Try it on those over there.'; 
+          return 'You took ' + art + '. It recharges on its own. Try it on those over there.'; }, obj: 'Use the skill.', pide: () => pideDe('Q key', 'Skill button'), entra: () => { const s = lejos(); for (let i = 0; i < 4; i++) pasivo('chispa', s * (6 + (i % 2) * 1.5), -3 + i * 1.6); G.J.tecCd = 0; fuerza = 0; }, foco: hud('tecnica'), cumple: () => tecPend || G.J.tecCd > 0 },
       { tipo: 'meta', txt: '', cumple: (s) => UI.t - s.t0 > 2.2 },
       { tipo: 'lee', foco: hud('energia'), entra: () => { G.J.ulti = Math.max(G.J.ulti, 0.35); }, txt: 'The bar under your health is your energy. I\'ve put a bit in so you can see it.' },
       { tipo: 'lee', foco: hud('energia'), txt: 'It fills up with everything you measure. Quarks fill it twice as fast.' },      /* con la energía vacía la única barra azul que se veía era la de la esquiva */
@@ -494,7 +494,7 @@ function entrada() {
       // 5. El examen. Una oleada corta con los choques de la máquina. De cada choque solo salen chispas (tutoChoques)
       { tipo: 'sigue', hito: true, txt: 'Final exam. A real wave, a short one. The machine fires collisions by itself now.', entra: () => { lec(5, 'The exam'); limpia(); } },
       { tipo: 'sigue', txt: 'Hold out thirty seconds and measure what you can. Keep out of the crossings.' },
-      { tipo: 'meta', txt: '', entra: (s) => { s.libre = true; UI.leccion.cuenta = () => 'Aguanta  ' + Math.max(0, Math.ceil(30 - (UI.t - s.t0))) + ' s'; G.sigChoque = 1.2; }, cumple: (s) => UI.t - s.t0 > 30, deja: () => { UI.leccion.cuenta = null; } },
+      { tipo: 'meta', txt: '', entra: (s) => { s.libre = true; UI.leccion.cuenta = () => 'Hold on  ' + Math.max(0, Math.ceil(30 - (UI.t - s.t0))) + ' s'; G.sigChoque = 1.2; }, cumple: (s) => UI.t - s.t0 > 30, deja: () => { UI.leccion.cuenta = null; } },
       { tipo: 'meta', txt: 'Finish off whatever\'s left.', entra: (s) => { G.sigChoque = 1e9; }, cumple: () => !G.choques.some(c => !c.hecho) && !G.mon.some(m => !m.muerto) },
       { tipo: 'sigue', q: 'varela', txt: 'Training shift passed, {n}. From tonight it\'s the real thing. Same coffee.' },
       { tipo: 'sigue', q: 'varela', txt: 'Out there you\'ll meet other things. You can practise on each one from the bestiary.' },

@@ -147,7 +147,7 @@ function udetector(x, y, ui) {
   hicono('suceso', hx + 4, y + 43, 1, '#8a96c8'); ptx(String(G.eventos), hx + 11, pcentro(y + 43, 16, 'Jersey'), 16, H_C.gris, 'left');      // los sucesos que lleva la noche, con su chispa
   HUD_POS.sigma = [x + w / 2, y + h / 2, w / 2 + 2, w, h];      /* el panel entero. El tutorial lo rodea con un rectángulo que no se sale por la esquina */
   // lo que busca la noche. Parpadea en rojo si la sigma baja
-  if (G.busca && !(G.niv && G.oleada >= NIV_OLAS)) { const n = 'BUSCAS ' + (NOMBRE_REAL[G.busca] || G.busca).toUpperCase(), baja = G.sigma < G.sigmaMax - 0.3 && !G.fin, rojo = baja && Math.floor(G.t * 3) % 2, w2 = Math.round(pancho(n, 20) + 32), xx = x + w - w2, yy = y + h + 4;
+  if (G.busca && !(G.niv && G.oleada >= NIV_OLAS)) { const n = 'SEEKING ' + (NOMBRE_REAL[G.busca] || G.busca).toUpperCase(), baja = G.sigma < G.sigmaMax - 0.3 && !G.fin, rojo = baja && Math.floor(G.t * 3) % 2, w2 = Math.round(pancho(n, 20) + 32), xx = x + w - w2, yy = y + h + 4;
     hplaca(xx, yy, w2, 18, rojo ? '#ff6a5a' : '#ffd23a', { c: 3, relleno: rojo ? 'rgba(120,20,24,0.92)' : 'rgba(26,40,110,0.92)' }); hicono('lupa', xx + 11, yy + 9, 1, rojo ? '#ffd0c8' : '#ffd23a');
     ptx(n, xx + w2 - 7, pcentro(yy + 9, 20, 'Jersey'), 20, '#ffffff', 'right'); HUD_POS.objetivo = [xx + w2 / 2, yy + 9, w2 / 2 + 2, w2, 18]; }
 }
@@ -157,7 +157,7 @@ function ujefe(ui) {
   if (typeof m9Barra === 'function' && m9Barra(ui)) return;      
   const ctx = UI_CTX, B = G.jefe, m = B.m, t = G.t, w = 270, x = Math.round(VW / 2 - w / 2), y = 6, ed = t - B.t0, pl = m.je === 'plasma', ab = m.je === 'abierto', col = pl ? '#ff8a2a' : '#ffd940';
   hplaca(x, y, w, 36, col, { c: 5, relleno: 'rgba(24,14,10,0.88)' });
-  ptx(pl ? 'Quark gluon plasma' : ELEMENTO_N[m.elem] + ' nucleus', x + 8, pcentro(y + 11, 20, 'Jersey'), 20, K.crema, 'left');
+  ptx(pl ? 'Quark gluon plasma' : ELEMENTO_N[ELEMENTOS[m.elem]] + ' nucleus', x + 8, pcentro(y + 11, 20, 'Jersey'), 20, K.crema, 'left');
   ptx(pl ? Math.ceil(clamp(m.temp, 0, 1) * T_PLASMA) + ' s' : 'Z ' + (82 - m.elem), x + w - 8, pcentro(y + 11, 20, 'Jersey'), 20, pl ? '#9ff6ff' : H_C.amb, 'right');
   const u = pl ? clamp(m.hp / (B.hpPlasma || 1), 0, 1) : clamp(m.hp / B.hpMax, 0, 1), bc = ab && Math.floor(t * 8) % 2 ? { l: '#ffffff', luz: '#ffffff', s: '#ffd940', v: '#2a1a10' } : { l: col, luz: '#fff2b0', s: pl ? '#a04010' : '#a07a10', v: '#2a1a10' };
   hbarra(x + 8, y + 21, w - 16, 5, u, 1, bc);

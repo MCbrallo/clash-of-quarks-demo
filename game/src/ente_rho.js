@@ -224,7 +224,6 @@ if (typeof FICHAS !== 'undefined' && !FICHAS.rho) FICHAS.rho = { n: 'The Scissor
     sale: (x, y, desde) => rhoSale(x, y, desde), cuenta: (g) => (g.medidos.rho || 0) } };
 if (typeof NOMBRE_REAL !== 'undefined') { NOMBRE_REAL.rho = 'rho'; PLURAL_REAL.rho = 'rhos'; }
 // El cartel del objetivo, en inglés. El diccionario se escribe con empaqueta.mjs y no lo toco. La entrada se añade al cargar
-try { if (typeof idiMapa === 'function' && typeof idiHuella === 'function') { const m = idiMapa('en'); if (m && m.set) { m.set(idiHuella('buscas rho'), 'SEEKING RHO'); } } } catch (e) { }
 // El nivel de análisis se abre al completar el pico, como los piones al verlos decaer. OBSERVA está en interfaz.js, que va después
 setTimeout(() => { try { if (typeof OBSERVA !== 'undefined' && !OBSERVA.rho) OBSERVA.rho = ['decaidos', 'Fill the peak on the monitor']; } catch (e) { } }, 0);
 

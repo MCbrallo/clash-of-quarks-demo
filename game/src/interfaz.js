@@ -771,7 +771,7 @@ function upausa(ui) {
     }
     const vy = y0 + ch + 18; ktx('LIFE', x + P, vy, KE.dato, K.gris, 'left'); kpips(x + 96, vy, Math.ceil(J.hp / 10), 10, K.rojo, 11, 12);
     ktx('ENERGY', x + P, vy + 26, KE.dato, K.gris, 'left'); kpips(x + 96, vy + 26, Math.floor(clamp(J.ulti, 0, 1) * 10), 10, K.azul, 11, 12);
-    ktx(G.quarks + ' quarks medidos  ·  ' + G.eventos + ' sucesos', x + P, vy + 54, KE.cuerpo, K.gris, 'left');
+    ktx(G.quarks + ' quarks measured  ·  ' + G.eventos + ' events', x + P, vy + 54, KE.cuerpo, K.gris, 'left');
     return;
   }
   // UPGRADES. Lo que te has llevado de la pausa entre oleadas. Cada carta con su dibujo, su nombre y lo que hace, en frases enteras

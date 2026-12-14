@@ -160,7 +160,7 @@ function zOjo(c, P, pase) {
 // Al derrumbarse saltan esquirlas de cristal. Triángulos, para que el contorno del kit no las vuelva cruces
 function zEsquirlas(c, P, pase) {
   if (P.caida <= 0.22) return; const em = pase === 'emis', nr = pase === 'nor', k = (P.caida - 0.22) / 0.78;
-  for (let i = 0; i < 16; i++) { const a = zH(i, 1) * 6.2832, sg = Math.cos(a) < 0 ? -1 : 1, v = 26 + zH(i, 2) * 40, h0 = ZB.H * (0.35 + 0.55 * zH(i, 3)), x = sg * (8 + 10 * zH(i, 6)) + Math.cos(a) * v * k * 1.3, y = -h0 * (1 - 0.6 * k) - Math.abs(Math.sin(a)) * 26 * k + 70 * k * k - ZB.lift - ZB.FONDO; s = 2.5 + zH(i, 4) * 3.5, g = zH(i, 5) * 6 + k * 9;
+  for (let i = 0; i < 16; i++) { const a = zH(i, 1) * 6.2832, sg = Math.cos(a) < 0 ? -1 : 1, v = 26 + zH(i, 2) * 40, h0 = ZB.H * (0.35 + 0.55 * zH(i, 3)), x = sg * (8 + 10 * zH(i, 6)) + Math.cos(a) * v * k * 1.3, y = -h0 * (1 - 0.6 * k) - Math.abs(Math.sin(a)) * 26 * k + 70 * k * k - ZB.lift - ZB.FONDO, s = 2.5 + zH(i, 4) * 3.5, g = zH(i, 5) * 6 + k * 9;
     c.fillStyle = nr ? 'rgb(100,170,230)' : em ? (i % 3 ? '#000' : '#fff') : zRgb(i % 3 ? (i % 2 ? Z_PAL.cla : Z_PAL.med) : Z_PAL.bri);
     c.beginPath(); c.moveTo(x + Math.cos(g) * s, y + Math.sin(g) * s); c.lineTo(x + Math.cos(g + 2.3) * s, y + Math.sin(g + 2.3) * s); c.lineTo(x + Math.cos(g + 4.1) * s * 0.7, y + Math.sin(g + 4.1) * s * 0.7); c.closePath(); c.fill(); }
 }
