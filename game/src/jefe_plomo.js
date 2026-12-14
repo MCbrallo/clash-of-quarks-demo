@@ -1,7 +1,7 @@
 // Plomo 208, jefe del nivel 2.
 // Arriba van las herramientas comunes de los jefes de Jefes 1 (prefijo j1), que usan también jefe_z.js, jefe_omega.js, jefe_higgs.js y jefe_uranio.js. No se tocan.
 // Todo ataque tiene aviso con forma en el suelo, cuerpo con luz, impacto con parada, temblor, onda y trozos con física, y restos que se quedan un momento.
-// El núcleo viejo de juego.js y dibuja.js no se toca. Sigue para el modo sin niveles y para los bots de bots.sh. Este es el tipo jefePlomo,
+// El núcleo viejo de juego.js y dibuja.js no se toca. Sigue para el modo sin niveles. Este es el tipo jefePlomo,
 // que se registra como JEFES9.nucleo, el id que pide el nivel 2 en niveles.js. Abajo, el dibujo nuevo con ocho direcciones, la ficha ente2 y la pelea.
 
 // ================= j1. HERRAMIENTAS COMUNES =================
@@ -122,18 +122,6 @@ function j1DibujaZona(z, S, t, PX, SE) {
     for (let i = 1; i < P.length; i++) { if (!hecho && (i / (P.length - 1)) > Math.max(0.12, k)) break; const a = S(pies(P[i - 1][0], P[i - 1][1])), b = S(pies(P[i][0], P[i][1])); j1Borde(a[0], a[1], b[0], b[1], col, 0.8 * al * late, w * 0.55); } }
 }
 
-// El bot de bots.js esquiva lo de j1 con esto. Lo llama cada M9[tipo].botMueve de mis jefes (enganche que ya existe en m9Mueve)
-function j1BotMueve(J, huye, huyeRecta) {
-  const s = j1S(), t = G.t; let mx = 0, my = 0;
-  for (const z of s.zonas) { if (z.hecho) continue; const ya = t > z.t1 - 0.6;
-    if (z.k === 'disco') huye(z.x, z.y, z.r + 0.9, 7, ya);
-    else if (z.k === 'banda') huyeRecta(z.x, z.y, z.x + Math.cos(z.ang) * z.L, z.y + Math.sin(z.ang) * z.L, z.w / 2 + 1.1, 8, ya);
-    else if (z.k === 'cuna') huyeRecta(z.x, z.y, z.x + Math.cos(z.ang) * z.L, z.y + Math.sin(z.ang) * z.L, 1.2 + z.L * Math.tan(z.ab) * 0.6, 6, ya);
-    else if (z.k === 'arco') for (let i = 0; i < z.pts.length; i += 2) huye(z.pts[i][0], z.pts[i][1], z.w / 2 + 1, 4, ya);
-    else if (z.k === 'anillo') { const dx = J.x - z.x, dy = J.y - z.y, d = Math.hypot(dx, dy) || 0.01; if (d > z.r0 - 0.7 && d < z.r1 + 0.7) { const sg = (d - z.r0) < (z.r1 - d) ? -1 : 1; mx += dx / d * sg * 6; my += dy / d * sg * 6; } } }
-  for (const o of s.orbes) if (!o.fin2 && o.dano) huyeRecta(o.x, o.y, o.x + o.vx * 0.5, o.y + o.vy * 0.5, o.r + 1.2, 6, true);
-  return [mx, my];
-}
 
 // ================= JEFE NIVEL 2. PLOMO 208 =================
 
@@ -496,8 +484,6 @@ M9.jefePlomo = {
   W(m) { return m.e9 === 'vive'; },
   transforma(m, s) { jm1GolpeW(m, s, 30, m.je === 'plasma' ? 'd → u inside the soup' : 'the W turns a neutron inside into a proton'); efecto({ k: 'onda', x: m.x, y: m.y, z: 2, r0: 10, r1: 80, dur: 0.4, col: VIOL, gr: 3 }); SON.cambia(m.x, m.y); return true; },
   mundo(m, dt) { j1Paso(dt); },
-  botMueve(m, J, huye, huyeRecta) { const q = j1BotMueve(J, huye, huyeRecta); if (m.je === 'plasma') huye(m.x, m.y, plRadio(m) + 2.5, 8, true); else if (m.je === 'carga' || m.je === 'corre') huyeRecta(m.x, m.y, m.x + m.dx * 40, m.y + m.dy * 40, 3.6, 8, true);
-    else if (m.je === 'oro0' || m.je === 'oro1') { huye(m.x, m.y, PL_PULSO + 1.5, 8, true); if (m.oroY !== undefined) huyeRecta(-LIM.x - 4, m.oroY, LIM.x + 4, m.oroY, PL_ORO.ancho / 2 + 1, 8, true); } else huye(m.x, m.y, 4.5, 4, false); return q; },
   dibuja(m, S, pon, dtR) { plDibuja(m, S, pon, dtR); },
   mundoD(m, S, pon) { plSala(m, S); j1Dibuja(S, pon); },
   finD(f, S, pon, dtR) { if (G.jefe) { f.fuera = true; return; } j1Paso(Math.min(0.05, dtR)); j1Dibuja(S, pon); if (!j1S().trozos.length && !j1S().restos.length) f.fuera = true; },
@@ -596,7 +582,7 @@ function plPlasma(m) {
   const p = pies(m.x, m.y, 2.5); chispas(p[0], p[1], 120, BLANCO, PL_FUEGO, 80, 520, 0, Math.PI, 160, 1.0, 2); j1Trozos(m.x, m.y, 2, 24, 14, ['j1b_prot', 'j1b_neut', [1, 0.8, 0.4]], 6.5, 3);
   for (let i = 0; i < 8; i++) j1Resto(m.x + ent(-6, 6), m.y + ent(-4, 4), ent(1.4, 2.6), PL_FUEGO, 8, 'crater');
   const J = G.J; if (Math.hypot(J.x - m.x, J.y - m.y) < 6) { danaJugador(24, m.x, m.y, BLANCO, 'plasma'); j1Empuja((J.x - m.x) * 3, (J.y - m.y) * 3, 0.5); }
-  texto(m.x, m.y + 7, 'quark gluon plasma', NARANJA); m9Radio('Quark gluon plasma. Trillions of degrees. | It\'s almond shaped and sprays out hardest across the short side.', 'varela');
+  texto(m.x, m.y + 7, 'quark soup, quarks set free', NARANJA); m9Radio('Quark gluon plasma. Trillions of degrees. | It\'s almond shaped and sprays out hardest across the short side.', 'varela');
 }
 const plRadio = (m) => 8.5 * (0.45 + 0.55 * clamp((m.hp / (G.jefe.hpMax * 0.34)), 0, 1));
 function plPasoPlasma(m, dt, d, ux, uy) {
@@ -738,7 +724,7 @@ if (typeof FICHAS !== 'undefined' && FICHAS.nucleo) Object.assign(FICHAS.nucleo,
     ataca: ['Yellow lines draw its lane, then it charges. Leave the lane sideways.', 'Closed, almost everything bounces off. It opens after it crashes into a wall.'],
     mata: ['Make it crash, then hit it while it is open. The Photon and the Gluon both bite.', 'The Gluon knocks neutrons out of it. Real nuclei chip like that too.'],
     meta: 'Your turn. Break the nucleus.', fuerza: 1, n: 1, jefe: true, quien: 'souto',
-    sale: () => { if (typeof window === 'undefined' || !window.__saca) return null; const m = window.__saca('nucleo'), B = G.jefe; if (B && B.m) { B.m.hp = B.m.hpAnt = Math.round(B.hpMax * 0.6); return B.m; } return m || null; } } });
+    sale: () => { if (typeof sacaEnte !== 'function') return null; const m = sacaEnte('nucleo'), B = G.jefe; if (B && B.m) { B.m.hp = B.m.hpAnt = Math.round(B.hpMax * 0.6); return B.m; } return m || null; } } });
 if (typeof TAM_REAL !== 'undefined') TAM_REAL.nucleo = 'About six and a half protons across. 5.5 femtometres';
 if (typeof CAUSAS !== 'undefined' && CAUSAS.nucleo) CAUSAS.nucleo = ['The lead nucleus ran you over', 'Its lane warns you a second ahead. Step out sideways and shoot it when it crashes.'];
 if (typeof MUERTE_POR !== 'undefined' && MUERTE_POR.nucleo) MUERTE_POR.nucleo = { q: 'souto', l: 'Two hundred and eight protons and neutrons against {n}. Hardly fair.' };

@@ -1,3 +1,4 @@
 game/jugable.html
-game/assets/.webp/
+game/assets/.cache/
+web_vercel/
 __pycache__/

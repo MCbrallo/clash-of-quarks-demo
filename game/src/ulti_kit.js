@@ -1,7 +1,7 @@
 'use strict';
 // Ayudas comunes de las ultis de los rangos 6 a 10. Este archivo no registra ninguna ulti.
 // Las ultis van en globalThis.ULTIS_REG con el contrato de carrera.js: usa(J), paso(U, dt), pinta(U, t, dtR), pintaArriba(U, t) y pintaUI(U, ctx, tReal).
-// usa y paso no tocan PIN, ctx ni window, porque los bots corren juego.js en node. Lo que solo se ve tira de azarV.
+// usa y paso no tocan PIN, ctx ni window. Lo que solo se ve tira de azarV.
 
 
 const UK_RANGO = { 6: 'Postdoc', 7: 'Postdoc Again', 8: 'Staff Scientist', 9: 'Principal Investigator', 10: 'Nobel Laureate' };      // de Carrera. Si carrera.js trae RANGOS se usan los suyos
@@ -106,11 +106,9 @@ function ukCorte(ctx, U, R, tr) {
 function ukUI(U, R, ctx, tr) { if (U.uiT === G.t + ':' + tr) return; U.uiT = G.t + ':' + tr; ukCorte(ctx, U, R, tr); if (R.pintaUI2) R.pintaUI2(U, ctx, tr); }
 
 // ---------- banco de pruebas propio ----------
-// window.__ultiPrueba('agujero') lanza una ulti del registro sin pasar por carrera.js. Sirve mientras no esté su enganche y para las capturas.
 // Usa los dos enganches de armas9.js (paso y pintura) y la capa del marcador, envolviéndolos. Sin prueba en marcha no hacen nada.
 function ukRegistro(id) { return (globalThis.ULTIS_REG || []).find(r => r.id === id); }
 function ukPruebaPaso(dt) { const P = G.uPrueba; if (!P) return; if (!P.R.paso(P.U, dt)) G.uPrueba = null; }
 if (typeof armas9Paso === 'function') { const _uk1 = armas9Paso; armas9Paso = function (dt, E) { _uk1(dt, E); G.ultiE = E; ukPruebaPaso(dt); ukCamaraSuelta(); }; }
 if (typeof pintaArmas9 === 'function') { const _uk2 = pintaArmas9; pintaArmas9 = function (J, t, dtR, pj, bx, by) { _uk2(J, t, dtR, pj, bx, by); const P = G.uPrueba; if (P) P.R.pinta(P.U, t, dtR); }; }
 if (typeof umarcador === 'function') { const _uk3 = umarcador; umarcador = function (ui) { _uk3(ui); const P = G.uPrueba || (G.ulti && G.ulti.id && ukRegistro(G.ulti.id) && { R: ukRegistro(G.ulti.id), U: G.ulti }); if (P && P.U.uk) { if (G.uPrueba && P.R.pintaArriba) { UI_CTX.save(); P.R.pintaArriba(P.U, G.t); UI_CTX.restore(); } if (P.R.pintaUI) P.R.pintaUI(P.U, UI_CTX, ukReal(P.U)); } }; }      // el corte va en la capa 2D. Si carrera.js ya lo llama, ukUI no lo pinta dos veces
-if (typeof window !== 'undefined') window.__ultiPrueba = (id) => { const R = ukRegistro(id); if (!R) return 'no hay ' + id; const U = R.usa(G.J); if (!U) return 'no se puede'; U.id = id; U.t0 = G.t; G.uPrueba = { R, U }; return 'ok ' + id; };

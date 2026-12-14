@@ -373,7 +373,7 @@ const PROTON_FICHA = {
 ente2('proton', PROTON_FICHA);
 
 // ===================== en la sala =====================
-// Tipo m9 desde este archivo. Sin este archivo (bots.sh) el gólem de siempre sigue en juego.js. Misma tabla Fotón 0,45, Gluon 2, W 1,
+// Tipo m9 desde este archivo. Misma tabla Fotón 0,45, Gluon 2, W 1,
 // mismos hp, radio, velocidad y golpe. q 3 hace que, roto a golpes, deje sus tres quarks atados como todo hadrón (la ruta de mata de juego.js).
 if (typeof m9Tipo === 'function') m9Tipo('proton', { hp: PR15.hp, r: PR15.r, vel: PR15.vel, rs: [24, 8], q: 3, alto: PR15.alto, an: 8, at: 8, dur: PR15.golpe.dur, cd: [1.8, 2.8] }, [0.45, 2, 1]);
 const prF = (f) => (typeof M !== 'undefined' && M.frames && M.frames[f]) ? f : 'proton_q';
@@ -394,7 +394,7 @@ function prGolpe(m, dt, d) {
 // El antiprotón busca la materia. Lo de siempre de juego.js, ahora aquí. Si te toca se aniquila contigo. Si hay un protón cerca va a por él y lo arrastra
 function prAnti(m, dt, d) {
   const T = TIPOS.proton;
-  if (d < T.r + 0.55) { m.muerto = true; const an = azar() * 6.283; G.gammas.push({ x: m.x, y: m.y, nx: Math.cos(an), ny: Math.sin(an), t0: G.t }); efecto({ k: 'aniq', x: m.x, y: m.y, z: 0.8, dur: 0.5, r: 1.2 }); SON.gamma && SON.gamma(m.x, m.y); danaJugador(22, m.x, m.y, BLANCO, 'aniquilación'); return true; }      // el físico también es materia
+  if (d < T.r + 0.55) { m.muerto = true; const an = azar() * 6.283; G.gammas.push({ x: m.x, y: m.y, nx: Math.cos(an), ny: Math.sin(an), t0: G.t }); efecto({ k: 'aniq', x: m.x, y: m.y, z: 0.8, dur: 0.5, r: 1.2 }); SON.gamma && SON.gamma(m.x, m.y); danaJugador(22, m.x, m.y, BLANCO, 'annihilation'); return true; }      // el físico también es materia
   let bd = 2.2, par = null; for (const o of G.mon) { if (o.muerto || o.anti || o.t !== m.t || o.est === 'nace' || o.sale) continue; const dd = Math.hypot(o.x - m.x, o.y - m.y); if (dd < bd) { bd = dd; par = o; } }
   m.par = par ? par.id : 0; if (!par) return false;
   if (bd < T.r * 2 + 0.25) { aniquila(m, par); return true; }
@@ -409,7 +409,7 @@ function prCaptura(m) {
   const x = (pr.x * 2 + e.x) / 3, y = (pr.y * 2 + e.y) / 3; e.muerto = true; mide(clave(e)); G.capturas = (G.capturas || 0) + 1;
   efecto({ k: 'captura', x0: e.x, y0: e.y, x1: pr.x, y1: pr.y, dur: 0.2 }); pr.t = 'neutron'; pr.hp = TIPOS.neutron.hp * pr.hp / TIPOS.proton.hp; pr.x = x; pr.y = y; pr.capt = true; pr.reloj = vidaDe('neutron'); pr.est = 'vive'; pr.q = 0; pr.atur = 0.8; pr.cd = ent(2, 3); pr.prAt = false; pr.cad = null; marcaW(pr);
   const nu = engendra('neutrino', x, y); nu.sabor = 'e'; nu.anti = !!pr.anti; nu.sale = true; nu.est = 'vive'; G.vistos.neutrino = (G.vistos.neutrino || 0) + 1;
-  evento(2, 'chispa'); texto(x, y + 1.6, pr.anti ? 'positron capture' : 'electron capture', VIOL); SON.captura && SON.captura(x, y); return true;
+  evento(2, 'chispa'); texto(x, y + 1.6, pr.anti ? 'positron capture' : 'it captured an electron', VIOL); SON.captura && SON.captura(x, y); return true;
 }
 // ===================== el momento épico. La cadena de tres =====================
 // Tres gólems se ponen en fila junto a ti y golpean uno tras otro, con los aros solapados. La fila pasa por donde estabas. Por un lado quedan
@@ -499,10 +499,6 @@ if (typeof M9 !== 'undefined') M9.proton = {
   W(m) { return !marcado(m) && !!pareja(m); },
   noW: 'needs an electron beside it',
   transforma(m) { return prCaptura(m); },
-  botArma(m, d, alG, pol) {
-    if (m.anti && !pol.sinCombo) { const g = G.mon.find(o => !o.muerto && !o.anti && o.t === m.t && Math.hypot(o.x - m.x, o.y - m.y) < 10 && ((m.x - G.J.x) * (o.x - m.x) + (m.y - G.J.y) * (o.y - m.y)) / ((d || 1) * (Math.hypot(o.x - m.x, o.y - m.y) || 1)) > 0.2); if (g) return 0; }      // antimateria con su gemela detrás, el Fotón para empujarla contra ella
-    return d < alG ? 1 : 0; },
-  botMueve(m, J, huye) { const S = prS(); if (m.cad && m.cad.i === 0 && S.cad) for (const s of S.cad.slots) huye(s.x, s.y, PR15.golpe.R + 1, 4, S.cad.fase === 'golpe'); return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, GP = PR15.golpe, cu = prCuadro(m), C = typeof dirCuadro === 'function' ? dirCuadro(PR_VISTAS, prRumbo(m), cu[0], cu[1], 'proton_q', (m.d8 && m.d8.lr) || (m.esp ? -1 : 1)) : { f: 'proton_q', esp: m.esp, v: 135 }, z = m.z || 0;
     let dx = 0, ex = 1, ey = 1; const ACOL = m.anti ? [0.5, 0.85, 1] : AMAR;

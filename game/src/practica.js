@@ -117,14 +117,14 @@ function practicaPasos(id, H) {
   que.forEach((t, i) => pasos.push({ tipo: habla, q, calla: true, quieto: true, txt: t, foco: mon, entra: i ? null : () => { H.lec(); H.limpia(); G.estres = true; sacaUno(); } }));
   ataca.forEach((t, i) => pasos.push({ tipo: 'sigue', q: 'souto', calla: true, suelto: true, txt: t, foco: mon, entra: i ? null : () => { const TU = H.tu(); if (TU.m && !TU.m.muerto && !jefe) { TU.m.cd = 0.4; TU.m.atur = 0; } } }));
   mata.forEach((t, i) => pasos.push({ tipo: habla, q, calla: true, quieto: true, txt: t, foco: i === 0 && fz !== 0 ? H.hud('fuerza', fz) : mon }));
-  if (fz !== 0) { const nom = ['the photon', 'the Gluon', 'the W'][fz], tec = ['Tecla 1', 'Tecla 2', 'Tecla 3'][fz], tac = ['Botón Fotón', 'Botón Gluon', 'Botón W'][fz];
+  if (fz !== 0) { const nom = ['the photon', 'the Gluon', 'the W'][fz], tec = ['1 key', '2 key', '3 key'][fz], tac = ['Photon button', 'Gluon button', 'W button'][fz];
     pasos.push({ tipo: 'puerta', calla: true, quieto: true, txt: 'Switch to ' + nom + '.', obj: 'Switch to ' + nom + '.', pide: () => H.pideDe(tec, tac), foco: H.hud('fuerza', fz), cumple: () => H.fuerza() === fz }); }
   // La pelea. Lo presentado se suelta y luego salen más, de uno en uno o de dos en dos, hasta medir los que se piden.
   pasos.push({ tipo: 'meta', lucha: true, txt: () => { const TU = H.tu(), s = TU && TU.s; return s && s.rotas > 0 && !jefe && s.avisaRota ? 'The string snapped and a pion came out. Get to the quarks faster.' : P.meta || 'Your turn. Measure ' + PRAC_NUM[n] + '.'; },
-    obj: jefe ? 'Break it.' : 'Measure ' + PRAC_NUM[n] + '.', pide: () => (H.fuerza() === 1 ? H.pideDe('Acércate y mantén el clic', 'Acércate a él') : H.dispara()),
+    obj: jefe ? 'Break it.' : 'Measure ' + PRAC_NUM[n] + '.', pide: () => (H.fuerza() === 1 ? H.pideDe('Get close and hold the click', 'Get close to it') : H.dispara()),
     foco: () => { const g = G.grupos.find(g => !g.fuera && g.cog < 0); return g ? { grupo: g } : jefe ? null : mon(); },      /* al jefe no hace falta señalarlo, y su aro ocupa media sala */
     entra: (s) => { const TU = H.tu(); s.base = practicaCuenta(id); s.rot0 = G.vuelven || 0; s.rotas = 0; s.m = []; s.tg = H.t(); if (TU.m && !TU.m.muerto) { practicaSuelta(TU.m); s.m.push(TU.m); } s.salio = s.m.length > 0; s.t0p = H.t();
-      const nom = (typeof tr === 'function' ? tr(F.n) : F.n); H.cuenta(() => (jefe ? nom : nom + '  ' + Math.min(n, practicaCuenta(id) - s.base) + ' of ' + n)); },
+      const nom = F.n; H.cuenta(() => (jefe ? nom : nom + '  ' + Math.min(n, practicaCuenta(id) - s.base) + ' of ' + n)); },
     cumple: (s) => { const TU = H.tu(), hechos = practicaCuenta(id) - s.base; if ((G.vuelven || 0) > s.rot0) { s.rotas += (G.vuelven || 0) - s.rot0; s.rot0 = G.vuelven; s.avisaRota = true; }
       if (jefe) { if (!s.salio) { s.salio = true; TU.m = sacaUno(); } const hecho = P.hecho ? P.hecho(G) : !G.jefe && !G.higgs; if (hecho && H.t() - s.t0p > 2) { TU.res = { hechos: G.jefeGanado ? 1 : 0, de: 1, t: H.t() - s.t0p }; return true; } return false; }
       if (hechos >= n) { TU.res = { hechos: n, de: n, t: H.t() - s.t0p, rotas: s.rotas }; return true; }
@@ -136,7 +136,7 @@ function practicaPasos(id, H) {
 }
 // La frase del resultado. Corta, para el diálogo del final.
 function practicaResultado(id, res, dano) {
-  const F = FICHAS[id] || { n: id }, nom = typeof tr === 'function' ? tr(F.n) : F.n, s = Math.round(res && res.t || 0), d = Math.round(dano || 0);
+  const F = FICHAS[id] || { n: id }, nom = F.n, s = Math.round(res && res.t || 0), d = Math.round(dano || 0);
   if (res && res.de === 1 && practicaDe(id) && practicaDe(id).jefe) return (res.hechos ? nom + ' broken in ' + s + ' s.' : nom + ' got away after ' + s + ' s.') + ' Damage taken ' + d + '.';
   return nom + '. ' + (res ? res.hechos : 0) + ' of ' + (res ? res.de : 0) + ' measured in ' + s + ' s. Damage taken ' + d + '.' + (res && res.rotas ? ' Strings snapped ' + res.rotas + '.' : '');
 }

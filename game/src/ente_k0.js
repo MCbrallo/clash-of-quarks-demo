@@ -500,8 +500,8 @@ function k0RompeL(m, por, dur) {
   const J = G.J; let ang = Math.atan2(J.y - m.y, J.x - m.x);
   if (por === 'w') { let mejor = null, bd = 1e9; for (const o of G.mon) { if (o === m || o.muerto || o.est === 'nace' || TIPOS[o.t].jefe) continue; const d = Math.hypot(o.x - m.x, o.y - m.y); if (d < bd && d < 12) { bd = d; mejor = o; } }
     ang = mejor ? Math.atan2(mejor.y - m.y, mejor.x - m.x) : ang + Math.PI; if (Math.abs(k0Ang(ang - Math.atan2(J.y - m.y, J.x - m.x))) < K0.abL + 0.35) ang += (azar() < 0.5 ? 1 : -1) * (K0.abL + 0.6); }
-  let cp = null; const r = azar(), forzado = typeof window !== 'undefined' && window.__k0CP;
-  if ((forzado || r < K0.cpPP + K0.cpNN) && k0Libre()) { cp = forzado ? 'pp' : r < K0.cpPP ? 'pp' : 'nn'; if (typeof window !== 'undefined') window.__k0CP = false; }
+  let cp = null; const r = azar();
+  if (r < K0.cpPP + K0.cpNN && k0Libre()) cp = r < K0.cpPP ? 'pp' : 'nn';
   let i = 0, a = 0; const rr = azar(); for (; i < K0_TRES.length - 1; i++) { a += K0_TRES[i].p; if (rr < a) break; }
   const prods = K0_TRES[i].prods.slice(); for (let k = prods.length - 1; k > 0; k--) { const j = Math.floor(azar() * (k + 1)), x = prods[k]; prods[k] = prods[j]; prods[j] = x; }
   m.rompe = { t0: G.t, t1: G.t + dur, por, ang, tres: i, prods, cp }; SON.carga && SON.carga(dur, m.x, m.y);
@@ -580,11 +580,6 @@ if (typeof M9 !== 'undefined') M9.kaon0 = {
   noW: 'still two at once',
   transforma(m) { m.wHecho = true; marcaW(m); mide(clave(m)); G.cambiados.kaon0 = (G.cambiados.kaon0 || 0) + 1; evento(2, '*'); texto(m.x, m.y + 1.6, 'the W makes it decay', VIOL); SON.cambia && SON.cambia(m.x, m.y);
     if (m.parte === 'corta') k0RompeS(m, 'w', K0.avisoW); else k0RompeL(m, 'w', K0.avisoW); return true; },
-  botArma(m, d, alG, pol) { if (m.rompe) return 1; if (d < alG + 1) return 1; return m.parte === 'larga' && !(pol && pol.sinW) ? 2 : 0; },
-  botMueve(m, J, huye, huyeRecta) { const R = m.rompe; if (!R) return [0, 0]; const L = m.parte === 'corta' ? K0.LS : K0.LL, angs = m.parte === 'corta' ? [R.ang, R.ang + Math.PI] : [-1, 0, 1].map(i => R.ang + i * K0.abL);
-    angs.forEach((a, i) => { if (m.parte === 'larga' && R.prods && R.prods[i] === 'nu' && !R.cp) return; huyeRecta(m.x, m.y, m.x + Math.cos(a) * L, m.y + Math.sin(a) * L, 1.3, 6, G.t > R.t1 - 0.5); }); return [0, 0]; },
-  // Ocho direcciones. El doble mira a quien juega, así se ve partirse de frente. La corta mira por donde huye y al avisar te mira
-  // con el eje por el cuerpo. La larga vuela en espiral y te mira de reojo, y al avisar mira por el centro de su abanico. El golpe es por código
   dibuja(m, S, pon) {
     const t = G.t, z = m.z || 0, g = S(pies(m.x, m.y)), b = S(pies(m.x, m.y, z + 0.9)), lr = (m.d8 && m.d8.lr) || (m.esp ? -1 : 1); let C, dx = 0;
     const vista = (V, st, i) => typeof dirCuadro === 'function' ? dirCuadro(V, k0Rumbo(m), st, i, 'kaon0_q', (m.d8 && m.d8.lr) || lr) : { f: 'kaon0_q', esp: m.esp, v: 90 };
@@ -635,5 +630,3 @@ if (typeof FICHAS !== 'undefined' && !FICHAS.kaon0) FICHAS.kaon0 = { n: 'Kaon Mo
     ataca: ['It splits. The small one darts off and two lanes light up through it. Step out.', 'The big one circles, then fires a fan of three. One lane is only a neutrino.'],
     mata: ['Light barely touches it. The Gluon breaks it, double damage.', 'The W makes it burst at once, away from you. Run over the quarks to measure.'],
     meta: 'Your turn. Measure three neutral kaons.' } };
-// Para probar. window.__k0(n) saca n parejas cerca de ti. window.__k0CP = true hace que la próxima larga se rompa en dos piones
-if (typeof window !== 'undefined') window.__k0 = (n) => { const J = G.J; for (let i = 0; i < (n || 1); i++) { const c = { x: k0Cl(J.x + 6, -20, 20), y: k0Cl(J.y + (i - 0.5) * 3, -8, 8) }; k0Pareja((t, anti, a) => engendra(t, k0Cl(c.x + Math.cos(a) * 3, -25, 25), k0Cl(c.y + Math.sin(a) * 3, -12, 12), c, anti), c); } };

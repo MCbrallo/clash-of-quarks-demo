@@ -45,11 +45,6 @@ M9.pentaquark = {
     m12Fin({ t: 'pentaquark', x: m.x, y: m.y, dur: 1.3, a, giro: m.giro || 0 }); return true;
   },
   noW: 'it falls apart by the strong force. Nothing for the W',
-  botArma(m, d, alG) { return d < alG + 1 ? 1 : 0; },
-  botMueve(m, J, huye) { const d = Math.hypot(J.x - m.x, J.y - m.y);
-    if (m.forma === 'com') { if (m.est === 'ataca' && !m.hecho) huye(m.x, m.y, PQ.rSlam + 1, 6, true); else huye(m.x, m.y, 2.6, 2, false); }
-    else if (m.est === 'ataca' && m.q < 0.95) { if (d > PQ.rIn - 0.2) huye(m.x, m.y, PQ.rOut + 1.2, 6, true); }
-    return [0, 0]; },
   dibuja(m, S, pon) { const t = G.t, at = m.est === 'ataca', g = S(pies(m.x, m.y)), c = S(pies(m.x, m.y, 1.25));
     if (m.forma === 'com' || m.sep < 0.5) {
       let f = 'pentaquark_m' + (Math.floor((m.dist || 0) / 0.55) % 4), z = 0;
@@ -81,7 +76,7 @@ M9.pentaquark = {
 };
 m9Ficha('pentaquark', { n: 'Pentaquark', real: 'Pentaquark P꜀⁺', fam: 'Exotic hadron, five quarks', carga: '+1', masa: 4.7, masaTxt: 'About 4400 MeV, almost five protons', comp: 'Two up, one down, a charm and an anticharm', quarks: ['R', 'G', 'B', 'G', 'g'], spr: 'pentaquark',
     vidaReal: 'Under a zeptosecond', siente: 'Strong, electromagnetic and weak', ataca: 'Compact, it slams the floor. Molecular, it spins its two halves like a bola.', truco: 'Gluon. Hit it when it splits in two. Inside the green ring is safe.',
-    datoJuega: false, dato: 'Five quarks, u u d c c̄. LHCb found it in 2015 decaying to a J/ψ and a proton.', fid: 'Simplificada', fidTxt: 'Nobody knows yet if it is one bag of five quarks or a baryon stuck to a meson. Here it is both, taking turns. That is licence.', cuadro: 'pentaquark_m0', aviso: 'Pentaquark. Five quarks. Hit it when it splits.',
+    datoJuega: false, dato: 'Five quarks, u u d c c̄. LHCb found it in 2015 decaying to a J/ψ and a proton.', fid: 'Simplified', fidTxt: 'Nobody knows yet if it is one bag of five quarks or a baryon stuck to a meson. Here it is both, taking turns. That is licence.', cuadro: 'pentaquark_m0', aviso: 'Pentaquark. Five quarks. Hit it when it splits.',
     practica: { que: ['Five quarks, two up, a down, a charm and an anticharm. LHCb saw it in 2015.', 'Is it one bag of five, or a baryon stuck to a meson? Still argued.'], ataca: ['Compact, a yellow ring fills around it. Get out before it slams.', 'Split in two, it spins. Stand inside the safe ring by the green knot.'], mata: ['The Gluon does double. Compact, little goes in.', 'Split, the bond is weak. Hit the green knot hard.'], fuerza: 1, n: 2, quien: 'varela' } },
   { sala: [['What it is here', 0, 'A teal pentagon golem with five quark lights on its tips. It rolls on them.', 'Every five seconds the lights blink and it changes shape.'],
       ['Compact', 0, 'Tight as a fist. Only 60 % of your damage goes in. Close up, a yellow ring fills for 0.6 s and it slams. 18.'],

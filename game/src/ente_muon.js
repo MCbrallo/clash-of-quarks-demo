@@ -106,8 +106,6 @@ function muonLluviaPaso() {
     m.techo = 9; m.dur = 0.4; m.lluvia = { dx: Math.cos(a), dy: Math.sin(a) }; m.cd = 3; });
 }
 
-// ----- el dibujo en la sala -----
-const MU15_NOM = (f) => 'mu15_' + f;
 function muonCuadro(m, t) {
   const TM = TIEMPOS.muon, q = m.q;
   if (m.est === 'nace') return m.techo ? 'f' : 'q';

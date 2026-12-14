@@ -79,7 +79,7 @@ function vitSpec28(F) { if (VIT28[F.id]) return VIT28[F.id]; const id = F.id, R 
     piezas: R.piezas ? R.piezas.map(p => [p[0].filter(k => fr[k]), p[1], p[2]]).filter(p => p[0].length) : null };
   return (VIT28[id] = S); }
 // Un cuadro del atlas con el pie en (x, y). El pie es su fila más baja con color (kpie de kit.js)
-function vitCuadro(q, n, x, y, ex, ey, tinte) { const f = M.frames[n]; if (!f || !ATLAS_IMG) return; const pie = typeof kpie === 'function' ? kpie(n) : f.h; ex = ex || 1; ey = ey || 1;
+function vitCuadro(q, n, x, y, ex, ey, tinte) { const f = M.frames[n]; if (!f || !atlasImg(f)) return; const pie = typeof kpie === 'function' ? kpie(n) : f.h; ex = ex || 1; ey = ey || 1;
   const src = tinte && typeof kcuadro === 'function' ? kcuadro(n, tinte) : null; q.save(); q.translate(Math.round(x), Math.round(y)); q.scale(ex, ey);
   if (src) q.drawImage(src, -Math.round(f.px), -pie); else q.drawImage(atlasImg(f), f.x, f.y, f.w, f.h, -Math.round(f.px), -pie, f.w, f.h); q.restore(); }
 function vitPinta28(q, F, e, te, o) {
@@ -100,7 +100,7 @@ function vitPinta28(q, F, e, te, o) {
   q.save(); q.globalAlpha = alfa; if (rot) { q.translate(0, -12); q.rotate(rot); q.translate(0, 12); }
   for (const [lst, px, py] of piezas.slice().sort((a, b) => a[2] - b[2])) {
     const n = usa(lst); if (!onda) { vitCuadro(q, n, dx + px, py - alto, ex, ey, tinte); continue; }
-    const f = M.frames[n]; if (!f) continue; const pie = kpie(n); for (let r = 0; r < f.h; r += 2) { const ox = Math.round(Math.sin(r * 0.45 - te * 22) * 2.2 * onda); q.drawImage(atlasImg(f), f.x, f.y + r, f.w, 2, Math.round(dx + px - f.px + ox), Math.round(py - alto - pie + r), f.w, 2); } }
+    const f = M.frames[n]; if (!f || !atlasImg(f)) continue; const pie = kpie(n); for (let r = 0; r < f.h; r += 2) { const ox = Math.round(Math.sin(r * 0.45 - te * 22) * 2.2 * onda); q.drawImage(atlasImg(f), f.x, f.y + r, f.w, 2, Math.round(dx + px - f.px + ox), Math.round(py - alto - pie + r), f.w, 2); } }
   q.restore();
 }
 // La gota de plasma de hoy, que no tiene cuadro. Fluido rojo y naranja con quarks sueltos de todos los colores
@@ -312,7 +312,7 @@ function vitDetector(F, ctx, x, y, w, h, t, o) {
   ctx.font = '14px Goldman, sans-serif'; const tit = ctx.measureText('DETECTOR VIEW').width <= tw ? 'DETECTOR VIEW' : ctx.measureText('TRACKS').width <= tw ? 'TRACKS' : '';
   if (ancha) kitTx(ctx, tit, x + w - tw - 8, y + Math.max(26, Math.round(h * 0.22)), 14, '#e0fbff', 'left', 'Goldman'); else kitTx(ctx, tit, x + w - 10, y + 20, 14, '#e0fbff', 'right', 'Goldman');      /* arriba a la izquierda la ficha pone sus sellos */
   if (txt) { let px = 14, ls = vitLineas(ctx, txt, tw, px); const max = ancha ? Math.max(2, Math.floor((h - 40) / 17)) : 3; while (ls.length > max && px > 13) ls = vitLineas(ctx, txt, tw, --px);
-    if (ls.length > max) { ls = ls.slice(0, max); let l = ls[max - 1]; while (l && ctx.measureText(l + '…').width > tw) l = l.split(' ').slice(0, -1).join(' '); ls[max - 1] = l + '…'; }      // si aun así no cabe, corta por palabra entera
+    while (ls.length > max && px > 11) ls = vitLineas(ctx, txt, tw, --px);      // si aun así no cabe, la letra baja un punto más hasta 11 y nunca se corta
     const y0 = ancha ? Math.round(y + h / 2 - ls.length * 8.5 + 12) : Math.round(y + h - 10 - (ls.length - 1) * 16), x0 = ancha ? x + w - tw - 8 : x + 12;
     ls.forEach((l, i) => kitTx(ctx, l, x0, y0 + i * (ancha ? 17 : 16), px, '#c8d0ec', 'left')); }
   ctx.restore(); return { txt };

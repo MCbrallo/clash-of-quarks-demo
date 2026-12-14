@@ -1,18 +1,15 @@
-// Pintor: WebGL2 a pelo. Resolución interna 640 por 360, luz en un búfer aparte, personajes iluminados con sus normales,
+// Pintor: WebGL2 a pelo. Resolución interna de 640 por 360 o algo más según la ventana, luz en un búfer aparte, personajes iluminados con sus normales,
 // haces y rayos calculados en el sombreador, resplandor y etalonaje al final. Todo lo que el arte hacía en Python a un segundo
 // por fotograma, aquí en una pasada por la tarjeta gráfica.
 'use strict';
-// El alto interno es siempre 360. El ancho se ajusta una vez, al arrancar, a la forma de la pantalla: 640 en un monitor, hasta 800 en un móvil alargado.
-// Pantalla completa. Si el navegador deja pasar a pantalla completa, la forma es la de la pantalla entera y no la de la ventana,
-// porque el juego se pone a pantalla completa con el primer clic y así la llena sin franjas. Si no deja (iPhone, un marco sin permiso) o es una prueba, la de la ventana.
-// El alto virtual es fijo. El ancho sigue a la forma de la ventana, entre 640 (16:9) y 864 (un poco mas que 21:9), y cambia en caliente.
-// Antes se fijaba al cargar y, si la ventana cambiaba de forma (pantalla completa, barra de marcadores), quedaban franjas negras a los lados.
-// Quien lo cambia es ponAncho() de principal.js, que luego llama a PIN.reancho(). Va de cuatro en cuatro por los destinos a un cuarto.
-const VH = 360, VW_MIN = 640, VW_MAX = 864;
+// La medida interna sigue a la forma de la ventana para que nunca queden franjas. A 16:9 es 640 por 360. Más ancha, crece el ancho hasta 864.
+// Más alta, crece el alto hasta 480 (4:3). Quien la cambia es ponMedida() de principal.js, que luego llama a PIN.reancho(). Va de cuatro en cuatro por los destinos a un cuarto.
+const VH_MIN = 360, VH_MAX = 480, VW_MIN = 640, VW_MAX = 864;
+let VH = 360;
 let VW = (() => { try { const w = innerWidth, h = innerHeight; if (!(w > 0 && h > 0) || h > w * 1.05) return 640; return Math.min(VW_MAX, Math.max(VW_MIN, Math.round(VH * w / h / 4) * 4)); } catch (e) { return 640; } })();
 const VS_PANT = `#version 300 es
 in vec2 aP; out vec2 vUV; out vec2 vS;
-void main(){ vUV = aP*0.5+0.5; vS = vec2(vUV.x*@VW@.0, (1.0-vUV.y)*${VH}.0); gl_Position = vec4(aP,0.,1.); }`;
+void main(){ vUV = aP*0.5+0.5; vS = vec2(vUV.x*@VW@.0, (1.0-vUV.y)*@VH@.0); gl_Position = vec4(aP,0.,1.); }`;
 const COMUN = `#version 300 es
 precision highp float;
 vec3 scr(vec3 a, vec3 b){ return 1.0-(1.0-a)*(1.0-b); }
@@ -73,7 +70,7 @@ void main(){
 const VS_SPR = `#version 300 es
 in vec2 aP; uniform vec4 uCaja; uniform vec4 uRect; uniform vec2 uAtlas; uniform float uEsp; out vec2 vUV; out vec2 vS; out float vV;
 void main(){ vec2 s = uCaja.xy + aP*uCaja.zw; vS = s; vV = aP.y; float u = uEsp>0.5 ? 1.0-aP.x : aP.x;
-  vUV = (uRect.xy + vec2(u, aP.y)*uRect.zw)/uAtlas; gl_Position = vec4(s.x/@VW2@.0-1.0, 1.0-s.y/${VH / 2}.0, 0., 1.); }`;
+  vUV = (uRect.xy + vec2(u, aP.y)*uRect.zw)/uAtlas; gl_Position = vec4(s.x/@VW2@.0-1.0, 1.0-s.y/@VH2@.0, 0., 1.); }`;
 const FS_SPR = COMUN + `
 in vec2 vUV; in vec2 vS; in float vV; out vec4 o;
 uniform sampler2D uTex, uNor, uMasc; uniform vec3 uLP[4]; uniform vec3 uLC[4]; uniform vec3 uAmb; uniform float uCalor, uAlfa, uEsp; uniform vec4 uTinte; uniform int uModo; uniform vec2 uCam;
@@ -91,7 +88,7 @@ void main(){
     for(int i=0;i<4;i++){ float k=uLP[i].z; if(k<=0.) continue; vec3 Lv = normalize(vec3(uLP[i].xy, 0.5)); float d = max(dot(n,Lv),0.);
       float dq = d>0.72 ? 1. : d>0.4 ? 0.55 : d>0.14 ? 0.2 : 0.; acc += base*uLC[i]*(k*dq)*1.15 + uLC[i]*(k*step(0.99,dq)*0.16); }
     float ca = clamp(-n.y-0.15,0.,1.); float cq = (ca>0.5 ? 1. : ca>0.2 ? 0.5 : 0.)*uCalor; acc += (base*0.8+0.05)*vec3(1.,.42,.12)*cq*0.55;   // el fuego de abajo
-    acc = acc/(1.+0.9*max(acc-0.6,0.)); /* D995: la luz sumada se comprime antes */ rgb = pow(acc, vec3(1./2.2)); }
+    acc = acc/(1.+0.9*max(acc-0.6,0.)); /* la luz sumada se comprime antes */ rgb = pow(acc, vec3(1./2.2)); }
   if(n4.a>0.25) rgb = mix(rgb, uTinte.rgb, uTinte.a);
   if(uBorde.a>0. && uModo==0){ vec2 tx=1./uAtlas, lo=uRect.xy*tx, hi=(uRect.xy+uRect.zw)*tx; float f1=filo(uv,tx,lo,hi,1.);      // el texel de fuera lleva la luz de su carga
     if(uBorde.a<1.5) rgb = mix(rgb, uBorde.rgb, f1*0.8*min(uBorde.a,1.));
@@ -102,7 +99,7 @@ void main(){
 // ---- efectos de suelo: manchas, anillos, discos ----
 const VS_FX = `#version 300 es
 in vec2 aPos; in vec2 aLoc; in vec4 aCol; in vec4 aPar; out vec2 vL; out vec4 vC; out vec4 vP;
-void main(){ vL=aLoc; vC=aCol; vP=aPar; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/${VH / 2}.0, 0., 1.); }`;
+void main(){ vL=aLoc; vC=aCol; vP=aPar; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/@VH2@.0, 0., 1.); }`;
 const FS_FX = COMUN + `
 in vec2 vL; in vec4 vC; in vec4 vP; out vec4 o; uniform float uT; uniform int uOsc;
 void main(){ float r = length(vL), f = 0.; int tipo = int(vP.x+0.5);
@@ -118,7 +115,7 @@ void main(){ float r = length(vL), f = 0.; int tipo = int(vP.x+0.5);
 // ---- líneas con resplandor: relámpagos, crestas, trazas, avisos ----
 const VS_LIN = `#version 300 es
 in vec2 aPos; in vec4 aAB; in vec4 aCol; in vec4 aW; out vec2 vS; out vec4 vAB; out vec4 vC; out vec4 vW;
-void main(){ vS=aPos; vAB=aAB; vC=aCol; vW=aW; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/${VH / 2}.0, 0., 1.); }`;
+void main(){ vS=aPos; vAB=aAB; vC=aCol; vW=aW; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/@VH2@.0, 0., 1.); }`;
 const FS_LIN = COMUN + `
 in vec2 vS; in vec4 vAB; in vec4 vC; in vec4 vW; out vec4 o;
 void main(){ vec2 p=floor(vS)+0.5, ab=vAB.zw-vAB.xy; float t=clamp(dot(p-vAB.xy,ab)/max(dot(ab,ab),0.001),0.,1.); float d=length(p-(vAB.xy+ab*t));
@@ -127,7 +124,7 @@ void main(){ vec2 p=floor(vS)+0.5, ab=vAB.zw-vAB.xy; float t=clamp(dot(p-vAB.xy,
   o = vec4((vC.rgb*res + mix(vC.rgb, vec3(1.), 0.72)*nuc)*vC.a, 1.); }`;
 const VS_PUN = `#version 300 es
 in vec2 aPos; in vec4 aCol; in float aTam; out vec4 vC;
-void main(){ vC=aCol; gl_PointSize=aTam; gl_Position = vec4((floor(aPos.x)+0.5*aTam)/@VW2@.0-1.0, 1.0-(floor(aPos.y)+0.5*aTam)/${VH / 2}.0, 0., 1.); }`;
+void main(){ vC=aCol; gl_PointSize=aTam; gl_Position = vec4((floor(aPos.x)+0.5*aTam)/@VW2@.0-1.0, 1.0-(floor(aPos.y)+0.5*aTam)/@VH2@.0, 0., 1.); }`;
 const FS_PUN = `#version 300 es
 precision highp float; in vec4 vC; out vec4 o; void main(){ o = vec4(vC.rgb*vC.a, 1.); }`;
 // ---- haces de la máquina y rayos de choque, calculados píxel a píxel ----
@@ -135,12 +132,12 @@ precision highp float; in vec4 vC; out vec4 o; void main(){ o = vec4(vC.rgb*vC.a
 // Sirven para lo que tiene cuerpo y no es luz, como una hoja, una guarda o una media luna rellena. Con luz = 1 suman como las manchas, pero sin núcleo blanco.
 const VS_SOL = `#version 300 es
 in vec2 aPos; in vec4 aCol; out vec4 vC;
-void main(){ vC=aCol; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/${VH / 2}.0, 0., 1.); }`;
+void main(){ vC=aCol; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/@VH2@.0, 0., 1.); }`;
 const FS_SOL = `#version 300 es
 precision highp float; in vec4 vC; out vec4 o; uniform int uLuz;
 void main(){ if(uLuz==1) o = vec4(vC.rgb*vC.a, 1.); else o = vC; }`;
 const VS_HAZ = `#version 300 es
-in vec2 aPos; out vec2 vS; void main(){ vS=aPos; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/${VH / 2}.0, 0., 1.); }`;
+in vec2 aPos; out vec2 vS; void main(){ vS=aPos; gl_Position = vec4(aPos.x/@VW2@.0-1.0, 1.0-aPos.y/@VH2@.0, 0., 1.); }`;
 const FS_HAZ = COMUN + `
 in vec2 vS; out vec4 o; uniform vec4 uAB; uniform float uT, uEdad, uOff, uSem, uLargo; uniform int uTipo; uniform sampler2D uMasc; uniform vec2 uCam; uniform float uRefl, uAmbar;
 const vec3 AZUL=vec3(.25,.55,1.), CIAN=vec3(.55,.94,1.), ROSA=vec3(1.,.36,.7), VIOL=vec3(.62,.42,1.);
@@ -181,14 +178,14 @@ void main(){ vec3 c=texture(uTex,vUV).rgb*0.227; c+=(texture(uTex,vUV+uDir*1.385
 const FS_FINAL = COMUN + `in vec2 vUV; out vec4 o; uniform sampler2D uTex, uB1, uB2; uniform float uDestello, uJefe; uniform vec3 uDano; uniform vec4 uL0, uL1, uL2, uL3, uHo, uOg0, uOg1, uOs, uZo;      /* uHo agujero negro, uOg onda gravitacional, uOs luz del mundo. Son de las ultis de la ola 11 */
 // Lente: lo muy pesado deforma lo que tiene detrás. Cada lente es centro, radio y fuerza, en píxeles internos.
 vec2 lente(vec2 p, vec4 L){ if(L.z<=0.) return vec2(0.); vec2 d=p-L.xy; float r=length(d), k=clamp(1.-r/L.z,0.,1.); return -d/max(r,0.001)*L.w*k*k*(1.-k)*6.75; }
-void main(){ vec2 p=vec2(vUV.x*@VW@.0,(1.-vUV.y)*${VH}.0); vec2 q=lente(p,uL0)+lente(p,uL1)+lente(p,uL2)+lente(p,uL3);
+void main(){ vec2 p=vec2(vUV.x*@VW@.0,(1.-vUV.y)*@VH@.0); vec2 q=lente(p,uL0)+lente(p,uL1)+lente(p,uL2)+lente(p,uL3);
   vec2 q0=q;
   if(uHo.w>0.){ vec2 d=p-uHo.xy; float r=max(length(d),0.5), a=uHo.w*uHo.w/r*smoothstep(uHo.w*9.,uHo.w*2.5,r); q-=d/r*min(a,r+uHo.w); }      // lente de Einstein: la luz se curva hacia la masa y lo de detrás asoma por el borde
-  if(uOg0.z!=0.){ vec2 d=p-uOg0.xy; float r=length(d), h=uOg0.z*sin(6.2832*r/uOg0.w-uOg1.x)*smoothstep(uOg1.y,uOg1.y-uOg0.w*0.8,r)*clamp(r/24.,0.,1.); vec2 e=p-vec2(@VW2@.0,${VH / 2}.0); float cs=cos(2.*uOg1.z), sn=sin(2.*uOg1.z); q+=0.5*h*vec2(e.x*cs+e.y*sn, e.x*sn-e.y*cs); }      // onda gravitacional: estira un eje y encoge el otro
+  if(uOg0.z!=0.){ vec2 d=p-uOg0.xy; float r=length(d), h=uOg0.z*sin(6.2832*r/uOg0.w-uOg1.x)*smoothstep(uOg1.y,uOg1.y-uOg0.w*0.8,r)*clamp(r/24.,0.,1.); vec2 e=p-vec2(@VW2@.0,@VH2@.0); float cs=cos(2.*uOg1.z), sn=sin(2.*uOg1.z); q+=0.5*h*vec2(e.x*cs+e.y*sn, e.x*sn-e.y*cs); }      // onda gravitacional: estira un eje y encoge el otro
   vec2 qc=q0+(q-q0)*0.18;
   if(uZo.z>0.) q-=(p-uZo.xy)*(1.-1./uZo.z);      // el espacio que se estira por igual en todas direcciones
-  vec2 uv=vUV+vec2(q.x/@VW@.0,-q.y/${VH}.0);
-  vec3 c=texture(uTex,uv).rgb; { if(dot(qc,qc)>0.02){ c.r=texture(uTex,uv+vec2(qc.x/@VW@.0,-qc.y/${VH}.0)*0.14).r; c.b=texture(uTex,uv-vec2(qc.x/@VW@.0,-qc.y/${VH}.0)*0.14).b; } } if(uOs.w>0.){ float lu=dot(c,vec3(.3,.5,.2)); c*=mix(vec3(1.),uOs.rgb,uOs.w*(1.-smoothstep(.35,.85,lu))); } /* baja lo oscuro y respeta lo que brilla, que es la ulti */ c=scr(c,texture(uB1,vUV).rgb*0.34); c=scr(c,texture(uB2,vUV).rgb*0.3);
+  vec2 uv=vUV+vec2(q.x/@VW@.0,-q.y/@VH@.0);
+  vec3 c=texture(uTex,uv).rgb; { if(dot(qc,qc)>0.02){ c.r=texture(uTex,uv+vec2(qc.x/@VW@.0,-qc.y/@VH@.0)*0.14).r; c.b=texture(uTex,uv-vec2(qc.x/@VW@.0,-qc.y/@VH@.0)*0.14).b; } } if(uOs.w>0.){ float lu=dot(c,vec3(.3,.5,.2)); c*=mix(vec3(1.),uOs.rgb,uOs.w*(1.-smoothstep(.35,.85,lu))); } /* baja lo oscuro y respeta lo que brilla, que es la ulti */ c=scr(c,texture(uB1,vUV).rgb*0.34); c=scr(c,texture(uB2,vUV).rgb*0.3);
   c=scr(c, vec3(.92,.98,1.)*uDestello); if(uHo.z>0.) c*=smoothstep(uHo.z*0.9,uHo.z*1.06,length(p-uHo.xy)); c=clamp(c,0.,1.); float g=dot(c,vec3(.2126,.7152,.0722));
   c=c*0.62+c*c*(3.-2.*c)*0.38; c+=pow(1.-g,3.)*vec3(0.,.01,.03)+pow(g,3.)*vec3(.02,.008,-.01);
   float vi=length((vUV-0.5)/vec2(0.7,0.82)); c*=1.-0.34*pow(clamp(vi-0.6,0.,1.),1.5);
@@ -204,6 +201,7 @@ class Pintor {
     this.programas();
     gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL, false);
     this.t = {}; for (const k of ['bajo', 'lab', 'mascaras', 'cristal', 'atlas', 'atlas_n']) this.t[k] = this.textura(imgs[k]);
+    // Las páginas del atlas que no son la 0 llegan después del menú. Hasta entonces son un píxel transparente y lo suyo no se ve.
     this.pags = (meta.paginas || [meta.atlas]).map((d, i) => i ? { c: this.textura(imgs['atlas_p' + i]), n: this.textura(imgs['atlas_p' + i + '_n']), w: d[0], h: d[1] } : { c: this.t.atlas, n: this.t.atlas_n, w: d[0], h: d[1] });      
     this.cuad = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.cuad); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, -1, 1, 1, -1, 1, 1]), gl.STATIC_DRAW);
     this.unit = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, this.unit); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([0, 0, 1, 0, 0, 1, 0, 1, 1, 0, 1, 1]), gl.STATIC_DRAW);
@@ -215,7 +213,7 @@ class Pintor {
     this.sol = new Float32Array(6 * 3 * 7000); this.nSol = 0; this.solL = []; this.solTmp = new Float32Array(6 * 3 * 7000);      // sólidos
     this.uLp = new Float32Array(160); this.uLc = new Float32Array(160);
   }
-  // Lo que depende del ancho virtual: los sombreadores, que lo llevan escrito dentro (@VW@), y los destinos intermedios. reancho() los rehace cuando VW cambia
+  // Lo que depende de la medida virtual: los sombreadores, que la llevan escrita dentro (@VW@, @VH@), y los destinos intermedios. reancho() los rehace cuando cambia
   programas() { const P = (vs, fs) => this.programa(vs, fs);
     this.pLuz = P(VS_PANT, FS_LUZ); this.pFondo = P(VS_PANT, FS_FONDO); this.pSpr = P(VS_SPR, FS_SPR); this.pFx = P(VS_FX, FS_FX); this.pLin = P(VS_LIN, FS_LIN);
     this.pPun = P(VS_PUN, FS_PUN); this.pHaz = P(VS_HAZ, FS_HAZ); this.pClaro = P(VS_PANT, FS_CLARO); this.pBorr = P(VS_PANT, FS_BORR); this.pFinal = P(VS_PANT, FS_FINAL); this.pSol = P(VS_SOL, FS_SOL); }
@@ -227,7 +225,7 @@ class Pintor {
     this.programas(); this.destinos(); gl.bindFramebuffer(gl.FRAMEBUFFER, null); }
   programa(vs, fs) {
     const gl = this.gl, c = (tipo, src) => { const s = gl.createShader(tipo); gl.shaderSource(s, src); gl.compileShader(s); if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s) + '\n' + src.split('\n').slice(0, 6).join('\n')); return s; };
-    const pon = (q) => q.split('@VW2@').join(String(VW / 2)).split('@VW@').join(String(VW));      /* el ancho virtual de ahora, escrito en el sombreador */
+    const pon = (q) => q.split('@VW2@').join(String(VW / 2)).split('@VW@').join(String(VW)).split('@VH2@').join(String(VH / 2)).split('@VH@').join(String(VH));      /* la medida virtual de ahora, escrita en el sombreador */
     const p = gl.createProgram(), sv = c(gl.VERTEX_SHADER, pon(vs)), sf = c(gl.FRAGMENT_SHADER, pon(fs)); gl.attachShader(p, sv); gl.attachShader(p, sf); gl.linkProgram(p); gl.deleteShader(sv); gl.deleteShader(sf);
     if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw new Error(gl.getProgramInfoLog(p));
     const u = {}; const n = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS);
@@ -236,7 +234,8 @@ class Pintor {
     for (let i = 0; i < na; i++) { const inf = gl.getActiveAttrib(p, i); a[inf.name] = gl.getAttribLocation(p, inf.name); }
     return { p, u, a };
   }
-  textura(img) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+  ponPagina(i, color, normales) { const P = this.pags[i]; if (!P) return; P.c = this.textura(color); P.n = this.textura(normales); }
+  textura(img) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); if (img) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); return t; }
   destino(w, h, filtro) { const gl = this.gl, t = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA8, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null);
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, filtro); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, filtro); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);

@@ -20,19 +20,19 @@ const AMBAR = [1, 0.74, 0.28], CIAN = [0.55, 0.94, 1], AMAR = [1, 0.88, 0.25], R
 const QR = [1, 0.27, 0.22], QG = [0.27, 1, 0.4], QB = [0.28, 0.52, 1], NARANJA = [1, 0.5, 0.15];
 // ---------- contenido ----------
 const FUERZAS = [
-  { n: 'Fotón', tecla: '1', col: AMBAR, cad: 0.19, dano: 10 },      // electromagnética: toca lo que tiene carga
+  { n: 'Photon', tecla: '1', col: AMBAR, cad: 0.19, dano: 10 },      // electromagnética: toca lo que tiene carga
   { n: 'Gluon', tecla: '2', col: QG, cad: 0.42, dano: 26 },          // fuerte: toca lo que está hecho de quarks. Látigo corto
   { n: 'W', tecla: '3', col: VIOL, cad: 0.7, dano: 0 },              // débil: no rompe, transforma. Cambia cada partícula por su pareja. Es lenta y lo único que nota un neutrino
 ];
 // Instrumentos: la forma de entregar cada fuerza. La tabla de tipos no cambia con el instrumento, solo cambia cómo llega el golpe.
 // Añadir un arma es añadir una fila aquí y, si dispara de una manera nueva, una función en DISPARA.
 const INSTRUMENTOS = {
-  emisor: { fuerza: 0, n: 'Emisor de fotones', cad: 0.19, dano: 10, dispara: 'perno', vel: 34, vida: 0.65, patada: 1.2 },
-  latigo: { fuerza: 1, n: 'Látigo de gluones', cad: 0.42, dano: 26, dispara: 'latigo', alcance: 4.8, patada: -2.2 },
-  lanzaW: { fuerza: 2, n: 'Lanzador W', cad: 0.7, dano: 0, dispara: 'orbe', vel: 15, vida: 1.1, radio: 1.5, patada: 3.2 },
-  laser: { fuerza: 0, n: 'Láser', d: 'Rayo continuo. Engorda mientras sigue al mismo blanco', cad: 0.05, dano: 2, dispara: 'laser', alcance: 200, patada: 0.3 },       /* sin alcance práctico: el rayo llega hasta la pared o hasta lo primero que lo pare */                       // emisión estimulada: cada fotón saca un gemelo
-  chorro: { fuerza: 1, n: 'Chorro', d: 'Chorro estrecho y largo. Si rompe algo, sigue desde ahí. No trae los quarks', cad: 0.5, dano: 20, dispara: 'chorro', alcance: 9, patada: 2.4 },   // hadronización: lo que revienta sale en chorro
-  canonZ: { fuerza: 2, n: 'Cañón Z', d: 'Empuja y aturde sin transformar, también al neutrino. Se rompe en dos mitades opuestas', cad: 0.8, dano: 0, dispara: 'orbeZ', vel: 15, vida: 1.1, radio: 2.2, patada: 3.2 },   // corriente neutra
+  emisor: { fuerza: 0, n: 'Photon emitter', cad: 0.19, dano: 10, dispara: 'perno', vel: 34, vida: 0.65, patada: 1.2 },
+  latigo: { fuerza: 1, n: 'Gluon whip', cad: 0.42, dano: 26, dispara: 'latigo', alcance: 4.8, patada: -2.2 },
+  lanzaW: { fuerza: 2, n: 'W launcher', cad: 0.7, dano: 0, dispara: 'orbe', vel: 15, vida: 1.1, radio: 1.5, patada: 3.2 },
+  laser: { fuerza: 0, n: 'Laser', d: 'Continuous ray. It grows while it stays on the same target', cad: 0.05, dano: 2, dispara: 'laser', alcance: 200, patada: 0.3 },       /* sin alcance práctico: el rayo llega hasta la pared o hasta lo primero que lo pare */                       // emisión estimulada: cada fotón saca un gemelo
+  chorro: { fuerza: 1, n: 'Jet', d: 'Narrow, long jet. If it breaks something, it carries on from there. It doesn\'t bring the quarks', cad: 0.5, dano: 20, dispara: 'chorro', alcance: 9, patada: 2.4 },   // hadronización: lo que revienta sale en chorro
+  canonZ: { fuerza: 2, n: 'Z cannon', d: 'It pushes and stuns without transforming, the neutrino too. It splits into two opposite halves', cad: 0.8, dano: 0, dispara: 'orbeZ', vel: 15, vida: 1.1, radio: 2.2, patada: 3.2 },   // corriente neutra
 };
 const DISPARA = {
   perno(J, I, bx, by) { G.tiros.push({ k: 0, x: bx, y: by, x0: bx, y0: by, vx: J.fx * I.vel, vy: J.fy * I.vel, v: I.vida, no: {}, reb: J.m.rebote, f: 1, d: I.dano }); },
@@ -112,7 +112,7 @@ const SUC_OLEADA = 40, SIGMA_OLEADA = 0.34;                       // la oleada p
 // Dificultad de serie. dano multiplica todo lo que recibe el físico, cura lo que devuelve cada fin de oleada y presion lo que nace en cada choque.
 const DIF = { dano: 1.4, cura: 0.7, presion: 0, jefeViejo: false, fondo: 1 };
 // Niveles de luminosidad. Más luminosidad es más choques por segundo: más monstruos, más daño y menos cura. El 1 es el de siempre y el 0 es para empezar.
-// Se abre uno por encima del mejor ganado. El bot experto los calibra.
+// Se abre uno por encima del mejor ganado.
 function nivel(n) { n = clamp(Math.round(n), 0, 10); DIF.nivel = n; DIF.dano = n === 0 ? 1.0 : 1.4 + 0.1 * (n - 1) + (n > 5 ? 0.12 * (n - 5) : 0); DIF.cura = n === 0 ? 1 : n >= 9 ? 0.4 : n >= 6 ? 0.55 : 0.7; DIF.presion = n === 0 ? -1 : Math.floor((n - 1) / 2) + (n >= 8 ? 1 : 0); }      // el bot bueno gana unas 7 de cada 10 y el novato 2
 // Curva de oleadas suave, pensada para 30 oleadas con un jefe cada 5. Apagada por defecto, así que no cambia el equilibrio activo.
 // Se enciende antes de empezar la partida con la bandera global __curva9 o con el ajuste curva9 de GU, y queda fija en G.c9.
@@ -149,61 +149,61 @@ function c9Oleada(dt) {      /* la oleada pasa por tiempo de máquina y la de je
 // Programas del turno. Cada noche la máquina corre un experimento real. Decide qué sale del choque, con qué peso y en qué orden entra cada cosa nueva.
 // Las siete primeras noches van con la puesta en marcha, que es el plan fijo de aprendizaje (C2).
 const PROGRAMAS = {
-  fijo: { fondo: 4, n: 'Puesta en marcha', donde: '', obj: 'pion', objN: 'El rho, que se deshace en dos piones', orden: ['pion', 'We', 'KK', 'par_e', 'neutron', 'par_p', 'Wmu'], peso: {} },
-  lhc: { fondo: 3, n: 'Protón contra protón', donde: 'como el LHC del CERN', obj: 'kaon', objN: 'El mesón B, por sus kaones, como LHCb', orden: ['pion', 'KK', 'neutron', 'We', 'par_p', 'Wmu', 'par_e', 'KL'], peso: { proton: 2, pion: 2, KK: 2 } },
-  lep: { fondo: 14, n: 'Electrón contra positrón', donde: 'como LEP en el CERN', obj: 'chispa', objN: 'El Z, que se deshace en electrón y positrón', orden: ['We', 'par_e', 'Wmu', 'pion', 'KK', 'neutron', 'par_p', 'par_tau'], peso: { chispa: 2, We: 2, par_e: 2 } },
-  tevatron: { fondo: 3, n: 'Protón contra antiprotón', donde: 'como el Tevatrón de Fermilab', obj: 'muon', objN: 'El quark top, por el muon de su W', orden: ['par_p', 'pion', 'KK', 'We', 'neutron', 'Wmu', 'par_e'], peso: { par_p: 3, KK: 1.5 } },
-  hera: { fondo: 4.5, n: 'Electrón contra protón', donde: 'como HERA en DESY', obj: 'proton', objN: 'El protón por dentro, roto por el electrón', orden: ['We', 'neutron', 'pion', 'Wmu', 'KK', 'par_e', 'par_p'], peso: { chispa: 1.5, neutron: 2 } },
-  kaones: { fondo: 14, n: 'Haz de kaones', donde: 'como NA48 en el CERN', obj: 'pion', objN: 'El kaón largo que a veces da dos piones, la violación de CP', orden: ['KK', 'pion', 'Wmu', 'We', 'neutron', 'par_e', 'par_p', 'KL'], peso: { KK: 3 } },
+  fijo: { fondo: 4, n: 'The machine is still warming up', donde: '', obj: 'pion', objN: 'The rho, a particle we know well. | It decays into two pions. Finding it shows the detector works', orden: ['pion', 'We', 'KK', 'par_e', 'neutron', 'par_p', 'Wmu'], peso: {} },
+  lhc: { fondo: 3, n: 'Protons hit protons', donde: 'like the LHC at CERN', obj: 'kaon', objN: 'The B meson, which shows how matter and antimatter differ. | It often decays into kaons', orden: ['pion', 'KK', 'neutron', 'We', 'par_p', 'Wmu', 'par_e', 'KL'], peso: { proton: 2, pion: 2, KK: 2 } },
+  lep: { fondo: 14, n: 'Electrons hit positrons', donde: 'like LEP at CERN', obj: 'chispa', objN: 'The Z boson, which carries the weak force. | It can decay into an electron and a positron', orden: ['We', 'par_e', 'Wmu', 'pion', 'KK', 'neutron', 'par_p', 'par_tau'], peso: { chispa: 2, We: 2, par_e: 2 } },
+  tevatron: { fondo: 3, n: 'Protons hit antiprotons', donde: 'like the Tevatron at Fermilab', obj: 'muon', objN: 'The top quark, the heaviest elementary particle. | It decays at once and can leave a muon behind', orden: ['par_p', 'pion', 'KK', 'We', 'neutron', 'Wmu', 'par_e'], peso: { par_p: 3, KK: 1.5 } },
+  hera: { fondo: 4.5, n: 'Electrons hit protons', donde: 'like HERA at DESY', obj: 'proton', objN: 'What is inside the proton. | The electrons hit protons hard enough to see their quarks', orden: ['We', 'neutron', 'pion', 'Wmu', 'KK', 'par_e', 'par_p'], peso: { chispa: 1.5, neutron: 2 } },
+  kaones: { fondo: 14, n: 'The machine fires a beam of kaons', donde: 'like NA48 at CERN', obj: 'pion', objN: 'The long lived kaon that sometimes decays into two pions. | That rare decay shows matter and antimatter are not exact mirrors', orden: ['KK', 'pion', 'Wmu', 'We', 'neutron', 'par_e', 'par_p', 'KL'], peso: { KK: 3 } },
 };
 const PROG_SORTEO = ['lhc', 'lep', 'tevatron', 'hera', 'kaones'];
 const ANTI = (c) => c === QR ? [0.25, 0.95, 1] : c === QG ? [1, 0.4, 0.95] : [1, 0.92, 0.3];      // el anticolor se pinta con el complementario
 // Mejoras: piezas de la máquina. fam dice a qué se engancha: 0 Fotón, 1 Gluon, 2 W, 3 el físico.
 const MEJORAS = [
-  { id: 'lum', fam: 0, n: 'Luminosidad', d: 'Fotón dispara un # % más rápido', ops: [['cadF', 'mul', 0.77]] },
-  { id: 'gam', fam: 0, n: 'Rayo gamma', d: 'Fotón pega un # % más', ops: [['danF', 'mul', 1.35]] },
-  { id: 'com', fam: 0, n: 'Compton', d: 'El fotón rebota hacia otro blanco con carga. Rebotes, #', ops: [['rebote', 'add', 1]] },
-  { id: 'cue', fam: 1, n: 'Cuerda tensa', d: 'El gancho llega un # % más lejos', ops: [['alcG', 'mul', 1.5]] },
-  { id: 'aco', fam: 1, n: 'Acoplo fuerte', d: 'Gluon pega un # % más', ops: [['danG', 'mul', 1.6]] },
-  { id: 'tra', fam: 1, n: 'Trampa de color', d: 'Los quarks tardan más en volver a unirse y se capturan de más lejos', ops: [['tRec', 'add', 5], ['rCap', 'mul', 2]] },
-  { id: 'sec', fam: 2, n: 'Sección eficaz', d: 'El estallido de W abarca un # % más', ops: [['radW', 'mul', 1.8]] },
-  { id: 'par', fam: 2, n: 'Par de W', d: 'W dispara un # % más rápido', ops: [['cadW', 'mul', 0.7]] },
-  { id: 'vid', fam: 2, n: 'Vida media', d: 'Lo que W transforma tarda un # % más en reaccionar', ops: [['atW', 'mul', 3]] },
-  { id: 'plo', fam: 3, n: 'Blindaje de plomo', d: 'Recibes un # % menos de daño', menos: true, ops: [['plomo', 'mul', 0.9]] },
-  { id: 'cri', fam: 3, n: 'Criostato', d: 'La esquiva se recarga un # % antes', menos: true, ops: [['dash', 'mul', 0.8]] },
-  { id: 'cal', fam: 3, n: 'Calorímetro', d: 'Cada suceso te devuelve # de vida, hasta 20 por oleada', ops: [['calor', 'add', 0.5]] },
-  { id: 'ilas', fam: 0, n: 'Láser', inst: 'laser', ops: [] }, { id: 'icho', fam: 1, n: 'Chorro', inst: 'chorro', ops: [] }, { id: 'izzz', fam: 2, n: 'Cañón Z', inst: 'canonZ', ops: [] },
-  { id: 'tcam', fam: 4, n: 'Campo magnético', tec: 'campo', ops: [] }, { id: 'tcol', fam: 4, n: 'Colimador', tec: 'colimador', ops: [] }, { id: 'ttun', fam: 4, n: 'Túnel', tec: 'tunel', ops: [] }, { id: 'tlia', fam: 4, n: 'Liana', tec: 'liana', ops: [] },
+  { id: 'lum', fam: 0, n: 'Luminosity', d: 'More collisions per second. Photon fires # % faster', ops: [['cadF', 'mul', 0.77]] },
+  { id: 'gam', fam: 0, n: 'Gamma ray', d: 'Higher energy light. Photon hits # % harder', ops: [['danF', 'mul', 1.35]] },
+  { id: 'com', fam: 0, n: 'Compton', d: 'The photon bounces to another charged target. Bounces, #', ops: [['rebote', 'add', 1]] },
+  { id: 'cue', fam: 1, n: 'Taut string', d: 'The hook reaches # % further', ops: [['alcG', 'mul', 1.5]] },
+  { id: 'aco', fam: 1, n: 'Strong coupling', d: 'The strong force grips harder. Gluon hits # % harder', ops: [['danG', 'mul', 1.6]] },
+  { id: 'tra', fam: 1, n: 'Colour trap', d: 'Quarks take longer to rejoin and can be captured from further away', ops: [['tRec', 'add', 5], ['rCap', 'mul', 2]] },
+  { id: 'sec', fam: 2, n: 'Cross section', d: 'A bigger target area for the W. Its blast covers # % more', ops: [['radW', 'mul', 1.8]] },
+  { id: 'par', fam: 2, n: 'W pair', d: 'W fires # % faster', ops: [['cadW', 'mul', 0.7]] },
+  { id: 'vid', fam: 2, n: 'Lifetime', d: 'What the W changes lives longer. It takes # % longer to react', ops: [['atW', 'mul', 3]] },
+  { id: 'plo', fam: 3, n: 'Lead shielding', d: 'You take # % less damage', menos: true, ops: [['plomo', 'mul', 0.9]] },
+  { id: 'cri', fam: 3, n: 'Cryostat', d: 'Your dodge recharges # % sooner', menos: true, ops: [['dash', 'mul', 0.8]] },
+  { id: 'cal', fam: 3, n: 'Calorimeter', d: 'Each particle you measure gives back # health, up to 20 per wave', ops: [['calor', 'add', 0.5]] },
+  { id: 'ilas', fam: 0, n: 'Laser', inst: 'laser', ops: [] }, { id: 'icho', fam: 1, n: 'Jet', inst: 'chorro', ops: [] }, { id: 'izzz', fam: 2, n: 'Z cannon', inst: 'canonZ', ops: [] },
+  { id: 'tcam', fam: 4, n: 'Magnetic field', tec: 'campo', ops: [] }, { id: 'tcol', fam: 4, n: 'Collimator', tec: 'colimador', ops: [] }, { id: 'ttun', fam: 4, n: 'Tunnel', tec: 'tunel', ops: [] }, { id: 'tlia', fam: 4, n: 'Vine', tec: 'liana', ops: [] },
 ];
 // Técnicas: piezas de la máquina y del detector que el físico acciona. Una ranura, con recarga.
 const TECNICAS = {
-  campo: { n: 'Campo magnético', c: 'Campo', d: 'Seis segundos de campo. Lo que tiene carga gira y no llega. Lo ligero gira más', cd: 22, dur: 6 },
-  colimador: { n: 'Colimador', c: 'Colim.', d: 'Dos mordazas cierran un pasillo delante de ti. Al neutrino no lo paran', cd: 16 },
-  tunel: { n: 'Túnel', c: 'Túnel', d: 'Apareces al otro lado, hasta nueve metros', cd: 8 },
-  liana: { n: 'Liana', c: 'Liana', d: 'El gancho se agarra a un hadrón pesado y eres tú quien va hasta él', cd: 7 },      // la fuerte tira. Si lo que agarras pesa más que tú, el que se mueve eres tú
+  campo: { n: 'Magnetic field', c: 'Field', d: 'Six seconds of field. Charged things spin and can\'t reach you. Light things spin more', cd: 22, dur: 6 },
+  colimador: { n: 'Collimator', c: 'Collim.', d: 'Two jaws close a lane in front of you. They don\'t stop the neutrino', cd: 16 },
+  tunel: { n: 'Tunnel', c: 'Tunnel', d: 'You reappear on the other side, up to nine metres', cd: 8 },
+  liana: { n: 'Vine', c: 'Vine', d: 'The hook grabs a heavy hadron and you\'re the one who goes to it', cd: 7 },      // la fuerte tira. Si lo que agarras pesa más que tú, el que se mueve eres tú
 };
 const GIRO = { chispa: 5.5, muon: 5.0, pion: 4.5, proton: 1.3 };              // metros por segundo de deriva en el campo. Cuanta menos masa, más se tuerce. Lo neutro, nada
 // Rareza: la misma pieza, más fuerte. Se lee por los aros de luz que lleva encima. La legendaria es de oro.
-// Lo que está abierto en el laboratorio. Cada partida jugada abre más piezas y rarezas. Los bots y la medición juegan con todo abierto (acceso 99).
+// Lo que está abierto en el laboratorio. Cada partida jugada abre más piezas y rarezas. 
 const ACCESO = [
   { ids: ['tcam', 'ttun', 'lum', 'gam', 'cue', 'aco', 'sec', 'par', 'plo', 'cri'], rar: 0 },
   { ids: ['com', 'tra'], rar: 1 }, { ids: ['tcol', 'tlia', 'vid', 'cal'], rar: 1 }, { ids: ['ilas'], rar: 2 }, { ids: ['icho'], rar: 2 }, { ids: ['izzz'], rar: 3 },
 ];
 function abiertas(a) { const ids = new Set(); let rar = 0; ACCESO.forEach((n, i) => { if (i <= a) { n.ids.forEach(k => ids.add(k)); rar = Math.max(rar, n.rar); } }); return { ids, rar }; }
-const RAREZAS = [{ n: 'común', k: 1 }, { n: 'rara', k: 1.5 }, { n: 'épica', k: 2.2 }, { n: 'legendaria', k: 3.2 }];
+const RAREZAS = [{ n: 'common', k: 1 }, { n: 'rare', k: 1.5 }, { n: 'epic', k: 2.2 }, { n: 'legendary', k: 3.2 }];
 // En los niveles la pausa de piezas sale cada dos oleadas y no en todas. Son cuatro paradas y no nueve, asi que cada pieza vale casi el doble
 const NIV_PIEZA_K = 1.8, rarK = (rar) => RAREZAS[rar].k * (G && G.niv ? NIV_PIEZA_K : 1);
 const valorMejora = (op, k) => op[1] === 'add' ? op[2] * k : op[2] < 1 ? Math.max(0.35, 1 - (1 - op[2]) * k) : 1 + (op[2] - 1) * k;
 // Sinergias con nombre. Dos piezas que juntas son un fenómeno de verdad dan algo más.
 const SINERGIAS = [
-  { a: 'com', b: 'gam', n: 'Cascada electromagnética', d: 'Cada rebote del fotón pega más y rebota una vez más', ops: [['danF', 'mul', 1.25], ['rebote', 'add', 1]] },
-  { a: 'aco', b: 'tra', n: 'Confinamiento', d: 'Los quarks tardan más en volver y el Gluon pega más', ops: [['tRec', 'add', 3], ['danG', 'mul', 1.2]] },
-  { a: 'sec', b: 'vid', n: 'Resonancia', d: 'El estallido de W es más ancho y lo que cambia tarda más', ops: [['radW', 'mul', 1.2], ['atW', 'mul', 1.3]] },
-  { a: 'par', b: 'sec', n: 'Corriente cargada', d: 'La W dispara todavía más rápido', ops: [['cadW', 'mul', 0.88]] },
-  { a: 'plo', b: 'cal', n: 'Calorímetro de muestreo', d: 'Plomo y centelleador. Más vida por suceso', ops: [['calor', 'add', 0.3]] },
-  { a: 'cri', b: 'tcam', n: 'Imán superconductor', d: 'La técnica y la esquiva se recargan antes', ops: [['tecCd', 'mul', 0.85], ['dash', 'mul', 0.9]] },
-  { a: 'lum', b: 'tcol', n: 'Haz enfocado', d: 'El Fotón dispara más rápido y la técnica vuelve antes', ops: [['cadF', 'mul', 0.92], ['tecCd', 'mul', 0.85]] },
-  { a: 'cue', b: 'tlia', n: 'Tubo de flujo', d: 'El gancho llega más lejos y la Liana vuelve antes', ops: [['alcG', 'mul', 1.15], ['tecCd', 'mul', 0.85]] },
+  { a: 'com', b: 'gam', n: 'Electromagnetic shower', d: 'Each photon bounce hits harder and bounces once more', ops: [['danF', 'mul', 1.25], ['rebote', 'add', 1]] },
+  { a: 'aco', b: 'tra', n: 'Confinement', d: 'Quarks stay apart longer and the Gluon hits harder', ops: [['tRec', 'add', 3], ['danG', 'mul', 1.2]] },
+  { a: 'sec', b: 'vid', n: 'Resonance', d: 'The W blast is wider and whatever it changes takes longer', ops: [['radW', 'mul', 1.2], ['atW', 'mul', 1.3]] },
+  { a: 'par', b: 'sec', n: 'Charged current', d: 'The W fires even faster', ops: [['cadW', 'mul', 0.88]] },
+  { a: 'plo', b: 'cal', n: 'Sampling calorimeter', d: 'Layers of lead and light sensors. More health per particle', ops: [['calor', 'add', 0.3]] },
+  { a: 'cri', b: 'tcam', n: 'Superconducting magnet', d: 'Skill and dodge recharge sooner', ops: [['tecCd', 'mul', 0.85], ['dash', 'mul', 0.9]] },
+  { a: 'lum', b: 'tcol', n: 'Focused beam', d: 'The Photon fires faster and the skill comes back sooner', ops: [['cadF', 'mul', 0.92], ['tecCd', 'mul', 0.85]] },
+  { a: 'cue', b: 'tlia', n: 'Flux tube', d: 'The hook reaches further and the Vine comes back sooner', ops: [['alcG', 'mul', 1.15], ['tecCd', 'mul', 0.85]] },
 ];
 const TEC_ID = { tcam: 'campo', tcol: 'colimador', ttun: 'tunel', tlia: 'liana' };
 const tiene = (id) => TEC_ID[id] ? G.J.tec === TEC_ID[id] : G.mejoras.some(q => q.slice(0, -1) === id);
@@ -213,20 +213,19 @@ function compruebaSinergias() { const J = G.J; for (const S of SINERGIAS) { if (
   J.m.dash = Math.max(0.6, J.m.dash); J.m.plomo = Math.max(0.7, J.m.plomo); J.m.cadF = Math.max(0.5, J.m.cadF); J.m.cadW = Math.max(0.5, J.m.cadW); texto(J.x, J.y + 3.4, S.n, AMAR); efecto({ k: 'onda', x: J.x, y: J.y, z: 0.6, r0: 8, r1: 110, dur: 0.6, col: AMAR, gr: 3 }); SON.hito(); } }
 function aplicaMejora(m, mej, rar) { const k = rarK(rar); if (mej.inst) { G.J.inst[mej.fam] = mej.inst; return; } if (mej.tec) { G.J.tec = mej.tec; G.J.tecCd = 0; m.tecCd = [1, 0.85, 0.7, 0.55][rar]; return; } for (const op of mej.ops) { const v = valorMejora(op, k); if (op[1] === 'add') m[op[0]] += op[0] === 'rebote' ? Math.round(v) : v; else m[op[0]] *= v; }
   m.dash = Math.max(0.6, m.dash); m.plomo = Math.max(0.7, m.plomo); m.cadF = Math.max(0.5, m.cadF); m.cadW = Math.max(0.5, m.cadW); }      // topes al apilar: la esquiva no puede ser invulnerabilidad continua (medido en la pausa de elección)
-function textoMejora(mej, rar) { if (mej.inst) return INSTRUMENTOS[mej.inst].d; if (mej.tec) return TECNICAS[mej.tec].d; const op = mej.ops[0], v = valorMejora(op, rarK(rar)); const n = op[1] === 'add' ? (op[0] === 'rebote' ? String(Math.round(v)) : String(+v.toFixed(1)).replace('.', ',')) : String(Math.round((mej.menos ? 1 - v : v < 1 ? 1 / v - 1 : v - 1) * 100)); return mej.d.replace('#', n); }
+function textoMejora(mej, rar) { if (mej.inst) return INSTRUMENTOS[mej.inst].d; if (mej.tec) return TECNICAS[mej.tec].d; const op = mej.ops[0], v = valorMejora(op, rarK(rar)); const n = op[1] === 'add' ? (op[0] === 'rebote' ? String(Math.round(v)) : String(+v.toFixed(1))) : String(Math.round((mej.menos ? 1 - v : v < 1 ? 1 / v - 1 : v - 1) * 100)); return mej.d.replace('#', n); }
 const LIM = { x: 27, y0: -14.2, y1: 14.2 };
 const FAM_COL = [AMBAR, QG, VIOL, CIAN, [0.86, 0.93, 1]];
 const V_RAYO = 16;                                                 // metros por segundo. Los productos del choque salen del vértice y se les ve venir: cuanto más lejos estés, más tiempo tienes
 let G;
 // Especialidades de la estudiante. Un primer eje de identidad, paso hacia las clases. Cada una da algo y quita algo, y se abre con las noches.
 const ESPECIALIDADES = {
-  ninguna: { n: 'Generalista', d: 'Sin ventajas ni pegas', abre: 0 },
-  detectores: { n: 'Detectores', d: 'El fondo entra un 15 % más lento. Empiezas con 75 de vida', abre: 3 },
-  seguridad: { n: 'Protección radiológica', d: 'Delantal de plomo de serie. El Fotón dispara un 15 % más lento', abre: 6 },
-  aceleradores: { n: 'Aceleradores', d: 'Las piezas salen una rareza mejor. La máquina va fuerte y el fondo entra un 70 % más rápido y empiezas con 85 de vida', abre: 10 },
-  teorica: { n: 'Física teórica', d: 'Empiezas con una pieza puesta. La W dispara un 25 % más lento', abre: 15 },
+  ninguna: { n: 'Generalist', d: 'No perks, no drawbacks', abre: 0 },
+  detectores: { n: 'Detectors', d: 'The background comes in 15 % slower. You start with 75 health', abre: 3 },
+  seguridad: { n: 'Radiation protection', d: 'Lead apron as standard. The Photon fires 15 % slower', abre: 6 },
+  aceleradores: { n: 'Accelerators', d: 'Parts come one rarity better. The machine runs hard, the background comes in 70 % faster and you start with 85 health', abre: 10 },
+  teorica: { n: 'Theoretical physics', d: 'You start with one part fitted. The W fires 25 % slower', abre: 15 },
 };
-const ESPE_ORDEN = ['ninguna', 'detectores', 'seguridad', 'aceleradores', 'teorica'];
 function aplicaEspe(e) { const J = G.J; G.espe = ESPECIALIDADES[e] ? e : 'ninguna'; G.ritmo = 1; G.fondoK = 1; G.rarK = 0;
   if (G.espe === 'detectores') { G.fondoK = 0.85; J.hp = 75; }
   else if (G.espe === 'seguridad') { J.m.plomo *= 0.8; J.m.cadF *= 1.15; }
@@ -437,12 +436,12 @@ function relampago(x0, y0, x1, y1, sem, quiebro, ancho, col, al, ramas, brillo) 
 // ---------- daño ----------
 function danaJugador(d, ox, oy, col, fuente) {
   const J = G.J; if (J.inv > 0 || J.dash > 0 || G.fin) return false;
-  const atraviesa = fuente === 'muon' && J.m.plomo < 0.99; if (atraviesa && G.t - (G.tAtraviesa || -99) > 20) { G.tAtraviesa = G.t; texto(J.x, J.y + 3, 'el muon atraviesa el plomo', AMAR); }      /* los muones cruzan metros de plomo: el blindaje no los para y hay que esquivarlos */
+  const atraviesa = fuente === 'muon' && J.m.plomo < 0.99; if (atraviesa && G.t - (G.tAtraviesa || -99) > 20) { G.tAtraviesa = G.t; texto(J.x, J.y + 3, 'the muon goes through lead', AMAR); }      /* los muones cruzan metros de plomo: el blindaje no los para y hay que esquivarlos */
   d *= Math.max(0.7, atraviesa ? 1 : J.m.plomo) * DIF.dano * (G.c9 ? CURVA9.duro(c9O()) : 1); J.hp -= d; /* tope global de reducción de daño del 50 % */ J.inv = 0.8; J.golpe = 0.16; tiembla(3); SON.dano(); G.fuentes[fuente || 'otro'] = (G.fuentes[fuente || 'otro'] || 0) + d; const dx = J.x - ox, dy = J.y - oy, L = Math.hypot(dx, dy) || 1; J.vx += dx / L * 9; J.vy += dy / L * 9;
   const p = pies(J.x, J.y); chispas(p[0], p[1] - 16, 10, col || [1, 0.5, 0.5], [0.6, 0.1, 0.1], 40, 130, 0, Math.PI, 120, 0.35);
   if (J.hp <= 0 && G.jefe && !G.reintento && G.jefe.m && G.jefe.m.t !== 'nucleo' && typeof JEFES9 !== 'undefined' && JEFES9[G.jefeTipo] && JEFES9[G.jefeTipo].reintento && JEFES9[G.jefeTipo].reintento()) { G.reintento = G.t; return true; }      /* los jefes nuevos llevan su propio reintento */
   if (J.hp <= 0 && G.jefe && !G.reintento && G.jefe.m && G.jefe.m.t === 'nucleo') {                           // contra el jefe hay una segunda oportunidad: Control te saca y la fase vuelve a empezar
-    const B = G.jefe, m = B.m; G.reintento = G.t; J.hp = 60; J.inv = 2.5; G.destello = 1; tiembla(6); SON.hito(); texto(J.x, J.y + 2.6, 'Otra vez', AMAR);
+    const B = G.jefe, m = B.m; G.reintento = G.t; J.hp = 60; J.inv = 2.5; G.destello = 1; tiembla(6); SON.hito(); texto(J.x, J.y + 2.6, 'Again', AMAR);
     for (const o of G.mon) if (o !== m) o.muerto = true; G.haces.length = 0;
     if (B.fase === 3 && m.je === 'plasma') { m.hp = B.hpPlasma; m.temp = 1; m.cd = 3; } else { m.hp = B.hpMax * (B.fase === 1 ? 1 : B.fase === 2 ? 0.55 : 0.25); if (m.je !== 'centro' && m.je !== 'choca') { m.je = 'anda'; m.jt = 0; m.cd = 2.2; m.plano = 0; } }
     const dx = J.x - m.x, dy = J.y - m.y, d = Math.hypot(dx, dy) || 1; J.x = clamp(m.x + dx / d * 12, -LIM.x + 1, LIM.x - 1); J.y = clamp(m.y + dy / d * 12, LIM.y0 + 1, LIM.y1 - 1); J.vx = J.vy = 0; return true; }
@@ -456,7 +455,7 @@ const esMala = (fuerza, t) => fuerza < 2 && TABLA[fuerza][t] * DPS[fuerza] < Mat
 function danaMonstruo(m, fuerza, base, ox, oy) {
   const mult = TABLA[fuerza][m.t], p = pies(m.x, m.y, m.z); const T = TIPOS[m.t];
   if (mult === 0) {                                               // no interacciona: el disparo lo atraviesa y se lo dice al jugador
-    if (G.t - (m.tNo || -9) > 0.5) { m.tNo = G.t; texto(m.x, m.y, 'no le afecta', [0.6, 0.66, 0.75]); efecto({ k: 'onda', x: m.x, y: m.y, z: (m.z || 0) + 0.6, r0: 4, r1: 16, dur: 0.25, col: GRIS, gr: 1 }); SON.impacto(0, m.x, m.y); }
+    if (G.t - (m.tNo || -9) > 0.5) { m.tNo = G.t; texto(m.x, m.y, 'no effect', [0.6, 0.66, 0.75]); efecto({ k: 'onda', x: m.x, y: m.y, z: (m.z || 0) + 0.6, r0: 4, r1: 16, dur: 0.25, col: GRIS, gr: 1 }); SON.impacto(0, m.x, m.y); }
     return false; }
   const d = base * mult * (m.t === 'nucleo' ? jefeArm(m, fuerza, base * mult) : 1); if (d <= 0) return false; m.hp -= d; m.golpe = 0.09; const dx = m.x - ox, dy = m.y - oy, L = Math.hypot(dx, dy) || 1;
   const mala = esMala(fuerza, m.t), buena = fuerza < 2 && !mala && fuerza === mejorFuerza(m.t);
@@ -492,10 +491,10 @@ function mata(m, fuerza) {
 // 0 remate. Lo que la W acaba de cambiar y rematas con otra fuerza antes de que pase la marca.
 // 1 aniquilación dirigida. Empujas una antipartícula contra su gemela, o las llevas detrás de ti hasta que se tocan a tu lado.
 // 2 kaón en su sitio. La W hace decaer un kaón en medio de otros y sus piones salen golpeando.
-const COMBO_N = ['remate', 'aniquilación dirigida', 'piones del kaón'];
+const COMBO_N = ['remate', 'guided annihilation', 'kaon pions'];
 function combo(k, x, y, n) { G.combos[k]++; for (let i = 0; i < (n || 1); i++) evento(7, k ? '*' : undefined); texto(x, y + 2.2, COMBO_N[k], AMAR); if (k) { efecto({ k: 'onda', x, y, z: 0.6, r0: 10, r1: 80, dur: 0.4, col: AMAR, gr: 2 }); SON.hito(); } }      /* el remate es frecuente y solo lo dice. Las otras dos se celebran */
 function evento(f, tipo) {
-  const J = G.J; G.eventos++; G.sucF[f === undefined ? 4 : f]++; if (!G.descarga && !G.ulti && J.ulti < 1) { J.ulti = Math.min(1, J.ulti + 1 / CARGA_ULTI / (typeof ultiPrecio === 'function' ? ultiPrecio() : 1)); if (J.ulti >= 1) { texto(J.x, J.y + 3.2, 'Descarga lista', CIAN); SON.listo(); } }
+  const J = G.J; G.eventos++; G.sucF[f === undefined ? 4 : f]++; if (!G.descarga && !G.ulti && J.ulti < 1) { J.ulti = Math.min(1, J.ulti + 1 / CARGA_ULTI / (typeof ultiPrecio === 'function' ? ultiPrecio() : 1)); if (J.ulti >= 1) { texto(J.x, J.y + 3.2, 'Discharge ready', CIAN); SON.listo(); } }
   if (typeof m9Practica === 'function' && m9Practica()) return;      /* En la práctica lo medido no sube sigma. La Descarga sí se carga, para poder probarla */
   const sen = tipo === '*' || (tipo !== undefined && ((typeof BUSCA_IGUAL !== 'undefined' && BUSCA_IGUAL[tipo.replace(/^anti/, '')]) || tipo.replace(/^anti/, '')) === G.busca);            // señal: lo que busca la noche, la medida del jefe y las dos combinaciones difíciles ('*')
   if (sen && (G.niv && typeof NIV_OLAS !== 'undefined' && G.oleada >= NIV_OLAS)) return;      /* la caza se cierra al llegar el jefe. Ni el fondo sube ni la medida del jefe regala las cinco sigma */
@@ -512,7 +511,7 @@ const fondoVentana = () => Math.max(9, G.bkgT * VENTANA), fondoBin = (i) => G.bk
 function sigmaAhora() {
   const J = G.J, s0 = G.sigmaMax; G.sigma = Math.min(5, G.senal / Math.sqrt(fondoVentana())); if (G.sigma <= G.sigmaMax) return; G.sigmaMax = G.sigma;
   if (Math.floor(G.sigmaMax) > Math.floor(s0) && G.sigmaMax < 5) { G.tramo = Math.floor(G.sigmaMax); G.tTramo = G.t; for (let i = 0; i < 2 + G.tramo; i++) G.calcos.push({ f: 'grieta_' + Math.floor(azarV() * 4), x: entV(-20, 20), y: entV(-9, 9), t0: G.t - 9, frio: true }); while (G.calcos.length > 30) G.calcos.shift(); }      /* la sala cambia con cada sigma: el cristal se raja y se apagan luces. Con el generador de lo que solo se ve */
-  if (s0 < 3 && G.sigmaMax >= 3 && !G.hito3) { G.hito3 = true; G.tSigma3 = G.t; texto(J.x, J.y + 2.6, '3 sigma. Hay indicio', CIAN); SON.hito(); if (!G.jefes && !G.jefe && !G.c9) G.jefePend = G.t + 3.5; }      // el indicio despierta al jefe
+  if (s0 < 3 && G.sigmaMax >= 3 && !G.hito3) { G.hito3 = true; G.tSigma3 = G.t; texto(J.x, J.y + 2.6, '3 sigma. There\'s evidence', CIAN); SON.hito(); if (!G.jefes && !G.jefe && !G.c9) G.jefePend = G.t + 3.5; }      // el indicio despierta al jefe
   if (G.sigma >= 5 && !G.fin && G.niv) nivCinco(); else if (G.sigma >= 5 && !G.fin) { G.fin = true; G.gana = true; G.tFin = G.t; G.destello = 1; SON.victoria(); } }
 // ---------- la W: la fuerza de las desintegraciones y del sabor ----------
 // Convenio de carga. Sin la marca anti, la chispa es el electrón, el muon el muon negativo y el pión el pión negativo. Con ella, sus antipartículas.
@@ -535,8 +534,8 @@ function efectoW(m) {
 // El electrón y el protón de una captura: el más cercano del otro tipo a menos de 3 m, sin marca y de materia.
 function pareja(m) { const quiero = m.t === 'proton' ? 'chispa' : 'proton'; let mejor = null, bd = 4; for (const o of G.mon) { if (o === m || o.muerto || o.t !== quiero || !!o.anti !== !!m.anti || o.est === 'nace' || marcado(o)) continue; const d = Math.hypot(o.x - m.x, o.y - m.y); if (d < bd) { bd = d; mejor = o; } } return mejor; }
 // Por qué no: lo que dice el texto cuando el orbe toca algo que la W no cambia.
-function porQueNoW(m) { if (m.muerto || m.est === 'nace' || m.sale || m.t === 'nucleo') return null; if (marcado(m)) return null; if (m.t === 'neutron' && m.capt) return 'recién capturado';
-  if (m.t === 'proton') return m.anti ? 'sin positrón no hay captura' : 'sin electrón no hay captura'; if (m.t === 'chispa') return m.anti ? 'un positrón solo no cambia' : 'un electrón solo no cambia'; return null; }
+function porQueNoW(m) { if (m.muerto || m.est === 'nace' || m.sale || m.t === 'nucleo') return null; if (marcado(m)) return null; if (m.t === 'neutron' && m.capt) return 'just captured';
+  if (m.t === 'proton') return m.anti ? 'no positron, no capture' : 'no electron, no capture'; if (m.t === 'chispa') return m.anti ? 'a positron alone doesn\'t change' : 'an electron alone doesn\'t change'; return null; }
 function marcaW(m) { m.wMarca = G.t; m.tCambio = G.t; }
 function transforma(m, s) {
   if (TIPOS[m.t].m9) return m9Transforma(m, s);      
@@ -545,21 +544,21 @@ function transforma(m, s) {
   const p = pies(m.x, m.y, (m.z || 0) + 0.8); efecto({ k: 'onda', x: m.x, y: m.y, z: 0.6, r0: 5, r1: 36, dur: 0.4, col: VIOL, gr: 2 }); chispas(p[0], p[1], 12, BLANCO, VIOL, 30, 120, 0, Math.PI, 0, 0.35); G.cambios++;
   G.cambiados[clave(m)] = (G.cambiados[clave(m)] || 0) + 1;
   if (que === 'detecta') {                                                                     // corriente con carga: el neutrino deja ver su leptón de la misma familia
-    const L = (G.t - (m.t0 || G.t)) * TIPOS.neutrino.vel, osc = azar() < 0.5 * Math.sin(L / 9) ** 2; if (osc) { m.sabor = m.sabor === 'mu' ? 'e' : 'mu'; G.oscila = (G.oscila || 0) + 1; texto(m.x, m.y + 2, 'ha oscilado', VIOL); }      /* los neutrinos oscilan: tras recorrer un trecho pueden aparecer con el otro sabor */
+    const L = (G.t - (m.t0 || G.t)) * TIPOS.neutrino.vel, osc = azar() < 0.5 * Math.sin(L / 9) ** 2; if (osc) { m.sabor = m.sabor === 'mu' ? 'e' : 'mu'; G.oscila = (G.oscila || 0) + 1; texto(m.x, m.y + 2, 'it changed type', VIOL); }      /* los neutrinos oscilan: tras recorrer un trecho pueden aparecer con el otro sabor */
     const t = m.sabor === 'mu' ? 'muon' : 'chispa', hp = TIPOS[t].hp; mide(clave(m)); m.t = t; m.hp = hp; m.reloj = vidaDe(t); m.est = 'vive'; m.q = 0; m.z = 0; m.cd = ent(TIPOS[t].cd[0], TIPOS[t].cd[1]); m.atur = 2 * G.J.m.atW; m.fijo = false; m.hecho = false; m.wHecho = true; marcaW(m);
-    G.vistos[clave(m)] = (G.vistos[clave(m)] || 0) + 1; { const tp = t === G.busca ? '*' : 'neutrino'; evento(2, tp); evento(2, tp); evento(2, tp); }      /* si el leptón que deja ver es lo que se busca, es señal */ texto(m.x, m.y + 1.2, 'neutrino detectado +3', VIOL); efecto({ k: 'w', x: m.x, y: m.y, t0: G.t, dur: 0.8 }); SON.cambia(m.x, m.y); return true; }
+    G.vistos[clave(m)] = (G.vistos[clave(m)] || 0) + 1; { const tp = t === G.busca ? '*' : 'neutrino'; evento(2, tp); evento(2, tp); evento(2, tp); }      /* si el leptón que deja ver es lo que se busca, es señal */ texto(m.x, m.y + 1.2, 'neutrino detected +3', VIOL); efecto({ k: 'w', x: m.x, y: m.y, t0: G.t, dur: 0.8 }); SON.cambia(m.x, m.y); return true; }
   if (que === 'captura') {                                                                     // captura electrónica: protón y electrón se juntan en un neutrón y un neutrino que se va
     const pr = m.t === 'proton' ? m : pareja(m), e = m.t === 'chispa' ? m : pareja(m); if (!pr || !e) return false;
     const x = (pr.x * 2 + e.x) / 3, y = (pr.y * 2 + e.y) / 3; e.muerto = true; mide(clave(e)); G.capturas = (G.capturas || 0) + 1;
     efecto({ k: 'captura', x0: e.x, y0: e.y, x1: pr.x, y1: pr.y, dur: 0.2 }); pr.t = 'neutron'; pr.hp = TIPOS.neutron.hp * pr.hp / TIPOS.proton.hp; pr.x = x; pr.y = y; pr.capt = true; pr.reloj = vidaDe('neutron'); pr.est = 'vive'; pr.q = 0; pr.atur = 0.8; pr.cd = ent(2, 3); marcaW(pr);
     const nu = engendra('neutrino', x, y); nu.sabor = 'e'; nu.anti = !!pr.anti; nu.sale = true; nu.est = 'vive'; G.vistos.neutrino = (G.vistos.neutrino || 0) + 1;
-    evento(2, 'chispa'); texto(x, y + 1.6, 'captura electrónica', VIOL); SON.captura(x, y); return true; }
+    evento(2, 'chispa'); texto(x, y + 1.6, 'it captured an electron', VIOL); SON.captura(x, y); return true; }
   m.wHecho = true; marcaW(m); if (m.cosmico) cosmicaMide(m); texto(m.x, m.y + 1.2, '+1', VIOL); desintegra(m, true); evento(2, '*'); return true;      /* la desintegración que provoca la W se ve entera en el detector, con su vértice y sus hijos: es una medida limpia y cuenta como señal */
 }
 // Una flecha de energía que falta. Es lo que se reconstruye por el desequilibrio de lo que sí se ve.
 // Si en 3 s mides el leptón que salió con ella, el par cuenta como un leptón con energía que falta y suma 3 sucesos en total.
 function flecha(x, y, ang, lepton, paga) { G.flechas.push({ x, y, ang, t0: G.t, lep: lepton ? lepton.id : 0, paga: !!paga, cobrada: 0 }); }
-function cobraFlecha(m) { for (const f of G.flechas) { if (f.cobrada || !f.paga || f.lep !== m.id || G.t - f.t0 > 3) continue; f.cobrada = G.t; f.lx = m.x; f.ly = m.y; evento(2, m.t); evento(2, m.t); G.pares++; texto(m.x, m.y + 1.6, 'energía que falta +2', VIOL); SON.pareja(m.x, m.y); return; } }
+function cobraFlecha(m) { for (const f of G.flechas) { if (f.cobrada || !f.paga || f.lep !== m.id || G.t - f.t0 > 3) continue; f.cobrada = G.t; f.lx = m.x; f.ly = m.y; evento(2, m.t); evento(2, m.t); G.pares++; texto(m.x, m.y + 1.6, 'energy a neutrino took +2', VIOL); SON.pareja(m.x, m.y); return; } }
 // Desintegración: lo inestable deja hijos reales con sus cargas y su número leptónico. porW dice si la provocó la W.
 function desintegra(m, porW) {
   G.decaidos[clave(m)] = (G.decaidos[clave(m)] || 0) + 1;
@@ -571,7 +570,7 @@ function desintegra(m, porW) {
   if (m.t === 'kaon' && porW) { let n = 0; for (const o of G.mon) { if (o === m || o.muerto || o.est === 'nace' || o.t === 'nucleo' || o.t === 'neutrino' || Math.hypot(o.x - m.x, o.y - m.y) > 2.8) continue; n++; const L = Math.hypot(o.x - m.x, o.y - m.y) || 1; o.kx += (o.x - m.x) / L * 6; o.ky += (o.y - m.y) / L * 6; o.hp -= 55; o.golpe = 0.09; o.atur = Math.max(o.atur || 0, 0.9); numero(o, 55, AMAR); if (o.hp <= 0 && !o.muerto) mata(o, 3); }      /* los piones del kaón salen con fuerza y golpean lo que tienen al lado */
     if (n) combo(2, m.x, m.y, Math.min(8, 3 * n)); }
   if (m.t === 'kaon') {
-    if (!m.larga && !porW && azar() >= 0.5) { G.kLarga = (G.kLarga || 0) + 1; m.larga = true; m.reloj = VIDA_LARGA * expo(); m.tCambio = G.t; texto(m.x, m.y + 0.8, 'vida larga', VIOL); return; }      // el kaón neutro es dos cosas a la vez hasta que decae
+    if (!m.larga && !porW && azar() >= 0.5) { G.kLarga = (G.kLarga || 0) + 1; m.larga = true; m.reloj = VIDA_LARGA * expo(); m.tCambio = G.t; texto(m.x, m.y + 0.8, 'long lived', VIOL); return; }      // el kaón neutro es dos cosas a la vez hasta que decae
     m.muerto = true; const r = azar();
     if (!m.larga) { if (r < 0.69) { hijo('pion', false); hijo('pion', true); } else { gamma(); gamma(); } }        // vida corta: dos piones de cargas opuestas, o dos neutros que son cuatro fotones
     else if (r < 0.41) { const s = azar() < 0.5; hijo('pion', s); fl(hijo('chispa', s)); }                               // vida larga: pión, electrón y flecha, con cargas opuestas (π+ con e−)
@@ -593,7 +592,7 @@ function rayosGamma(x, y, nx, ny, de) { G.gammas.push({ x, y, nx, ny, t0: G.t })
 const ANIQUILA = { chispa: 1, proton: 1, neutron: 1 };
 function aniquila(a, b) {
   const x = (a.x + b.x) / 2, y = (a.y + b.y) / 2, an = azar() * 6.283, gordo = TIPOS[a.t].q === 3, dirigida = [a, b].some(q => G.t - (q.empuje || -9) < 3.5) || Math.hypot(G.J.x - (a.x + b.x) / 2, G.J.y - (a.y + b.y) / 2) < 5;      /* dirigida: empujaste a cualquiera de los dos hace poco o se tocan cerca de ti */ a.muerto = b.muerto = true; G.total += 2; G.aniq++; mide(clave(a)); mide(clave(b)); evento(5); if (dirigida) combo(1, x, y, gordo ? 4 : 2);
-  if (G.t - G.tAniq < 4) { G.cadena++; for (let i = 0; i < G.cadena; i++) evento(5, a.t); texto(x, y + 1.4, 'cadena x' + (G.cadena + 1), BLANCO); } else G.cadena = 0; G.tAniq = G.t;
+  if (G.t - G.tAniq < 4) { G.cadena++; for (let i = 0; i < G.cadena; i++) evento(5, a.t); texto(x, y + 1.4, 'chain x' + (G.cadena + 1), BLANCO); } else G.cadena = 0; G.tAniq = G.t;
   rayosGamma(x, y, Math.cos(an), Math.sin(an), null); tiembla(gordo ? 5 : 2.5); G.destello = Math.max(G.destello, gordo ? 0.7 : 0.35); SON.gamma(x, y); if (gordo) SON.muerte(true, x, y);
   efecto({ k: 'luz', x, y, z: 0.8, dur: 0.3, col: BLANCO, r: gordo ? 70 : 40, fz: 2.4, lf: 0.9 }); efecto({ k: 'onda', x, y, z: 0.6, r0: 4, r1: gordo ? 120 : 70, dur: 0.45, col: BLANCO, gr: 2 }); efecto({ k: 'aniq', x, y, z: 0.8, dur: 0.5, r: gordo ? 2.2 : 1.2 });
   const p = pies(x, y, 0.8); chispas(p[0], p[1], gordo ? 40 : 18, BLANCO, [1, 0.95, 0.6], 60, gordo ? 320 : 220, 0, Math.PI, 0, 0.5);
@@ -602,8 +601,8 @@ function aniquila(a, b) {
 // El Z no cambia la identidad de nada: empuja. Luego se deshace en una partícula y su antipartícula, que salen opuestas. Una de cada cinco veces son neutrinos y no se ve nada.
 function estallaZ(s) {
   const J = G.J; for (const m of G.mon) { if (m.muerto || m.est === 'nace') continue; const dx = m.x - s.x, dy = m.y - s.y, d = Math.hypot(dx, dy) || 0.01; if (d > s.r + TIPOS[m.t].r) continue;
-    if (m.t === 'neutrino') { if (!m.sale) { m.sale = true; m.est = 'vive'; mide('neutrino'); evento(2, 'neutrino'); G.neutras++; texto(m.x, m.y + 0.6, 'corriente neutra', VIOL); } continue; }      // sigue siendo un neutrino y se va, pero el empujón que dejó cuenta como suceso. Así se vio el Z por primera vez
-    if (m.t === 'jefeZ') { if (G.t - (m.tNo || -9) > 0.5) { m.tNo = G.t; texto(m.x, m.y + 0.6, 'lo atraviesa', [0.6, 0.66, 0.75]); } continue; }      /* No hay vértice Z Z Z. Un Z no empuja a otro Z */
+    if (m.t === 'neutrino') { if (!m.sale) { m.sale = true; m.est = 'vive'; mide('neutrino'); evento(2, 'neutrino'); G.neutras++; texto(m.x, m.y + 0.6, 'pushed, not changed', VIOL); } continue; }      // sigue siendo un neutrino y se va, pero el empujón que dejó cuenta como suceso. Así se vio el Z por primera vez
+    if (m.t === 'jefeZ') { if (G.t - (m.tNo || -9) > 0.5) { m.tNo = G.t; texto(m.x, m.y + 0.6, 'it goes through', [0.6, 0.66, 0.75]); } continue; }      /* No hay vértice Z Z Z. Un Z no empuja a otro Z */
     m.kx += dx / d * 16; m.ky += dy / d * 16; m.atur = Math.max(m.atur, 1.2 * J.m.atW); if (m.est === 'ataca') { m.est = 'vive'; m.q = 0; m.cd = 1; if (!VUELA[m.t]) m.z = 0; } }
   efecto({ k: 'impZ', x: s.x, y: s.y, z: 0.7, dur: 0.4, r: s.r }); SON.toque(s.x, s.y); tiembla(2);
   const l = Math.hypot(s.vx, s.vy) || 1, nx = -s.vy / l, ny = s.vx / l, ve = azar() >= 0.2; for (const sg of [-1, 1]) G.mitades.push({ x: s.x, y: s.y, vx: nx * sg * 20, vy: ny * sg * 20, t0: G.t, ve, no: {} });
@@ -614,17 +613,17 @@ function corta(cx, cy, nx, ny) { let a = -1e9, b = 1e9; for (const [p, d, lo, hi
 // Aquí el haz cruza la sala de pared a pared delante del físico y barre hacia donde apunta. Es materia a toda velocidad: pega a todo menos al neutrino, y al físico si se pone delante.
 function usaUlti() {
   const J = G.J, cabe = (d, s) => corta(J.x + J.fx * s * d, J.y + J.fy * s * d, -J.fy * s, J.fx * s); let d = 2.4, s = 1;      // si delante no cabe, se prueba hacia atrás, y si tampoco, lo dice
-  if (!cabe(d, 1)) { d = 0.9; if (!cabe(d, 1)) { s = -1; d = 2.4; if (!cabe(d, -1)) { d = 0.9; if (!cabe(d, -1)) { texto(J.x, J.y + 2.4, 'pegado a la pared', GRIS); SON.nopuede(J.x, J.y); return; } } } }
+  if (!cabe(d, 1)) { d = 0.9; if (!cabe(d, 1)) { s = -1; d = 2.4; if (!cabe(d, -1)) { d = 0.9; if (!cabe(d, -1)) { texto(J.x, J.y + 2.4, 'stuck to the wall', GRIS); SON.nopuede(J.x, J.y); return; } } } }
   if (s < 0) { J.fx = -J.fx; J.fy = -J.fy; }
   J.ulti = 0; G.ultis++; G.descarga = { t0: G.t, on: G.t + TIEMPOS.descarga.aviso, ox: J.x + J.fx * d, oy: J.y + J.fy * d, fx: J.fx, fy: J.fy, s: 0, no: {}, sonado: false, sem: azar() * 10, n: 0 };
-  texto(J.x, J.y + 2.6, 'Descarga del haz', AMBAR); SON.descarga(TIEMPOS.descarga.aviso, J.x, J.y);      /* sonido propio que sube, distinto del haz de la máquina */
+  texto(J.x, J.y + 2.6, 'Beam Discharge', AMBAR); SON.descarga(TIEMPOS.descarga.aviso, J.x, J.y);      /* sonido propio que sube, distinto del haz de la máquina */
 }
 function usaTecnica(E) {
   const J = G.J, T = TECNICAS[J.tec]; J.tecCd = T.cd * J.m.tecCd; J.tTec = G.t;
   if (J.tec === 'campo') { G.campo = G.t + T.dur; efecto({ k: 'onda', x: J.x, y: J.y, z: 0.2, r0: 10, r1: 320, dur: 0.7, col: CIAN, gr: 2 }); SON.campo(T.dur); }
   else if (J.tec === 'colimador') { G.colis.push({ x: J.x + J.fx * 1.4, y: J.y + J.fy * 1.4, ux: J.fx, uy: J.fy, t0: G.t, hecho: false }); SON.colimador(J.x, J.y); }
   else if (J.tec === 'liana') { let obj = null, bd = 1e9; for (const m of G.mon) { if (m.muerto || m.est === 'nace' || TIPOS[m.t].q !== 3) continue; const dx = m.x - J.x, dy = m.y - J.y, dd = Math.hypot(dx, dy) || 1, v = dd - 4 * (dx * J.fx + dy * J.fy) / dd; if (dd > 2.5 && dd < 13 && v < bd) { bd = v; obj = m; } }
-    if (!obj) { J.tecCd = 0.5; texto(J.x, J.y + 2.4, 'nada pesado a tiro', GRIS); SON.nopuede(J.x, J.y); } else { J.liana = { id: obj.id, t0: G.t, x0: J.x, y0: J.y }; J.inv = Math.max(J.inv, 0.5); G.lianas++; SON.silbido(J.x, J.y); } }
+    if (!obj) { J.tecCd = 0.5; texto(J.x, J.y + 2.4, 'nothing heavy in reach', GRIS); SON.nopuede(J.x, J.y); } else { J.liana = { id: obj.id, t0: G.t, x0: J.x, y0: J.y }; J.inv = Math.max(J.inv, 0.5); G.lianas++; SON.silbido(J.x, J.y); } }
   else if (J.tec === 'tunel') { const tx = E.tx !== undefined ? E.tx : E.apx, ty = E.ty !== undefined ? E.ty : E.apy, dx = tx - J.x, dy = ty - J.y, d = Math.hypot(dx, dy) || 1, l = Math.min(9, d), x1 = clamp(J.x + dx / d * l, -LIM.x, LIM.x), y1 = clamp(J.y + dy / d * l, LIM.y0, LIM.y1);
     G.tuneles.push({ x0: J.x, y0: J.y, x1, y1, t0: G.t }); J.x = x1; J.y = y1; J.vx = J.vy = 0; J.inv = Math.max(J.inv, 0.35); SON.tunel(); }
 }
@@ -633,14 +632,14 @@ function usaTecnica(E) {
 // Un golpe de materia es en el fondo electromagnético o fuerte, así que lo cruza sin tocarlo. Las armas que empujan miran esto antes de empujar.
 const soloDebil = (m) => !!m && (TABLA[0][m.t] || 0) === 0 && (TABLA[1][m.t] || 0) === 0;
 function golpeBruto(m, d, ox, oy) {
-  const k = soloDebil(m) ? 0 : m.t === 'muon' ? 0.3 : 1; if (!k) { if (G.t - (m.tNo || -9) > 0.5) { m.tNo = G.t; texto(m.x, m.y, 'lo atraviesa', [0.6, 0.66, 0.75]); } return false; }
+  const k = soloDebil(m) ? 0 : m.t === 'muon' ? 0.3 : 1; if (!k) { if (G.t - (m.tNo || -9) > 0.5) { m.tNo = G.t; texto(m.x, m.y, 'it goes through', [0.6, 0.66, 0.75]); } return false; }
   if (m.t === 'nucleo') d *= jefeArm(m, 3, d * k); m.hp -= d * k; m.golpe = 0.12; m.bruto = G.t; texto(m.x, m.y, String(Math.round(d * k)), GRIS); const p = pies(m.x, m.y, m.z); chispas(p[0], p[1] - TIPOS[m.t].alto * 0.5, 10, [0.62, 0.64, 0.68], [0.3, 0.32, 0.36], 30, 120, -Math.PI / 2, Math.PI, 260, 0.22); efecto({ k: 'onda', x: m.x, y: m.y, z: (m.z || 0) + 0.5, r0: 5, r1: 22, dur: 0.16, col: GRIS, gr: 1 }); SON.seco(m.x, m.y); if (m.hp <= 0 && !m.muerto) mata(m, 3); return true;      /* golpe seco y gris: no es una fuerza, es materia que choca */
 }
 // Fin de oleada: la máquina descarga el haz y hay unos segundos de calma. El físico se repone y aparecen tres piezas. Caminas hasta una y las otras se apagan.
 function finOleada(minRar) {
   if (typeof m9Practica === 'function' && m9Practica()) { G.eleccion = null; return; }      /* La práctica no tiene oleadas, piezas ni premios */
   if (G.niv && G.nivJefeOla >= NIV_OLAS) { if (G.jefeGanado > (G.nivGan0 || 0)) nivGana(); return; }      /* Con el jefe del nivel no hay piezas. Derrotarlo es ganar */
-  const J = G.J; G.calma = 4; G.calorOla = 0; G.finN = (G.finN || 0) + 1; J.hp = Math.min(100, J.hp + (G.c9 ? CURVA9.cura(c9O()) : G.oleada <= 4 ? 28 : 15) * DIF.cura); /* las tres primeras descargas curan más: el principiante necesita aire */ if (!minRar) texto(J.x, J.y + 2, 'Oleada ' + G.oleada, CIAN); SON.oleada(); const para = !!minRar || !G.niv || G.oleada % 2 === 1;      /* en los niveles, parada tras las oleadas 2, 4, 6 y 8 */ minRar = Math.min(3, (minRar || 0) + (G.rarK || 0)); if (para) { ofrece(minRar); G.eleccion = { lote: G.oleada, t0: G.t, minRar: minRar || 0 }; }      /* la partida se para hasta que eliges */
+  const J = G.J; G.calma = 4; G.calorOla = 0; G.finN = (G.finN || 0) + 1; J.hp = Math.min(100, J.hp + (G.c9 ? CURVA9.cura(c9O()) : G.oleada <= 4 ? 28 : 15) * DIF.cura); /* las tres primeras descargas curan más: el principiante necesita aire */ if (!minRar) texto(J.x, J.y + 2, 'Wave ' + G.oleada, CIAN); SON.oleada(); const para = !!minRar || !G.niv || G.oleada % 2 === 1;      /* en los niveles, parada tras las oleadas 2, 4, 6 y 8 */ minRar = Math.min(3, (minRar || 0) + (G.rarK || 0)); if (para) { ofrece(minRar); G.eleccion = { lote: G.oleada, t0: G.t, minRar: minRar || 0 }; }      /* la partida se para hasta que eliges */
   if (!minRar && G.oleada >= 2) { if (G.objetos.filter(o => o.k === 'bloque' && !o.fuera).length < 2) ponObjeto('bloque'); if (G.oleada >= 3 && !G.objetos.some(o => o.k === 'blanco' && !o.fuera)) ponObjeto('blanco'); }
 }
 // Las tres piezas de una pausa. Una de cada tres veces, si alguna completa una sinergia con lo que llevas, sale esa.
@@ -700,7 +699,7 @@ function haceSombra(b) {
 // Fase 1, embiste. Va cerrado y casi todo le rebota. Cuando se estrella contra el muro se abre y deja ver el punto duro: ahí es donde entra el daño.
 // Cada golpe de Gluon le arranca gólems neutrón (espalación). Fase 2, además te pasa rozando: su campo aplastado suelta un pulso de luz.
 // Cada protón que pierde lo cambia de elemento: plomo, talio, mercurio, oro.
-const ELEMENTOS = ['plomo', 'talio', 'mercurio', 'oro'], R_PULSO = 5.2;
+const ELEMENTOS = ['plomo', 'talio', 'mercurio', 'oro'], ELEMENTO_N = { plomo: 'Lead', talio: 'Thallium', mercurio: 'Mercury', oro: 'Gold' }, R_PULSO = 5.2;
 // Fase 3. Entra un segundo núcleo y chocan de frente. Los nucleones se funden en una gota de plasma de quarks y gluones: ya no hay hadrones, los quarks van sueltos.
 // La gota quema lo que tenga dentro, deshace a los hadrones que la tocan y a tu Gluon casi no lo nota, porque ahí dentro no hay cuerdas que tensar.
 // Se enfría sola. Según se enfría encoge y va escupiendo hadrones nuevos.
@@ -709,31 +708,31 @@ const T_PLASMA = 32, radioPlasma = (m) => 8.5 * (0.5 + 0.5 * clamp(m.temp, 0, 1)
 // en dos fotones opuestos, que cruzan la sala como un haz, o en cuatro leptones a través de dos Z, los dos canales con los que se descubrió en 2012.
 // Ganas al medir cinco desintegraciones. Los fotones se miden estando cerca sin que te den. Los cuatro leptones, rematándolos antes de 8 s.
 const HIGGS_MEDIDAS = 6, HIGGS_VENTANA = 110;
-function entraHiggs() { const J = G.J; G.higgs = { t0: G.t, prog: 0, sig: G.t + 2.2, fase: 'espera', grupos: [] }; G.jefes++; SON.aviso(J.x, J.y); SON.hazCarga(1.6, J.x, J.y); tiembla(3); texto(J.x, J.y + 3, 'Bosón de Higgs', AMAR); }
+function entraHiggs() { const J = G.J; G.higgs = { t0: G.t, prog: 0, sig: G.t + 2.2, fase: 'espera', grupos: [] }; G.jefes++; SON.aviso(J.x, J.y); SON.hazCarga(1.6, J.x, J.y); tiembla(3); texto(J.x, J.y + 3, 'Higgs boson', AMAR); }
 function pasoHiggs(dt) {
   if (G.higgs.tipo === 'cosmica') { pasoCosmica(dt); return; }
   const H = G.higgs, J = G.J, t = G.t;
-  if (t - H.t0 > HIGGS_VENTANA) { G.higgs = null; G.jefeFrio++; G.tJefe = t - H.t0; texto(J.x, J.y + 3, 'el Higgs ya no sale', GRIS); return; }
+  if (t - H.t0 > HIGGS_VENTANA) { G.higgs = null; G.jefeFrio++; G.tJefe = t - H.t0; texto(J.x, J.y + 3, 'the Higgs no longer appears', GRIS); return; }
   if (H.fase === 'espera' && t >= H.sig) { let x, y, n = 0; do { const a = azar() * 6.283, d = ent(5, 8); x = clamp(J.x + Math.cos(a) * d, -21, 21); y = clamp(J.y + Math.sin(a) * d, -9, 9); n++; } while (n < 10 && Math.hypot(x - J.x, y - J.y) < 4);
     H.p = { x, y }; H.fase = 'aviso'; H.ta = t; H.canal = azar() < 0.55 ? 'gg' : '4l'; H.ang = azar() * 6.283; SON.carga(1.1, x, y);
     if (H.canal === 'gg') { const ux = Math.cos(H.ang), uy = Math.sin(H.ang), b1 = borde(x, y, H.ang), b2 = borde(x, y, H.ang + Math.PI); G.haces.push({ x0: b1[0], y0: b1[1], x1: b2[0], y1: b2[1], av: t, on: t + 1.25, off: t + 1.55, sem: 7, choque: null, sonado: false, higgs: true }); } }
   if (H.fase === 'aviso' && t - H.ta >= 1.25) { const { x, y } = H.p; H.fase = 'espera'; H.sig = t + ent(2.2, 3.4); H.tDec = t; G.destello = Math.max(G.destello, 0.3); tiembla(2); SON.gamma(x, y); efecto({ k: 'luz', x, y, z: 1, dur: 0.35, col: [1, 0.85, 0.4], r: 80, fz: 3, lf: 1 }); efecto({ k: 'onda', x, y, z: 0.6, r0: 6, r1: 110, dur: 0.5, col: AMAR, gr: 3 });
-    if (H.canal === 'gg') { if (Math.hypot(J.x - x, J.y - y) < 8 && J.inv <= 0) higgsMide('dos fotones'); else texto(x, y + 2, 'demasiado lejos', GRIS); }
-    else { const id = G.id++; H.grupos.push({ id, t0: t, m: [['chispa', false], ['muon', false], ['chispa', true], ['muon', true]].map(([tp, an], i) => { const a = H.ang + i * 1.571, n = engendra(tp, clamp(x + Math.cos(a) * 1.5, -LIM.x, LIM.x), clamp(y + Math.sin(a) * 1.5, LIM.y0, LIM.y1), { x, y }, an); n.deH = id; n.cd = ent(1.6, 2.4); return n; }) }); texto(x, y + 2, 'cuatro leptones', AMAR); } }
-  for (const g of H.grupos) { if (g.hecho) continue; if (g.m.every(m => m.muerto && !m.fantasma)) { g.hecho = true; if (t - g.t0 < 8) higgsMide('cuatro leptones'); } else if (t - g.t0 > 8) g.hecho = true; }
-  if (G.higgs && H.prog >= HIGGS_MEDIDAS) { G.higgs = null; G.jefeGanado++; G.tJefe = t - H.t0; tiembla(8); G.destello = 1; SON.hito(); SON.victoria && SON.victoria(); texto(J.x, J.y + 4, 'Higgs medido', AMAR); mide('higgs'); for (let i = 0; i < 20; i++) evento(6, '*'); if (!G.fin) { finOleada(2); J.hp = Math.min(100, J.hp + 40); } }
+    if (H.canal === 'gg') { if (Math.hypot(J.x - x, J.y - y) < 8 && J.inv <= 0) higgsMide('two photons'); else texto(x, y + 2, 'too far', GRIS); }
+    else { const id = G.id++; H.grupos.push({ id, t0: t, m: [['chispa', false], ['muon', false], ['chispa', true], ['muon', true]].map(([tp, an], i) => { const a = H.ang + i * 1.571, n = engendra(tp, clamp(x + Math.cos(a) * 1.5, -LIM.x, LIM.x), clamp(y + Math.sin(a) * 1.5, LIM.y0, LIM.y1), { x, y }, an); n.deH = id; n.cd = ent(1.6, 2.4); return n; }) }); texto(x, y + 2, 'four electrons or muons', AMAR); } }
+  for (const g of H.grupos) { if (g.hecho) continue; if (g.m.every(m => m.muerto && !m.fantasma)) { g.hecho = true; if (t - g.t0 < 8) higgsMide('four electrons or muons'); } else if (t - g.t0 > 8) g.hecho = true; }
+  if (G.higgs && H.prog >= HIGGS_MEDIDAS) { G.higgs = null; G.jefeGanado++; G.tJefe = t - H.t0; tiembla(8); G.destello = 1; SON.hito(); SON.victoria && SON.victoria(); texto(J.x, J.y + 4, 'Higgs measured', AMAR); mide('higgs'); for (let i = 0; i < 20; i++) evento(6, '*'); if (!G.fin) { finOleada(2); J.hp = Math.min(100, J.hp + 40); } }
 }
-function higgsMide(canal) { const H = G.higgs; H.prog++; const J = G.J; texto(J.x, J.y + 3, canal + '  ' + H.prog + ' de ' + HIGGS_MEDIDAS, AMAR); SON.hito(); for (let i = 0; i < 3; i++) evento(6, '*'); }
+function higgsMide(canal) { const H = G.higgs; H.prog++; const J = G.J; texto(J.x, J.y + 3, canal + '  ' + H.prog + ' of ' + HIGGS_MEDIDAS, AMAR); SON.hito(); for (let i = 0; i < 3; i++) evento(6, '*'); }
 // La lluvia de rayos cósmicos. Un protón que viene del espacio choca arriba, en la atmósfera, y abre una cascada.
 // Lo que llega al suelo son sobre todo muones: así se descubrió el muon en 1936. Cada chubasco se avisa con su sombra y cae en un punto.
 // El núcleo de la cascada hace daño. Ganas al medir dieciséis muones de la lluvia antes de que se desintegren solos. Con la W o rematándolos.
 // Desde el quinto, la cascada trae también piones, que es su parte de hadrones. Desde el noveno caen dos chubascos a la vez.
 const COSMICA_MEDIDAS = 16, COSMICA_VENTANA = 120;
-function entraCosmica() { const J = G.J; G.higgs = { tipo: 'cosmica', t0: G.t, prog: 0, sig: G.t + 2.4, chub: [] }; G.jefes++; SON.aviso(J.x, J.y); tiembla(3); texto(J.x, J.y + 3, 'Lluvia de rayos cósmicos', AMAR); }
-function cosmicaMide(m) { const H = G.higgs; if (!H || H.tipo !== 'cosmica' || m.cosmicoMedido) return; m.cosmicoMedido = true; H.prog++; texto(m.x, m.y + 2.4, 'muon cósmico  ' + H.prog + ' de ' + COSMICA_MEDIDAS, AMAR); SON.hito(); evento(6, '*'); }
+function entraCosmica() { const J = G.J; G.higgs = { tipo: 'cosmica', t0: G.t, prog: 0, sig: G.t + 2.4, chub: [] }; G.jefes++; SON.aviso(J.x, J.y); tiembla(3); texto(J.x, J.y + 3, 'Cosmic ray shower', AMAR); }
+function cosmicaMide(m) { const H = G.higgs; if (!H || H.tipo !== 'cosmica' || m.cosmicoMedido) return; m.cosmicoMedido = true; H.prog++; texto(m.x, m.y + 2.4, 'cosmic muon  ' + H.prog + ' of ' + COSMICA_MEDIDAS, AMAR); SON.hito(); evento(6, '*'); }
 function pasoCosmica(dt) {
   const H = G.higgs, J = G.J, t = G.t;
-  if (t - H.t0 > COSMICA_VENTANA) { G.higgs = null; G.jefeFrio++; G.tJefe = t - H.t0; texto(J.x, J.y + 3, 'la lluvia ha pasado', GRIS); return; }
+  if (t - H.t0 > COSMICA_VENTANA) { G.higgs = null; G.jefeFrio++; G.tJefe = t - H.t0; texto(J.x, J.y + 3, 'the shower has passed', GRIS); return; }
   if (t >= H.sig) { const n = H.prog >= 9 ? 2 : 1; for (let k = 0; k < n; k++) { let x, y, i = 0; do { const a = azar() * 6.283, d = ent(4, 9); x = clamp(J.x + Math.cos(a) * d, -20, 20); y = clamp(J.y + Math.sin(a) * d, -8.5, 8.5); i++; } while (i < 10 && Math.hypot(x - J.x, y - J.y) < 3.5);
       H.chub.push({ x, y, ta: t, hecho: false }); SON.carga(1.0, x, y); } H.sig = t + ent(4.2, 5.6); }
   for (const c of H.chub) { if (c.hecho || t - c.ta < 1.1) continue; c.hecho = true; c.tc = t;      // cae el chubasco: daño en el núcleo y muones que salen en abanico
@@ -743,7 +742,7 @@ function pasoCosmica(dt) {
     for (let i = 0; i < nm; i++) { const a = a0 + i * 6.283 / nm, m = engendra('muon', clamp(c.x + Math.cos(a) * 1.2, -LIM.x, LIM.x), clamp(c.y + Math.sin(a) * 1.2, LIM.y0, LIM.y1), { x: c.x, y: c.y }, azar() < 0.5); m.cosmico = H.t0; m.cd = ent(1.2, 2); }
     if (H.prog >= 5) for (let i = 0; i < 2; i++) { const a = a0 + 0.8 + i * 3.14, p = engendra('pion', clamp(c.x + Math.cos(a) * 1.4, -LIM.x, LIM.x), clamp(c.y + Math.sin(a) * 1.4, LIM.y0, LIM.y1), { x: c.x, y: c.y }, azar() < 0.5); p.cd = ent(1.6, 2.4); } }
   H.chub = H.chub.filter(c => t - c.ta < 2);
-  if (G.higgs && H.prog >= COSMICA_MEDIDAS) { G.higgs = null; G.jefeGanado++; G.tJefe = t - H.t0; tiembla(8); G.destello = 1; SON.hito(); SON.victoria && SON.victoria(); texto(J.x, J.y + 4, 'Lluvia medida', AMAR); mide('cosmica'); for (let i = 0; i < 20; i++) evento(6, '*'); if (!G.fin) { finOleada(2); J.hp = Math.min(100, J.hp + 40); } }
+  if (G.higgs && H.prog >= COSMICA_MEDIDAS) { G.higgs = null; G.jefeGanado++; G.tJefe = t - H.t0; tiembla(8); G.destello = 1; SON.hito(); SON.victoria && SON.victoria(); texto(J.x, J.y + 4, 'Shower measured', AMAR); mide('cosmica'); for (let i = 0; i < 20; i++) evento(6, '*'); if (!G.fin) { finOleada(2); J.hp = Math.min(100, J.hp + 40); } }
 }
 function entraJefe() {
   if (typeof JEFES9 !== 'undefined' && JEFES9[G.jefeTipo]) { JEFES9[G.jefeTipo].entra(); return; }      
@@ -761,10 +760,10 @@ function suelta(m, t) {
 function jefeArm(m, fuerza, d) {
   const B = G.jefe; if (!B || m.je === 'entra' || m.je === 'centro' || m.je === 'choca') return 0; if (m.je === 'plasma') return fuerza === 1 ? 0.4 : 1;
   const k = m.je === 'abierto' ? (DIF.jefeViejo ? 1 : fuerza === 1 ? 1.6 : fuerza === 2 ? 2.4 : 1) : DIF.jefeViejo ? 0.35 : 0, real = d * k;      // cerrado no le entra nada. Abierto, el Gluon arranca nucleones al doble y la W cambia neutrones por protones
-  if (fuerza === 1) { m.espa += real; if (m.espa >= 150) { m.espa -= 150; if (!m.dicho) { m.dicho = true; texto(m.x, m.y + 4.5, 'espalación', GRIS); } suelta(m, 'neutron'); } }
+  if (fuerza === 1) { m.espa += real; if (m.espa >= 150) { m.espa -= 150; if (!m.dicho) { m.dicho = true; texto(m.x, m.y + 4.5, 'neutrons knocked out', GRIS); } suelta(m, 'neutron'); } }
   if (B.fase === 2 && m.elem < 3) { m.prot += real; if (m.prot >= B.hpMax * 0.11) { m.prot = 0; m.elem++; m.tElem = G.t; suelta(m, 'proton'); texto(m.x, m.y + 4.5, 'ahora es ' + ELEMENTOS[m.elem], AMAR); SON.cambia(m.x, m.y); } }
-  if (fuerza === 2 && k > 0 && !DIF.jefeViejo && G.t - (m.tElemW || -9) > 2) { m.tElemW = G.t; texto(m.x, m.y + 4.5, 'un neutrón pasa a protón', VIOL); SON.cambia(m.x, m.y); }      // la W dentro del núcleo es desintegración beta: no cambia el elemento que enseña la fase 2, que arranca protones
-  if (k < 1 && G.t - (m.tReb || -9) > 0.9) { m.tReb = G.t; texto(m.x + ent(-1, 1), m.y + 3, k === 0 ? 'cerrado. Que se estrelle' : 'rebota', [0.6, 0.66, 0.75]); }
+  if (fuerza === 2 && k > 0 && !DIF.jefeViejo && G.t - (m.tElemW || -9) > 2) { m.tElemW = G.t; texto(m.x, m.y + 4.5, 'a neutron becomes a proton', VIOL); SON.cambia(m.x, m.y); }      // la W dentro del núcleo es desintegración beta: no cambia el elemento que enseña la fase 2, que arranca protones
+  if (k < 1 && G.t - (m.tReb || -9) > 0.9) { m.tReb = G.t; texto(m.x + ent(-1, 1), m.y + 3, k === 0 ? 'closed. Make it crash' : 'rebota', [0.6, 0.66, 0.75]); }
   return k;
 }
 function pulsoLuz(x, y) {
@@ -774,17 +773,17 @@ function pulsoLuz(x, y) {
 }
 function jefePaso(m, dt) {
   const J = G.J, B = G.jefe, T = TIPOS.nucleo, t = G.t, dx = J.x - m.x, dy = J.y - m.y, d = Math.hypot(dx, dy) || 0.01, ux = dx / d, uy = dy / d; m.kx = m.ky = 0; m.atur = 0; m.golpe -= dt; m.jt += dt;
-  if (B.fase < 3 && m.hp <= B.hpMax * 0.25 && (m.je === 'anda' || m.je === 'abierto')) { B.fase = 3; B.tFase = t; for (let i = 0; i < 15; i++) evento(6); m.je = 'centro'; m.jt = 0; m.sx = m.x; m.sy = m.y; m.plano = 0; texto(m.x, m.y + 5, 'Fase 3', AMAR); SON.hito(); SON.aviso(0, 0); SON.hazCarga(2.4, 0, 0); tiembla(5); m.lado2 = J.x > 0 ? -1 : 1; return; }
+  if (B.fase < 3 && m.hp <= B.hpMax * 0.25 && (m.je === 'anda' || m.je === 'abierto')) { B.fase = 3; B.tFase = t; for (let i = 0; i < 15; i++) evento(6); m.je = 'centro'; m.jt = 0; m.sx = m.x; m.sy = m.y; m.plano = 0; texto(m.x, m.y + 5, 'Phase 3', AMAR); SON.hito(); SON.aviso(0, 0); SON.hazCarga(2.4, 0, 0); tiembla(5); m.lado2 = J.x > 0 ? -1 : 1; return; }
   if (m.je === 'centro') { const u = Math.min(1, m.jt / 1.2), e = u * u * (3 - 2 * u); m.x = m.sx + (0 - m.sx) * e; m.y = m.sy + (0 - m.sy) * e; if (u >= 1) { m.je = 'choca'; m.jt = 0; } return; }
   if (m.je === 'choca') { const u = Math.min(1, m.jt / 1.3); m.x2 = m.lado2 * (LIM.x + 8) * (1 - u * u); m.y2 = 0; if (d < T.r + 0.5) danaJugador(20, m.x, m.y, AMAR, 'nucleo');
     if (u >= 1) { G.vistos.plasma = 1; m.je = 'plasma'; m.jt = 0; m.temp = 1; m.cd = 2; m.tic = 0; m.hp = B.hpMax * 0.45; B.hpPlasma = m.hp; tiembla(10); G.destello = 1; G.parada = 0.12; SON.choque(m.x, m.y); SON.gamma(m.x, m.y);
       efecto({ k: 'aniq', x: m.x, y: m.y, z: 2.5, dur: 0.8, r: 5 }); efecto({ k: 'onda', x: m.x, y: m.y, z: 0.5, r0: 20, r1: 360, dur: 0.8, col: BLANCO, gr: 3 }); const p = pies(m.x, m.y, 2.5); chispas(p[0], p[1], 90, BLANCO, NARANJA, 80, 460, 0, Math.PI, 0, 0.9, 2);
-      texto(m.x, m.y + 5, 'plasma de quarks y gluones', NARANJA); if (Math.hypot(J.x - m.x, J.y - m.y) < 6) danaJugador(30, m.x, m.y, BLANCO, 'plasma'); } return; }
+      texto(m.x, m.y + 5, 'quark soup, quarks set free', NARANJA); if (Math.hypot(J.x - m.x, J.y - m.y) < 6) danaJugador(30, m.x, m.y, BLANCO, 'plasma'); } return; }
   if (m.je === 'plasma') { m.temp -= dt / T_PLASMA; const R = radioPlasma(m); if (d > 1) { m.x += ux * 0.9 * dt; m.y += uy * 0.9 * dt; } m.x = clamp(m.x, -LIM.x + 4, LIM.x - 4); m.y = clamp(m.y, LIM.y0 + 4, LIM.y1 - 4);
     m.tic -= dt; if (m.tic <= 0) { m.tic = 0.4; if (d < R - 0.4) danaJugador(9, m.x, m.y, NARANJA, 'plasma'); }
     for (const o of G.mon) { if (o === m || o.muerto || o.est === 'nace' || !TIPOS[o.t].q) continue; if (Math.hypot(o.x - m.x, o.y - m.y) < R - 0.6) { o.hp -= 70 * dt; o.golpe = 0.05; if (o.hp <= 0) { o.muerto = true; G.fundidos++; const p = pies(o.x, o.y, 0.8); chispas(p[0], p[1], 10, [1, 0.9, 0.6], NARANJA, 30, 120, 0, Math.PI, 0, 0.4); } } }
     m.cd -= dt; if (m.cd <= 0) { m.cd = 2.6; if (G.mon.filter(q => !q.muerto).length < 8) { const a = azar() * 6.283, tp = ['pion', 'pion', 'kaon', 'proton'][Math.floor(azar() * 4)]; engendra(tp, clamp(m.x + Math.cos(a) * (R + 3), -25, 25), clamp(m.y + Math.sin(a) * (R + 3), -12, 12), { x: m.x + Math.cos(a) * R * 0.8, y: m.y + Math.sin(a) * R * 0.8 }); G.sueltos++; SON.vuelve(m.x, m.y); } }
-    if (m.temp <= 0) { m.muerto = true; G.jefe = null; G.jefeFrio++; G.tJefe = t - B.t0; texto(m.x, m.y + 3, 'el plasma se ha enfriado', GRIS); SON.decae(m.x, m.y); tiembla(5);
+    if (m.temp <= 0) { m.muerto = true; G.jefe = null; G.jefeFrio++; G.tJefe = t - B.t0; texto(m.x, m.y + 3, 'the plasma has cooled', GRIS); SON.decae(m.x, m.y); tiembla(5);
       for (let i = 0; i < 6; i++) { const a = i * 1.047 + azar(), tp = ['pion', 'kaon', 'proton'][i % 3]; if (G.mon.filter(q => !q.muerto).length < 14) engendra(tp, clamp(m.x + Math.cos(a) * 5, -25, 25), clamp(m.y + Math.sin(a) * 5, -12, 12), { x: m.x, y: m.y }); } finOleada(1); }
     return; }
   const fase = m.hp <= B.hpMax * 0.55 ? 2 : 1; if (fase !== B.fase && B.fase < 3 && (m.je === 'anda' || m.je === 'abierto')) { B.fase = fase; B.tFase = t; for (let i = 0; i < 15; i++) evento(6); texto(m.x, m.y + 5, 'Fase ' + fase, AMAR); SON.hito(); tiembla(5); }
@@ -799,7 +798,7 @@ function jefePaso(m, dt) {
     if (m.jt >= 1.1) { m.je = 'corre'; m.jt = 0; SON.embiste(m.x, m.y); } return; }
   if (m.je === 'corre') { const v = (m.roza ? 30 : 26) * (1 + 0.12 * m.elem); m.x += m.dx * v * dt; m.y += m.dy * v * dt; m.plano = 1; m.esp = m.dx < 0; if (d < T.r + 0.6) danaJugador(30, m.x, m.y, AMAR, 'nucleo');
     if (m.roza && !m.pulso && (m.x - m.bx) * m.dx + (m.y - m.by) * m.dy >= 0) { m.pulso = true; pulsoLuz(m.bx, m.by); }
-    let tope = false; for (const o of G.objetos) { if (o.fuera || Math.hypot(o.x - m.x, o.y - m.y) > T.r + 0.8) continue; if (o.k === 'bloque') { rompeBloque(o); tope = true; texto(m.x, m.y + 4, 'contra el plomo', GRIS); } else cascada(o, m.dx, m.dy, true); }
+    let tope = false; for (const o of G.objetos) { if (o.fuera || Math.hypot(o.x - m.x, o.y - m.y) > T.r + 0.8) continue; if (o.k === 'bloque') { rompeBloque(o); tope = true; texto(m.x, m.y + 4, 'into the lead', GRIS); } else cascada(o, m.dx, m.dy, true); }
     if (tope || Math.abs(m.x) > LIM.x - T.r || m.y < LIM.y0 + T.r || m.y > LIM.y1 - T.r || m.jt > 3) { m.x = clamp(m.x, -LIM.x + T.r, LIM.x - T.r); m.y = clamp(m.y, LIM.y0 + T.r, LIM.y1 - T.r); m.je = 'abierto'; m.jt = 0; m.plano = 0; tiembla(8); G.parada = 0.05; SON.choque(m.x, m.y);
       efecto({ k: 'onda', x: m.x, y: m.y, z: 0.4, r0: 30, r1: 220, dur: 0.5, col: BLANCO, gr: 3 }); const p = pies(m.x, m.y, 2); chispas(p[0], p[1], 40, BLANCO, AMAR, 60, 360, 0, Math.PI, 200, 0.6); } return; }
   if (m.je === 'abierto') { if (m.jt >= 2.4) { m.je = 'anda'; m.jt = 0; m.cd = ent(1.0, 1.8); } return; }
@@ -807,7 +806,7 @@ function jefePaso(m, dt) {
 function jefeMuere(m) {
   const B = G.jefe; m.muerto = true; G.total++; G.jefe = null; G.jefeGanado++; G.tJefe = G.t - B.t0; tiembla(10); G.destello = 1; G.parada = 0.12; SON.choque(m.x, m.y); SON.hito();
   efecto({ k: 'aniq', x: m.x, y: m.y, z: 2.5, dur: 0.8, r: 4 }); efecto({ k: 'onda', x: m.x, y: m.y, z: 0.5, r0: 20, r1: 320, dur: 0.8, col: AMAR, gr: 3 }); const p = pies(m.x, m.y, 2.5); chispas(p[0], p[1], 90, BLANCO, NARANJA, 80, 460, 0, Math.PI, 220, 0.9, 2);
-  texto(m.x, m.y + 4, 'Núcleo roto', AMAR); mide('nucleo'); for (let i = 0; i < 20; i++) evento(6, '*'); if (!G.fin) { finOleada(2); G.J.hp = Math.min(100, G.J.hp + 40); }
+  texto(m.x, m.y + 4, 'Nucleus broken', AMAR); mide('nucleo'); for (let i = 0; i < 20; i++) evento(6, '*'); if (!G.fin) { finOleada(2); G.J.hp = Math.min(100, G.J.hp + 40); }
 }
 // ---------- la máquina: haces y choques ----------
 function borde(x, y, ang) {                                         // desde (x, y) hacia atrás hasta el muro
@@ -841,7 +840,7 @@ function estalla(c) {
      primero va lo que pide el programa y luego piones con el signo que equilibra la carga. El electrón suelto sale con la flecha de su antineutrino */
   let Q = 0, hechos = 0; const nb = cuantos <= 1 ? cuantos : Math.ceil(cuantos / 2), sq = (t, anti, a0) => { Q += carga(t, anti); hechos++; return sale(t, anti, a0); }; const sv = (v, anti, a0) => { Q += carga(VARIANTES[v].de, anti); hechos++; const an = a0 === undefined ? azar() * 6.283 : a0, d = a0 === undefined ? ent(2.5, 5.5) : 5.5; return engendraVar(v, clamp(c.x + Math.cos(an) * d, -25, 25), clamp(c.y + Math.sin(an) * d, -12, 12), c, anti); };
   while (hechos < nb) { const q = bolsa[Math.floor(azar() * bolsa.length)];
-    if (typeof NACE9 !== 'undefined' && NACE9[q]) { NACE9[q](sq, c); continue; }      /* Un ente nuevo que se registra en NACE9 manda sobre la clave fija. Hoy no cambia nada, solo hay par_k0, rho y par_tau (niveles.js, NIV_HUECOS) */
+    if (typeof NACE9 !== 'undefined' && NACE9[q]) { NACE9[q](sq, c); continue; }      /* un ente que se registra en NACE9 manda sobre la clave fija */
     if (q === 'We' || q === 'Wmu') { sq(q === 'We' ? 'chispa' : 'muon', false); const nu = sq('neutrino', true); nu.sabor = q === 'We' ? 'e' : 'mu'; /* un W negativo: leptón negativo y su antineutrino */ }
     else if (q === 'KK') { sq('kaon', false); sq('kaon', true); }      /* kaón y antikaón: la extrañeza sale a pares */
     else if (q === 'par_e' || q === 'par_p') { const a = azar() * 6.283, t = q === 'par_e' ? 'chispa' : 'proton'; sq(t, false, a); sq(t, true, a + Math.PI); G.pares++; }
@@ -855,7 +854,7 @@ function estalla(c) {
   G.cargaChoque = Q;      /* lo que queda sin equilibrar, que solo pasa en el primer choque de uno en uno, se lo lleva el resto del haz */
   if (Math.hypot(G.J.x - c.x, G.J.y - c.y) < 2.2) danaJugador(25, c.x, c.y, CIAN, 'choque');
 }
-// Apuntado automático del táctil. Lo usan el juego en el móvil y el bot táctil, así que lo que mide el bot es lo que vive el pulgar.
+// Apuntado automático del táctil.
 function apuntaDedos(E, fuerza) { const J = G.J; let mj = null, md = 1e9, dj = 0;
   for (const m of G.mon) { if (m.muerto || m.est === 'nace' || m.sale) continue; const d = Math.hypot(m.x - J.x, m.y - J.y); if (d - TIPOS[m.t].r > 16) continue; const util = fuerza === 2 ? !!efectoW(m) : TABLA[fuerza][m.t] > 0, v = d * (util ? 1 : 1000) * (m.t === 'nucleo' && m.je === 'abierto' ? 0.3 : 1);      /* alcance al borde del blanco y el jefe abierto primero */ if (v < md) { md = v; mj = m; dj = d; } }      /* con la W busca lo que la W puede cambiar */
   G.objetivo = mj ? mj.id : 0; if (mj) { E.apx = mj.x; E.apy = mj.y; E.fuego = fuerza !== 1 || dj < INSTRUMENTOS[J.inst[1]].alcance * J.m.alcG + 0.4 + TIPOS[mj.t].r; } else { E.apx = J.x + J.fx * 8; E.apy = J.y + J.fy * 8; E.fuego = false; }
@@ -979,7 +978,7 @@ function paso(E) {
     if (m.est === 'ataca') { m.q += dt / (m.durA || T.dur); ataque(m, T, dt, d, ux, uy); if (m.q >= 1) { m.est = 'vive'; m.q = 0; m.cd = ent(T.cd[0], T.cd[1]); m.z = VUELA[m.t] ? m.z : 0; } }
     else {
       m.esp = dx < 0; let vx = 0, vy = 0, par = null;
-      if (m.anti && ANIQUILA[m.t]) { if (d < T.r + 0.55) { m.muerto = true; const an = azar() * 6.283; G.gammas.push({ x: m.x, y: m.y, nx: Math.cos(an), ny: Math.sin(an), t0: G.t }); efecto({ k: 'aniq', x: m.x, y: m.y, z: 0.8, dur: 0.5, r: 1.2 }); SON.gamma(m.x, m.y); danaJugador(22, m.x, m.y, BLANCO, 'aniquilación'); continue; }      // el físico también es materia
+      if (m.anti && ANIQUILA[m.t]) { if (d < T.r + 0.55) { m.muerto = true; const an = azar() * 6.283; G.gammas.push({ x: m.x, y: m.y, nx: Math.cos(an), ny: Math.sin(an), t0: G.t }); efecto({ k: 'aniq', x: m.x, y: m.y, z: 0.8, dur: 0.5, r: 1.2 }); SON.gamma(m.x, m.y); danaJugador(22, m.x, m.y, BLANCO, 'annihilation'); continue; }      // el físico también es materia
         let bd = 2.2; for (const o of G.mon) { if (o.muerto || o.anti || o.t !== m.t || o.est === 'nace' || o.sale) continue; const dd = Math.hypot(o.x - m.x, o.y - m.y); if (dd < bd) { bd = dd; par = o; } } m.par = par ? par.id : 0;
         if (par) { if (bd < T.r * 2 + 0.25) { aniquila(m, par); continue; } const k = T.vel * 1.7 / bd; vx = (par.x - m.x) * k; vy = (par.y - m.y) * k; par.x += (m.x - par.x) / bd * 1.2 * dt; par.y += (m.y - par.y) / bd * 1.2 * dt; m.esp = par.x < m.x; } }
       if (par) { }
@@ -1004,7 +1003,7 @@ function paso(E) {
   for (const g of G.grupos) { const ed = t - g.t0;
     if (g.cog >= 0) { if (t - g.cog > 0.26) { g.fuera = true; G.quarks += g.qs.length; mide((g.anti ? 'anti' : '') + (g.v || g.t)); evento(g.f, g.v || g.t); if (!G.descarga && !G.ulti && J.ulti < 1) J.ulti = Math.min(1, J.ulti + 1 / CARGA_ULTI / (typeof ultiPrecio === 'function' ? ultiPrecio() : 1)); /* medir quarks carga la descarga el doble */ SON.quark(G.quarks); efecto({ k: 'luz', x: J.x, y: J.y, z: 0.9, dur: 0.16, col: BLANCO, r: 20, fz: 1.2, lf: 0.5 }); } continue; }
     if (ed > 0.3 && Math.hypot(J.x - g.x, J.y - g.y) < 1.9 * J.m.rCap) { g.cog = t; continue; }
-    if (ed >= g.dur) { g.fuera = true; G.vuelven++; const qh = carga(g.t, g.anti), n = engendra('pion', g.x, g.y, null, qh ? qh < 0 : azar() < 0.5); n.hp = TIPOS.pion.hp * 0.5; n.cd = 1.5; n.cae = 0.5; n.tVuelve = t; SON.vuelve(g.x, g.y); texto(g.x, g.y + 1.4, 'la cuerda se rompe y sale un pión', QG);      // al estirarse la cuerda sale un par de quarks nuevo y se lleva un pión débil. El hadrón no vuelve
+    if (ed >= g.dur) { g.fuera = true; G.vuelven++; const qh = carga(g.t, g.anti), n = engendra('pion', g.x, g.y, null, qh ? qh < 0 : azar() < 0.5); n.hp = TIPOS.pion.hp * 0.5; n.cd = 1.5; n.cae = 0.5; n.tVuelve = t; SON.vuelve(g.x, g.y); texto(g.x, g.y + 1.4, 'the string snaps and a pion comes out', QG);      // al estirarse la cuerda sale un par de quarks nuevo y se lleva un pión débil. El hadrón no vuelve
       efecto({ k: 'onda', x: g.x, y: g.y, z: 0.6, r0: 40, r1: 6, dur: 0.3, col: QG, gr: 2 }); efecto({ k: 'luz', x: g.x, y: g.y, z: 0.8, dur: 0.25, col: [0.8, 1, 0.85], r: 30, fz: 1.6, lf: 0.6 }); } }
   G.grupos = G.grupos.filter(g => !g.fuera);
   G.objetos = G.objetos.filter(o => !o.fuera || t - o.fuera < 0.6);
@@ -1043,7 +1042,7 @@ function ataque(m, T, dt, d, ux, uy) {
     if (m.fijo && q >= TM.sale && q < TM.fin) { if (!m.sonado) { m.sonado = true; SON.embiste(m.x, m.y); } m.x += m.dx * 21 * dt; m.y += m.dy * 21 * dt; if (!m.hecho && Math.hypot(J.x - m.x, J.y - m.y) < 1.15) { m.hecho = true; danaJugador(20, m.x - m.dx, m.y - m.dy, AMAR, 'muon'); } }
   } else if (m.t === 'neutrino') {                                  // interacción débil: no avisa en el suelo, se vuelve sólido
     if (!m.fijo && q >= TM.fija) { m.fijo = true; m.sx = m.x; m.sy = m.y; m.bx = J.x; m.by = J.y; }
-    if (m.fijo && q < TM.fin) { const u = (q - TM.fija) / (TM.fin - TM.fija) * 1.4; m.x = m.sx + (m.bx - m.sx) * u; m.y = m.sy + (m.by - m.sy) * u; if (!m.hecho && Math.hypot(J.x - m.x, J.y - m.y) < 0.9) { m.hecho = true; if (J.inv <= 0 && J.dash <= 0) { J.inv = 0.3; texto(J.x, J.y + 2.4, 'te atraviesa', VIOL); flecha(J.x, J.y, Math.atan2(uy, ux), null, false); SON.toque(m.x, m.y); efecto({ k: 'onda', x: J.x, y: J.y, z: 0.9, r0: 8, r1: 44, dur: 0.35, col: VIOL, gr: 2 }); /* un neutrino no hace daño ni roba nada: atraviesa y deja energía que falta (ficha de la W, regla 3) */ } } }
+    if (m.fijo && q < TM.fin) { const u = (q - TM.fija) / (TM.fin - TM.fija) * 1.4; m.x = m.sx + (m.bx - m.sx) * u; m.y = m.sy + (m.by - m.sy) * u; if (!m.hecho && Math.hypot(J.x - m.x, J.y - m.y) < 0.9) { m.hecho = true; if (J.inv <= 0 && J.dash <= 0) { J.inv = 0.3; texto(J.x, J.y + 2.4, 'it goes through you', VIOL); flecha(J.x, J.y, Math.atan2(uy, ux), null, false); SON.toque(m.x, m.y); efecto({ k: 'onda', x: J.x, y: J.y, z: 0.9, r0: 8, r1: 44, dur: 0.35, col: VIOL, gr: 2 }); /* un neutrino no hace daño ni roba nada: atraviesa y deja energía que falta (ficha de la W, regla 3) */ } } }
     m.z = 0.3 + 0.12 * Math.sin(G.t * 2.4 + m.id);
   }
 }

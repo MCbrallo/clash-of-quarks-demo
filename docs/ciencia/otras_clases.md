@@ -108,8 +108,8 @@ No da una regla tan limpia como la del físico. Da otra cosa que también se jue
 
 Fidelidad de la tabla de cuatro tipos. Simplificada. Los umbrales de 1 y 10 cm son los que da la NASA para la estación.
 
-## Lo que queda por comprobar
+## Lo que no he podido comprobar hoy
 
-- Que Mycoplasma sea inmune a la penicilina. La fuente dice que no tiene pared. La consecuencia es una deducción, no una cita.
-- Cuántos fragmentos de 1 a 10 cm hay en órbita. La página de la NASA solo da unos 50.000 objetos grandes y unos 100 millones de tamaño milimétrico.
-- El reparto entre inmunidad innata y adaptativa. Solo se ha consultado la parte adaptativa.
+- Que Mycoplasma sea inmune a la penicilina. La fuente dice que no tiene pared. La consecuencia es una deducción mía.
+- Cuántos fragmentos de 1 a 10 cm hay en órbita. La página de la NASA abierta hoy solo da unos 50.000 objetos grandes y unos 100 millones de tamaño milimétrico.
+- El reparto entre inmunidad innata y adaptativa. Solo he abierto la parte adaptativa.

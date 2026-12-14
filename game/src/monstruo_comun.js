@@ -7,7 +7,7 @@ const m12F = (f, otro) => (typeof M !== 'undefined' && M.frames && M.frames[f]) 
 // La frase de radio de la primera vez que sale en la sesión. Espera a que pase el cartel de NEW para no pisarlo (la radio calla mientras está).
 function m12Radio(m, id, txt, quien) {
   if (M12_DICHO[id] || m.est === 'nace' || G.t - m.t0 < 3.4 || typeof window === 'undefined' || typeof window.radioJuego !== 'function') return;
-  const UI = window.__coq && window.__coq.ui; if (UI && UI.tira && UI.t - UI.tira.t0 < 3.3) return;
+  const UI = window.COQ && window.COQ.ui; if (UI && UI.tira && UI.t - UI.tira.t0 < 3.3) return;
   M12_DICHO[id] = 1; try { window.radioJuego(txt, 6.5, quien || 'varela'); } catch (e) { }
 }
 // Muerte propia. Lleva las cuentas como mata() de juego.js. El detector lo apunta como suceso y como medido.
@@ -25,5 +25,5 @@ function m12Escala(m, k, txt, col) {
 }
 // Pinta un núcleo de luz con halo: un cuerpo de color con su centro blanco y su luz en el suelo. En píxeles de pantalla.
 function m12Nucleo(x, y, r, col, al) { PIN.mancha(x, y, r * 2.4, r * 2.4, col, 0.45 * al, 1.6); PIN.mancha(x, y, r * 1.2, r * 1.2, col, 0.9 * al, 1.3); PIN.mancha(x, y, r * 0.55, r * 0.55, BLANCO, al, 1.2); foco(x + CX, y + CY, r * 3 + 6, col, 0.9 * al, 0.35 * al); }
-// Sin pantalla (bots y simulaciones) no está, así que se llama con cuidado.
+// Sin pantalla no está, así que se llama con cuidado.
 const m12Golpe = (x, y, o) => { if (typeof fxGolpe === 'function') fxGolpe(x, y, o); };

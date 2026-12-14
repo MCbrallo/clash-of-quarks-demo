@@ -327,7 +327,7 @@ const NEUTRON_FICHA = {
 ente2('neutron', NEUTRON_FICHA);
 
 // ===================== en la sala =====================
-// Tipo propio m9 desde este archivo (como el tauón y el kaón). bots.sh no carga los ente_* y allí sigue el neutrón de siempre.
+// Tipo propio m9 desde este archivo (como el tauón y el kaón).
 // Tabla de fuerzas Fotón 0,2, Gluon 2 y W 1, como hoy. q 3 para que, roto a golpes, deje sus tres quarks atados por la ruta de mata de juego.js
 if (typeof m9Tipo === 'function') m9Tipo('neutron', { hp: NEU.hp, r: 1.15, vel: NEU.vel, rs: [24, 8], q: 3, alto: 58, an: 8, at: 16, dur: 1, cd: NEU.carga.cd, vida: NEU.vida }, [0.2, 2, 1]);
 const neuF = (f) => (typeof M !== 'undefined' && M.frames && M.frames[f]) ? f : M && M.frames && M.frames['nt15_v90_q'] ? 'nt15_v90_q' : 'neutron_q';
@@ -386,7 +386,7 @@ function neuAtaca(m, dt, d, ux, uy) {
 }
 // El antineutrón busca la materia, como hacía en juego.js. Si toca un neutrón, los dos se aniquilan. Si te toca a ti, también
 function neuAnti(m, dt, d) {
-  const T = TIPOS.neutron; if (d < T.r + 0.55) { m.muerto = true; const an = azar() * 6.283; G.gammas.push({ x: m.x, y: m.y, nx: Math.cos(an), ny: Math.sin(an), t0: G.t }); efecto({ k: 'aniq', x: m.x, y: m.y, z: 0.8, dur: 0.5, r: 1.2 }); SON.gamma(m.x, m.y); danaJugador(22, m.x, m.y, BLANCO, 'aniquilación'); return true; }
+  const T = TIPOS.neutron; if (d < T.r + 0.55) { m.muerto = true; const an = azar() * 6.283; G.gammas.push({ x: m.x, y: m.y, nx: Math.cos(an), ny: Math.sin(an), t0: G.t }); efecto({ k: 'aniq', x: m.x, y: m.y, z: 0.8, dur: 0.5, r: 1.2 }); SON.gamma(m.x, m.y); danaJugador(22, m.x, m.y, BLANCO, 'annihilation'); return true; }
   let bd = 2.2, par = null; for (const o of G.mon) { if (o.muerto || o.anti || o.t !== 'neutron' || o.est === 'nace' || o.sale || o.ign) continue; const dd = Math.hypot(o.x - m.x, o.y - m.y); if (dd < bd) { bd = dd; par = o; } }
   if (!par) return false; if (bd < T.r * 2 + 0.25) { aniquila(m, par); return true; }
   const k = T.vel * 1.7 / bd; m.x += (par.x - m.x) * k * dt; m.y += (par.y - m.y) * k * dt; par.x += (m.x - par.x) / bd * 1.2 * dt; par.y += (m.y - par.y) / bd * 1.2 * dt; m.dist = (m.dist || 0) + T.vel * 1.7 * dt; return true;
@@ -474,7 +474,6 @@ if (typeof M9 !== 'undefined') M9.neutron = {
   transforma(m) { const k = clave(m); m.wHecho = true; marcaW(m); G.cambios++; G.cambiados[k] = (G.cambiados[k] || 0) + 1; texto(m.x, m.y + 1.2, '+1', VIOL); SON.cambia && SON.cambia(m.x, m.y);
     if (m.var) { desintegra(m, true); evento(2, '*'); return true; }
     G.decaidos[k] = (G.decaidos[k] || 0) + 1; G.decaen++; evento(2, '*'); neuEnciende(m, 'w', NEU.ign.w); return true; },
-  botMueve(m, J, huye, huyeRecta) { const N = m.n15; if (N && m.est === 'ataca' && (N.fase === 'avisa' || N.fase === 'dash')) { const L = neuCarril(m); huyeRecta(L[0], L[1], L[2], L[3], NEU.carga.ancho + 1.3, 6, N.fase === 'dash' || G.t - N.t0 > NEU.carga.fija * 0.6); } return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, N = m.n15 || {}, g = S(pies(m.x, m.y)), orden = pant(m.x, m.y)[1];
     const cu = neuCuadro(m), C = typeof dirCuadro === 'function' ? dirCuadro(NEU_VISTAS, neuRumbo(m), cu[0], cu[1], 'neutron_m0', (m.d8 && m.d8.lr) || (m.esp ? -1 : 1)) : { f: 'nt15_v90_q', esp: m.esp, v: 90 };

@@ -98,9 +98,6 @@ M9.jefeKilonova = {
   dibuja(m, S, pon) { knDibuja(m, S, pon); },
   mundoD(m, S, pon, dtR) { knMundoD(m, S, pon, dtR); jmPintaInmune(S); },
   barra(m, B) { return knBarra(m, B); },
-  botNo(m) { return m.gemela ? false : m.k && (m.k.st === 'nova' || m.k.st === 'funde' || m.k.st === 'colapsa'); },
-  botArma(m, d, alG) { return d < 3.6 ? 1 : 0; },
-  botMueve(m, J, huye, huyeRecta, E, pol) { return knBot(m, J, huye, huyeRecta, E, pol); },
 };
 function knPon(m) { const k = m.k, a = knEstrella(k, 0), b = knEstrella(k, 1); m.x = a[0]; m.y = a[1]; if (m.par) { m.par.x = b[0]; m.par.y = b[1]; m.par.oculto9 = false; } }
 // ---------- fase 1. La espiral ----------
@@ -161,8 +158,7 @@ M9.knDisco = { frame0: 'kn_nuc3_m0',
   mata() { return true; },
   W(m) { return !m.sorbe; },
   transforma(m) { const B = G.jefe, P = B && B.m; if (P && P.e9 === 'vive') { P.hp -= B.hpMax * 0.02; P.golpe = 0.06; } m.tCambio = G.t; texto(m.x, m.y + 2.4, 'n → p e⁻ ν̄. Beta decay heats the disk', VIOL); SON.cambia(m.x, m.y); return true; },
-  dibuja(m, S, pon) { knDibujaDisco(m, S); },
-  botNo(m) { return !!m.sorbe; }, botArma(m, d, alG) { return d < alG + 0.4 ? 1 : 0; } };
+  dibuja(m, S, pon) { knDibujaDisco(m, S); } };
 function knDibujaDisco(m, S) { const t = G.t, c = S(pies(m.x, m.y, 1)), g = S(pies(m.x, m.y)), gk = m.tG && t - m.tG < 0.12 ? 1 : 0, late = 0.85 + 0.15 * Math.sin(t * 17 + m.id), sorbe = m.sorbe ? clamp(1 - (t - m.sorbe) / 2.4, 0, 1) : 1;
   for (let i = 1; i <= 7; i++) { const a = m.ang - i * 0.09, q = S(pies(KN_C[0] + Math.cos(a) * KN_DR, KN_C[1] + Math.sin(a) * KN_DR * 0.82, 1)); PIN.mancha(q[0], q[1], 30 - 3 * i, 24 - 2.5 * i, [1, 0.55, 0.2], (0.45 - 0.05 * i) * sorbe, 1.5); }      // la cola del grumo en su órbita
   PIN.sombra(g[0], g[1], 26, 10, 0.4 * sorbe); PIN.mancha(g[0], g[1], 50, 20, [1, 0.5, 0.2], 0.35 * sorbe, 1.6);
@@ -331,18 +327,6 @@ function knBarra(m, B) {
     extra: k.hist.length > 2 && (st === 'espiral' || st === 'funde') ? (ctx, x, y, w) => { hplaca(x + 40, y, w - 80, 26, '#a8c4ff', { c: 2, relleno: 'rgba(8,8,24,0.85)' }); ctx.fillStyle = '#a8c4ff'; const L = k.hist.length, xw = w - 92;
       for (let i = 0; i < L; i++) { const h = k.hist[i], A = Math.min(10, 2.2 * Math.pow(KN_A0 / h[1], 1.1)), xx = x + 46 + Math.round(xw * (h[0] - k.hist[0][0]) / 3.2); ctx.fillRect(xx, Math.round(y + 13 - A * Math.cos(2 * h[2])), 1, 2); } } : null });
 }
-// ---------- el bot: esquiva los lóbulos, las colas de marea, los chorros y la materia ----------
-function knBot(m, J, huye, huyeRecta, E, pol) {
-  let mx = 0, my = 0; const k = m.k, t = G.t; if (!k || m.gemela) return [0, 0];
-  if (k.st === 'espiral' || k.st === 'funde') { for (const o of [m, m.par]) huye(o.x, o.y, 5, 6, Math.hypot(J.x - o.x, J.y - o.y) < 2.6); for (const q of k.trozos) if (!q.hecho) huye(q.x1, q.y1, q.r + 1.2, 7, t - q.t0 > q.dur - 0.6);
-    for (const o of k.ondas) { const rr = (t - o.t0) * KN_VGW, dx = J.x - KN_C[0], dy = (J.y - KN_C[1]) / 0.82, d = Math.hypot(dx, dy) || 1; if (rr > d + 1 || o.no) continue; const th = Math.atan2(dy, dx), lob = Math.abs(Math.cos(2 * (th - o.phi))); if (lob > 0.45 && t > o.t0 - 1.0) { const s = Math.sin(4 * (th - o.phi)) > 0 ? 1 : -1; mx += -dy / d * s * 3 * 0.82; my += dx / d * s * 3; } } }      // se va hacia el nodo más cercano, de lado
-  if (k.st === 'grb' && k.jet) { const j = k.jet, dx = J.x - KN_C[0], dy = J.y - KN_C[1], d = Math.hypot(dx, dy) || 1, a = Math.atan2(dy, dx);
-    for (const s of [0, Math.PI]) { const rel = j4Ang(a - j.ang - s) * j.dir; if (rel > -0.35 && rel < 1.1) { mx += -dy / d * j.dir * 3; my += dx / d * j.dir * 3; } }      // corre por delante del chorro, en su sentido
-    huye(KN_C[0], KN_C[1], 4.5, 4, false); for (const e of k.ey) { const ex = J.x - e.x, ey = J.y - e.y, ed = Math.hypot(ex, ey) || 1, v = Math.hypot(e.vx, e.vy) || 1; if (ed < 3.2 && (ex * e.vx + ey * e.vy) / (ed * v) > 0.3) { const s = (ex * e.vy - ey * e.vx) > 0 ? 1 : -1; mx += e.vy / v * s * 3; my += -e.vx / v * s * 3; } } }
-  if (k.st === 'nova' || k.st === 'colapsa') { huye(KN_C[0], KN_C[1], 7.5, 6, false); for (const o of G.mon) if (o.t === 'knDisco' && !o.muerto) huye(o.x, o.y, 2.6, 6, Math.hypot(J.x - o.x, J.y - o.y) < 1.9);
-    for (const e of k.ey) { const ex = J.x - e.x, ey = J.y - e.y, ed = Math.hypot(ex, ey) || 1, v = Math.hypot(e.vx, e.vy) || 1; if (ed < 3.2 && (ex * e.vx + ey * e.vy) / (ed * v) > 0.3) { const s = (ex * e.vy - ey * e.vx) > 0 ? 1 : -1; mx += e.vy / v * s * 3; my += -e.vx / v * s * 3; } } for (const o of G.mon) if (o.t === 'nucleoR' && !o.muerto) { if (o.fis) huye(o.x, o.y, 4, 8, true); if (o.est === 'ataca') huyeRecta(o.x, o.y, o.x + Math.cos(o.aa) * 14, o.y + Math.sin(o.aa) * 14, 1.6, 5, o.q > 0.6); } }
-  return [mx, my];
-}
 // lo que sale en la pantalla final si te tumba
 Object.assign(CAUSAS, { kn_onda: ['A gravitational wave caught you', 'The ring only bites on four sides. Stand on a dark diagonal between them.'], kn_trozo: ['Neutron star crust fell on you', 'Its shadow shrinks where it lands. Step out of the ring.'],
   kn_toca: ['You touched a neutron star', 'A teaspoon of it weighs a billion tonnes. Keep your distance.'], kn_chorro: ['A gamma ray jet swept over you', 'The pale wedge shows where the jets go next. Run ahead of them or dash through.'],
@@ -350,8 +334,8 @@ Object.assign(CAUSAS, { kn_onda: ['A gravitational wave caught you', 'The ring o
 // ================= FICHAS =================
 m9Ficha('jefeKilonova', { n: 'Kilonova', real: 'Binary neutron star merger, GW170817', fam: 'Astrophysical event. Two neutron stars, then a black hole', carga: '0', masa: 2.7e57, masaTxt: 'About 2.7 Suns, in two balls of 20 km', comp: 'Neutrons, with some protons and electrons', quarks: [],
     vidaReal: '100 seconds of chirp, then days of glow', siente: 'Gravity above all. Also strong, weak and electromagnetic', ataca: 'Gravitational wave rings, falling crust, sweeping gamma jets, then a black hole that pulls.', truco: 'Stand where the ring is dark. Run ahead of the jets. In the end hit the disk around the hole. The hole takes nothing.',
-    datoJuega: false, dato: 'Most of the gold and platinum in the universe was forged in mergers like this one.', fid: 'Simulación', fidTxt: 'It is a simulation on the control room screen. Distances, times and the wave speed are shrunk to fit the room.', cuadro: 'kn_estrella_m0', aviso: '',
-    practica: { que: ['Two neutron stars spiral in and merge. LIGO heard it in 2017.', 'The cloud left behind forges gold.'], ataca: ['The wave ring hurts on four sides only. The dark diagonals are safe.', 'Then two gamma jets sweep the room.'], mata: ['Gluon on the stars, they are nuclear matter.', 'At the end hit the hot disk. The black hole is immune.'], fuerza: 1, n: 1, jefe: true, quien: 'varela', sale: () => window.__saca('jefeKilonova') } },
+    datoJuega: false, dato: 'Most of the gold and platinum in the universe was forged in mergers like this one.', fid: 'Simulation', fidTxt: 'It is a simulation on the control room screen. Distances, times and the wave speed are shrunk to fit the room.', cuadro: 'kn_estrella_m0', aviso: '',
+    practica: { que: ['Two neutron stars spiral in and merge. LIGO heard it in 2017.', 'The cloud left behind forges gold.'], ataca: ['The wave ring hurts on four sides only. The dark diagonals are safe.', 'Then two gamma jets sweep the room.'], mata: ['Gluon on the stars, they are nuclear matter.', 'At the end hit the hot disk. The black hole is immune.'], fuerza: 1, n: 1, jefe: true, quien: 'varela', sale: () => sacaEnte('jefeKilonova') } },
   { sala: [['What it is here', 0, 'The boss of level 9, on the control room screen. Two blue white neutron stars orbit the centre, closer and faster each time you hurt them.'],
       ['Phase one, the inspiral', 0, 'Each half orbit sends a gravitational wave ring at the speed of light. Four purple lobes warn a second before. The diagonals between them are safe.', 'The stars also fling crust. Its shadow shrinks where it will land.'],
       ['Phase two, the burst', 0, 'They touch and merge. 1.7 s later two gamma ray jets come out and sweep the room. The pale wedge ahead shows where they go. They stop and turn back.'],
@@ -363,7 +347,7 @@ m9Ficha('jefeKilonova', { n: 'Kilonova', real: 'Binary neutron star merger, GW17
   { espin: 'Not defined', decae: 'A black hole and a kilonova cloud', tam: 'Two balls of 20 km', vida: '100 s of chirp', observa: null });
 m9Ficha('nucleoR', { n: 'r Process Nucleus', real: 'Neutron rich nucleus of the r process', fam: 'Atomic nucleus being forged', carga: '+26 to +79', masa: 183, masaTxt: 'From iron 56 up to gold 197', comp: 'Protons and many neutrons', quarks: [],
     vidaReal: 'Milliseconds to seconds before decaying', siente: 'Strong, electromagnetic and weak', ataca: 'It shoots beta electrons at you. Too heavy and it fissions in two.', truco: 'Gluon. Break it before it fissions. W on platinum makes gold.',
-    datoJuega: false, dato: 'Every gold atom on Earth was made by rapid neutron capture in an event like a kilonova.', fid: 'Simplificada', fidTxt: 'Real nuclei capture neutrons in milliseconds and pass through hundreds of unstable isotopes. Here only four stops are shown.', cuadro: 'kn_nuc3_m0', aviso: 'r process nucleus. It grows. Break it before it fissions.',
+    datoJuega: false, dato: 'Every gold atom on Earth was made by rapid neutron capture in an event like a kilonova.', fid: 'Simplified', fidTxt: 'Real nuclei capture neutrons in milliseconds and pass through hundreds of unstable isotopes. Here only four stops are shown.', cuadro: 'kn_nuc3_m0', aviso: 'r process nucleus. It grows. Break it before it fissions.',
     practica: { que: ['A nucleus caught in a flood of neutrons. It swallows them and grows.', 'Iron, strontium, platinum, gold.'], ataca: ['It aims a blue wedge and fires beta electrons. Gold fires three.', 'Too heavy and it fissions with an orange ring.'], mata: ['Gluon, the strong force holds nuclei together.', 'The W turns platinum into gold.'], fuerza: 1, n: 3, quien: 'varela' } },
   { sala: [['What it is here', 0, 'A small glowing nucleus. Its label shows the element and the mass number, which climbs as blue neutrons fall into it.'], ['How it attacks', 0, 'A blue wedge aims at you and it fires a beta electron. Gold fires three. Past mass 250 it swells orange and splits in two.']],
     rompe: [['What hurts it', 0, 'Gluon does the most. Photon works, it has charge.', 'The W is a beta decay. Z goes up by one. Platinum 197 becomes gold 197.']],
@@ -373,6 +357,6 @@ m9Ficha('nucleoR', { n: 'r Process Nucleus', real: 'Neutron rich nucleus of the 
 
 m9Ficha('knDisco', { n: 'Accretion Disk', real: 'Hot torus around the newborn black hole', fam: 'Plasma of neutron rich matter', carga: 'Mixed', masa: 1e55, masaTxt: 'A few hundredths of a Sun', comp: 'Neutrons, protons, electrons and newborn nuclei', quarks: [],
     vidaReal: 'Under a second, then winds blow it away', siente: 'All of them, and gravity most', ataca: 'It orbits the hole. Touching it burns.', truco: 'Every weapon hurts it. Its damage goes to the kilonova bar.',
-    datoJuega: false, dato: 'Winds from this disk carry the heavy elements out. That is the kilonova glow.', fid: 'Simplificada', fidTxt: 'A real disk is a smooth torus. Here it is four clumps so you can aim.', cuadro: 'kn_nuc3_m0', aviso: '' },
+    datoJuega: false, dato: 'Winds from this disk carry the heavy elements out. That is the kilonova glow.', fid: 'Simplified', fidTxt: 'A real disk is a smooth torus. Here it is four clumps so you can aim.', cuadro: 'kn_nuc3_m0', aviso: '' },
   { sala: [['What it is here', 0, 'Four orange clumps orbiting the black hole in the last phase. They are outside the horizon, so you can hit them.']], rompe: [['What hurts it', 0, 'Photon, Gluon and W. The damage goes to the boss bar.']], rigor: [['What the game simplifies', 0, 'Four clumps instead of a torus.']] },
   { espin: '—', decae: 'Falls in or blows away', tam: 'Hundreds of kilometres', vida: 'Under a second', observa: null });

@@ -7,440 +7,438 @@
 const BESTIARIO = {
   chispa: {
     sala: [
-      ['Qué es en la sala', 0, 'La chispa es un electrón. Pequeña, rápida y nerviosa. Se mueve a saltitos y nunca se queda quieta.',
-        'No le gusta tenerte cerca. Si te acercas a menos de unos seis metros, se aparta. Si te alejas más de diez, vuelve. Mientras tanto se desliza de lado, siempre de cara a ti.',
-        'Sale de casi todos los choques. Cuando llega sola la acompaña una flecha de energía que falta. Esa flecha es su antineutrino, que nadie ve.'],
-      ['Cómo ataca', 0, 'Dispara desde lejos, entre cuatro y quince metros. Primero se le enciende la cresta. Esa luz es la señal.',
-        'Al poco clava el aviso en el suelo. Una raya roja va desde ella hasta un aro rojo justo donde estás. El rayo ya no te sigue. Cae en el aro unas seis décimas de segundo después.',
-        'Quita 12 de vida si estás a menos de un metro del aro o si te quedas en la raya. Nunca disparan más de dos chispas a la vez.'],
-      ['Cómo esquivarla', 0, 'Cuando veas el aro, da un paso de lado. No hace falta la esquiva. Basta con salir del círculo y de la raya.',
-        'Si la buena fuerza le da mientras carga, el ataque se corta. Con la chispa la buena es el Fotón.'],
+      ['What it is in the hall', 0, 'The spark is an electron. Small, fast and jumpy. It moves in little hops and never stays still.',
+        'It doesn\'t like you close. If you get nearer than about six metres, it backs off. If you go further than ten, it comes back. Meanwhile it slides sideways, always facing you.',
+        'It comes out of almost every collision. When it arrives alone, an arrow of missing energy comes with it. That arrow is its antineutrino, which nobody sees.'],
+      ['How it attacks', 0, 'It shoots from afar, between four and fifteen metres. First its crest lights up. That light is the signal.',
+        'Soon it stamps the warning on the floor. A red line runs from it to a red ring right where you are. The ray no longer follows you. It hits the ring about six tenths of a second later.',
+        'It takes 12 health if you\'re within a metre of the ring or if you stay on the line. Never more than two sparks fire at once.'],
+      ['How to dodge it', 0, 'When you see the ring, take a step sideways. No need to dodge. Just get out of the circle and off the line.',
+        'If the right force hits it while it\'s charging, the attack is cut short. Against the spark the right one is the Photon.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Fotón le hace el doble. Además la empuja más que a nadie, porque no pesa casi nada.', 'El Gluon no le hace nada. El látigo la atraviesa y la sala te dice que no le afecta.'],
-      ['Por qué', 0, 'El Fotón es la fuerza electromagnética y solo toca lo que tiene carga. La chispa tiene carga y es lo más ligero que existe con carga.',
-        'El Gluon es la fuerza fuerte. Solo agarra quarks, y un electrón no tiene ninguno dentro. Es elemental. No está hecho de nada más pequeño.'],
-      ['*La W', 0, 'A una chispa sola la W no le hace nada. Con un gólem protón a menos de cuatro metros, la W los junta. El electrón entra en el protón y salen un gólem neutrón y un neutrino que se va por la pared. Se llama captura electrónica.'],
-      ['Qué deja', 0, 'Nada dentro. Al romperse, el detector la apunta y ya está. Si salió con su flecha de energía que falta y la rompes en menos de tres segundos, suma tres sucesos en vez de uno.',
-        'Si toca a una antichispa, las dos desaparecen en un destello de dos fotones.'],
+      ['What hurts it', 0, 'The Photon does double. It also pushes it more than anything else, because it weighs almost nothing.', 'The Gluon does nothing to it. The whip goes right through and the hall tells you it has no effect.'],
+      ['Why', 0, 'The Photon is the electromagnetic force and only touches what has charge. The spark has charge and it\'s the lightest thing with charge there is.',
+        'The Gluon is the strong force. It only grabs quarks, and an electron has none inside. It\'s elementary. It isn\'t made of anything smaller.'],
+      ['*The W', 0, 'On a lone spark the W does nothing. With a proton golem within four metres, the W joins them. The electron goes into the proton and out come a neutron golem and a neutrino that leaves through the wall. It\'s called electron capture.'],
+      ['What it leaves', 0, 'Nothing inside. When it breaks, the detector logs it and that\'s that. If it came out with its arrow of missing energy and you break it within three seconds, it adds three events instead of one.',
+        'If it touches an antispark, both vanish in a flash of two photons.'],
     ],
     real: [
-      ['Qué es', 2, 'Un electrón. Una de las partículas elementales. Es un leptón, de la misma familia que el muon y el tauón.',
-        'Carga menos uno. Espín un medio. Pesa 0,511 MeV, unas 1836 veces menos que un protón.',
-        'Es estable. Si algún día se deshace, los experimentos dicen que tarda más de 10 elevado a 28 años. Muchísimo más que la edad del universo.'],
-      ['Dónde está', 3, 'En todas partes. Cada átomo lleva electrones alrededor de su núcleo. Son los que se comparten en los enlaces, así que toda la química es cosa suya.',
-        'La corriente de un cable es un río de electrones. Los metales conducen porque sus electrones de fuera van sueltos.'],
-      ['Cómo se descubrió', 3, 'En 1897 J. J. Thomson estudió los rayos catódicos, el brillo que sale de un electrodo dentro de un tubo de vidrio casi vacío. Vio que esos rayos se doblaban con campos eléctricos y magnéticos y que eran partículas mucho más ligeras que cualquier átomo.',
-        'Fue la primera partícula más pequeña que un átomo. Thomson ganó el Nobel en 1906.'],
-      ['Cómo se ve en un detector', 3, 'En el LHC un electrón deja una traza curva en el detector de silicio, porque el imán dobla todo lo que tiene carga. Luego se para en el calorímetro electromagnético y suelta allí toda su energía en una lluvia corta.',
-        'Traza y lluvia juntas dicen electrón. Una lluvia sin traza sería un fotón.'],
+      ['What it is', 2, 'An electron. One of the elementary particles. It\'s a lepton, from the same family as the muon and the tauon.',
+        'Charge minus one. Spin one half. It weighs 0.511 MeV, about 1836 times less than a proton.',
+        'It\'s stable. If it ever falls apart, experiments say it takes more than 10 to the power of 28 years. Way more than the age of the universe.'],
+      ['Where it is', 3, 'Everywhere. Every atom carries electrons around its nucleus. They\'re the ones shared in chemical bonds, so all of chemistry is their business.',
+        'The current in a wire is a river of electrons. Metals conduct because their outer electrons roam free.'],
+      ['How it was discovered', 3, 'In 1897 J. J. Thomson studied cathode rays, the glow that comes off an electrode inside an almost empty glass tube. He saw that those rays bent with electric and magnetic fields and that they were particles much lighter than any atom.',
+        'It was the first particle smaller than an atom. Thomson won the Nobel in 1906.'],
+      ['How it looks in a detector', 3, 'At the LHC an electron leaves a curved track in the silicon detector, because the magnet bends everything with charge. Then it stops in the electromagnetic calorimeter and dumps all its energy there in a short shower.',
+        'Track and shower together say electron. A shower with no track would be a photon.'],
     ],
     rigor: [
-      ['Las masas', 0, 'Las masas van en MeV, como se hace en física de partículas. En rigor son MeV divididos por la velocidad de la luz al cuadrado.'],
-      ['Qué es real', 0, 'Su carga, su masa comparada con la del resto y qué fuerzas siente. Que el Gluon no le haga nada es física. Que el Fotón la empuje lejos tiene sentido, porque es lo más ligero con carga.'],
-      ['Qué simplifica el juego', 0, 'Un electrón no lanza rayos, no salta y no huye de nadie. Aquí tiene cuerpo para que se pueda ver y dar.',
-        'El doble del Fotón es equilibrio de juego. Solo el cero del Gluon es física.',
-        'La captura electrónica de verdad pasa dentro de núcleos o en estrellas que se hunden. Un protón y un electrón sueltos y lentos no llegan, porque el neutrón pesa más que los dos juntos.'],
+      ['The masses', 0, 'Masses are given in MeV, as is done in particle physics. Strictly speaking they\'re MeV divided by the speed of light squared.'],
+      ['What\'s real', 0, 'Its charge, its mass compared to the rest and which forces it feels. The Gluon doing nothing to it is physics. The Photon pushing it far makes sense, because it\'s the lightest thing with charge.'],
+      ['What the game simplifies', 0, 'An electron doesn\'t throw rays, doesn\'t jump and doesn\'t run from anyone. Here it has a body so you can see it and hit it.',
+        'The Photon doing double is game balance. Only the Gluon\'s zero is physics.',
+        'Real electron capture happens inside nuclei or in collapsing stars. A free, slow proton and electron can\'t manage it, because the neutron weighs more than both together.'],
     ],
   },
   proton: {
     sala: [
-      ['Qué es en la sala', 0, 'El gólem protón es grande, lento y cabezota. Camina derecho hacia ti y se planta a unos dos metros y medio.',
-        'Es de lo primero que sale de los choques. Tiene sentido. Los haces de la máquina son de protones.'],
-      ['Cómo ataca', 0, 'Golpea el suelo. Cuando estás a unos tres metros empieza a cargar. Tiembla y aparece un aro amarillo a su alrededor, de unos tres metros y medio. Dentro del aro un disco se va llenando.',
-        'Cuando el disco toca el borde, pega. Tarda algo más de medio segundo. Si sigues dentro, quita 22.'],
-      ['Cómo esquivarlo', 0, 'Sal del aro antes de que se llene. Una esquiva hacia atrás basta.',
-        'También puedes cortarle el golpe. Si le das con el Gluon mientras carga, el ataque se corta.'],
+      ['What it is in the hall', 0, 'The proton golem is big, slow and stubborn. It walks straight at you and plants itself about two and a half metres away.',
+        'It\'s one of the first things out of the collisions. Makes sense. The machine\'s beams are made of protons.'],
+      ['How it attacks', 0, 'It slams the floor. When you\'re about three metres away it starts charging. It shakes and a yellow ring appears around it, about three and a half metres wide. Inside the ring a disc fills up.',
+        'When the disc touches the edge, it hits. It takes a little over half a second. If you\'re still inside, it takes 22.'],
+      ['How to dodge it', 0, 'Get out of the ring before it fills. A dodge backwards is enough.',
+        'You can also cut its hit short. If you hit it with the Gluon while it charges, the attack is cut off.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Gluon le hace el doble. El Fotón apenas le hace mella, menos de la mitad, y el golpe rebota con una flecha que te señala el Gluon.'],
-      ['Por qué', 0, 'Un protón son tres quarks atados por la fuerza fuerte. El Gluon es esa fuerza. Tira de las cuerdas que los sujetan.',
-        'Tiene carga, así que el Fotón también lo toca. El juego lo deja flojo para que aprendas a cambiar de arma.'],
-      ['*La W', 0, 'Solo no cambia. Con una chispa a menos de cuatro metros, la W hace la captura electrónica. Protón y electrón se vuelven un gólem neutrón y un neutrino que se escapa.'],
-      ['*Qué deja', 0, 'No deja quarks sueltos. Quedan tres, rojo, verde y azul, atados por cuerdas de gluones. Pasa por encima para medirlos.',
-        'Tienes unos seis segundos y medio, o nueve si lo rompiste con el Gluon. Si se acaba el tiempo la cuerda se estira, se rompe y de ella sale un pión débil. Si lo rematas con el Látigo, el gancho se trae los quarks al momento.'],
+      ['What hurts it', 0, 'The Gluon does double. The Photon barely dents it, less than half, and the shot bounces off with an arrow pointing you to the Gluon.'],
+      ['Why', 0, 'A proton is three quarks tied by the strong force. The Gluon is that force. It pulls on the strings holding them.',
+        'It has charge, so the Photon touches it too. The game keeps it weak so you learn to switch weapons.'],
+      ['*The W', 0, 'Alone it doesn\'t change. With a spark within four metres, the W does electron capture. Proton and electron become a neutron golem and a neutrino that escapes.'],
+      ['*What it leaves', 0, 'It doesn\'t leave loose quarks. Three are left, red, green and blue, tied by gluon strings. Walk over them to measure them.',
+        'You have about six and a half seconds, or nine if you broke it with the Gluon. If time runs out the string stretches, snaps and out comes a weak pion. If you finish it with the Whip, the hook pulls the quarks in instantly.'],
     ],
     real: [
-      ['Qué es', 2, 'Un protón. Un barión, que es un hadrón de tres quarks. Dos quarks arriba y uno abajo.',
-        'Carga más uno. Espín un medio. Pesa 938,27 MeV. El MeV, megaelectronvoltio, es la unidad con que se pesan las partículas. Su radio mide unos 0,84 femtómetros, menos de una billonésima de milímetro.',
-        'Es estable. Nadie ha visto nunca uno deshacerse. Si lo hace, tarda muchísimo más que la edad del universo.'],
-      ['De dónde sale su masa', 2, 'Sus tres quarks juntos pesan unos 9 MeV. Es el uno por ciento del protón. El resto es energía de los gluones y del movimiento de los quarks. Casi toda la masa de tu cuerpo sale de ahí.'],
-      ['Dónde está', 3, 'En el núcleo de cada átomo. Cuántos protones tiene dice qué elemento es. Uno es hidrógeno, seis es carbono y ochenta y dos es plomo.',
-        'Los protones del CERN salen de una botella de hidrógeno. Desde 2020 se aceleran como iones negativos, un átomo con un electrón de más, en el acelerador Linac4. Al entrar en el siguiente anillo una lámina finísima les quita los dos electrones y queda el protón solo.'],
-      ['Cómo se descubrió', 3, 'En 1919 Ernest Rutherford disparó partículas alfa contra nitrógeno y vio salir núcleos de hidrógeno. Eran protones arrancados de otro núcleo.',
-        'Que dentro hay quarks se vio en Stanford a finales de los sesenta. Electrones muy rápidos rebotaban contra puntos duros dentro del protón. Friedman, Kendall y Taylor ganaron el Nobel en 1990.'],
-      ['Cómo se ve en un detector', 3, 'Deja una traza con carga y se para en el calorímetro de hadrones, la capa gruesa de fuera.',
-        'En un choque del LHC no chocan los protones enteros. Chocan sus quarks y gluones, cada uno con una parte de la energía.'],
-      ['Curiosidad', 3, 'En 2010 midieron su radio con hidrógeno muónico, un átomo con un muon en vez de un electrón. Salió un 4 % más pequeño de lo esperado. Durante años se habló del enigma del radio del protón.'],
+      ['What it is', 2, 'A proton. A baryon, which is a hadron made of three quarks. Two up quarks and one down.',
+        'Charge plus one. Spin one half. It weighs 938.27 MeV. The MeV, megaelectronvolt, is the unit particles are weighed in. Its radius is about 0.84 femtometres, less than a trillionth of a millimetre.',
+        'It\'s stable. Nobody has ever seen one fall apart. If it does, it takes far longer than the age of the universe.'],
+      ['Where its mass comes from', 2, 'Its three quarks together weigh about 9 MeV. That\'s one percent of the proton. The rest is energy from the gluons and from the quarks moving around. Almost all the mass of your body comes from there.'],
+      ['Where it is', 3, 'In the nucleus of every atom. How many protons it has tells you which element it is. One is hydrogen, six is carbon and 82 is lead.',
+        'CERN\'s protons come out of a bottle of hydrogen. Since 2020 they\'re accelerated as negative ions, an atom with one electron too many, in the Linac4 accelerator. On entering the next ring a very thin foil strips both electrons and the proton is left alone.'],
+      ['How it was discovered', 3, 'In 1919 Ernest Rutherford fired alpha particles at nitrogen and saw hydrogen nuclei come out. They were protons knocked out of another nucleus.',
+        'That there are quarks inside was seen at Stanford in the late sixties. Very fast electrons bounced off hard points inside the proton. Friedman, Kendall and Taylor won the Nobel in 1990.'],
+      ['How it looks in a detector', 3, 'It leaves a charged track and stops in the hadronic calorimeter, the thick outer layer.',
+        'In an LHC collision the whole protons don\'t collide. Their quarks and gluons do, each one with a share of the energy.'],
+      ['Fun fact', 3, 'In 2010 they measured its radius with muonic hydrogen, an atom with a muon instead of an electron. It came out 4 % smaller than expected. For years people talked about the proton radius puzzle.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Los tres quarks atados. Que el Gluon sea lo suyo. Que al estirar la cuerda salga un pión, que es como nacen los hadrones en un choque. Que la W junte protón y electrón en un neutrón y un neutrino.'],
-      ['Qué simplifica el juego', 0, 'Los quarks no se pueden sacar sueltos, ni un instante. Aquí quedan atados unos segundos para que los midas.',
-        'Un protón no camina ni golpea el suelo. Y la captura de un electrón suelto necesita más energía de la que hay en la sala.'],
+      ['What\'s real', 0, 'The three tied quarks. That the Gluon is its thing. That stretching the string makes a pion, which is how hadrons are born in a collision. That the W joins a proton and an electron into a neutron and a neutrino.'],
+      ['What the game simplifies', 0, 'Quarks can\'t be pulled out loose, not even for an instant. Here they stay tied for a few seconds so you can measure them.',
+        'A proton doesn\'t walk or slam the floor. And capturing a free electron needs more energy than there is in the hall.'],
     ],
   },
   neutrino: {
     sala: [
-      ['Qué es en la sala', 0, 'El fantasma es un neutrino. Flota medio transparente y va hacia ti sin prisa, a unos dos metros por segundo.',
-        'Nace cuando de un choque sale un bosón W, que no se ve. El W se deshace en una chispa o un muon y en este fantasma. Por eso llegan juntos.',
-        'Si lo dejas, a los veinticuatro segundos se va por la pared. Nada lo retiene. Deja una flecha de energía que falta.'],
-      ['Cómo ataca', 0, 'No ataca de verdad. Cuando está a metro y medio se vuelve sólido, brilla violeta y se lanza contra ti.',
-        'Te atraviesa. No hace daño ni roba nada. Deja una flecha de energía que falta y un instante en que nada te toca.'],
-      ['Cómo esquivarlo', 0, 'No hace falta. Lo que importa es no dejar que se vaya sin medirlo.'],
+      ['What it is in the hall', 0, 'The ghost is a neutrino. It floats, half transparent, and drifts towards you in no hurry, at about two metres per second.',
+        'It\'s born when a W boson, which you can\'t see, comes out of a collision. The W falls apart into a spark or a muon and into this ghost. That\'s why they arrive together.',
+        'If you leave it, after 24 seconds it goes through the wall. Nothing holds it back. It leaves an arrow of missing energy.'],
+      ['How it attacks', 0, 'It doesn\'t really attack. When it\'s a metre and a half away it turns solid, glows violet and lunges at you.',
+        'It goes through you. It does no damage and steals nothing. It leaves an arrow of missing energy and a moment when nothing can touch you.'],
+      ['How to dodge it', 0, 'No need. What matters is not letting it leave without measuring it.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'Ni el Fotón ni el Gluon. Los dos lo atraviesan sin hacerle nada.'],
-      ['Por qué', 0, 'No tiene carga, así que la electromagnética no lo ve. No tiene quarks, así que la fuerte tampoco. Solo siente la fuerza débil, y la gravedad, que aquí no cuenta.'],
-      ['*La W', 0, 'La W lo convierte en su leptón. Si venía con una chispa, se vuelve chispa. Si venía con un muon, se vuelve muon. Cuenta tres sucesos de golpe. Así se detectan los neutrinos de verdad.',
-        'A veces sale con el sabor cambiado. Cuanto más ha viajado por la sala, más fácil. Eso es la oscilación de neutrinos.'],
-      ['*El Cañón Z', 0, 'El Z lo empuja sin cambiarlo. Se va por la pared igual, pero el empujón cuenta como suceso. Es una corriente neutra.'],
+      ['What hurts it', 0, 'Neither the Photon nor the Gluon. Both go through it without doing anything.'],
+      ['Why', 0, 'It has no charge, so the electromagnetic force can\'t see it. It has no quarks, so neither can the strong one. It only feels the weak force, and gravity, which doesn\'t count here.'],
+      ['*The W', 0, 'The W turns it into its lepton. If it came with a spark, it becomes a spark. If it came with a muon, it becomes a muon. It counts three events at once. That\'s how real neutrinos are detected.',
+        'Sometimes it comes out with its flavour changed. The further it has travelled across the hall, the more likely. That\'s neutrino oscillation.'],
+      ['*The Z cannon', 0, 'The Z pushes it without changing it. It leaves through the wall all the same, but the push counts as an event. It\'s a neutral current.'],
     ],
     real: [
-      ['Qué es', 2, 'Un neutrino. Un leptón sin carga. Hay tres sabores, el del electrón, el del muon y el del tauón.',
-        'Espín un medio. Pesa tan poco que nadie lo ha logrado pesar. En 2025 el experimento KATRIN dijo que pesa menos de 0,45 electronvoltios. El electrón pesa más de un millón de veces eso.',
-        'Es estable. Lo que sí hace es cambiar de sabor por el camino. Eso solo puede pasar si tiene algo de masa.'],
-      ['Dónde está', 3, 'Por todas partes. El Sol los fabrica en las reacciones de su centro. Por cada centímetro cuadrado de tu piel pasan unos 65.000 millones cada segundo. Por tu cuerpo entero, cientos de billones.',
-        'Te atraviesan también de noche, por debajo, después de cruzar la Tierra. Casi ninguno choca con nada.'],
-      ['Cómo se descubrió', 3, 'Wolfgang Pauli lo propuso en 1930 para que la energía cuadrara en la desintegración beta. Lo llamó un remedio desesperado.',
-        'Clyde Cowan y Frederick Reines lo cazaron en 1956 junto a un reactor nuclear en Savannah River. Usaron unos cientos de litros de agua con cadmio entre detectores de luz. Veían unos pocos sucesos por hora. Reines ganó el Nobel en 1995.',
-        'El neutrino del muon se vio en 1962 y el del tauón en 2000.'],
-      ['Cómo se ve en un detector', 3, 'No se ve. En el LHC se deduce. Antes del choque nada va de lado, así que todo lo que sale tiene que sumar cero de lado. Si falta algo, hay algo invisible que se lo llevó. Esa es la energía que falta, la flecha del juego.'],
-      ['Curiosidad', 3, 'En 1973 la cámara de burbujas Gargamelle del CERN vio neutrinos que chocaban sin cambiar de identidad. Era la corriente neutra, la primera huella del bosón Z, que se encontró diez años después.',
-        'En 2015 dieron el Nobel a Takaaki Kajita y Arthur McDonald por ver que los neutrinos oscilan, lo que demuestra que tienen masa.'],
+      ['What it is', 2, 'A neutrino. A lepton with no charge. There are three flavours, the electron\'s, the muon\'s and the tauon\'s.',
+        'Spin one half. It weighs so little that nobody has managed to weigh it. In 2025 the KATRIN experiment said it weighs less than 0.45 electronvolts. The electron weighs over a million times that.',
+        'It\'s stable. What it does do is change flavour along the way. That can only happen if it has some mass.'],
+      ['Where it is', 3, 'Everywhere. The Sun makes them in the reactions at its core. About 65 billion pass through each square centimetre of your skin every second. Through your whole body, hundreds of trillions.',
+        'They go through you at night too, from below, after crossing the Earth. Almost none of them hit anything.'],
+      ['How it was discovered', 3, 'Wolfgang Pauli proposed it in 1930 to make the energy add up in beta decay. He called it a desperate remedy.',
+        'Clyde Cowan and Frederick Reines caught it in 1956 next to a nuclear reactor at Savannah River. They used a few hundred litres of water with cadmium between light detectors. They saw a handful of events per hour. Reines won the Nobel in 1995.',
+        'The muon neutrino was seen in 1962 and the tau neutrino in 2000.'],
+      ['How it looks in a detector', 3, 'You can\'t see it. At the LHC it\'s deduced. Before the collision nothing moves sideways, so everything that comes out has to add up to zero sideways. If something is missing, something invisible took it. That\'s the missing energy, the arrow in the game.'],
+      ['Fun fact', 3, 'In 1973 CERN\'s Gargamelle bubble chamber saw neutrinos that collided without changing identity. It was the neutral current, the first trace of the Z boson, which was found ten years later.',
+        'In 2015 the Nobel went to Takaaki Kajita and Arthur McDonald for showing that neutrinos oscillate, which proves they have mass.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'No siente ni la luz ni la fuerte. Atraviesa la materia y se lleva energía que nadie ve. Solo la débil lo cambia, y lo cambia por su leptón. Oscila. El Z lo empuja sin cambiarlo.'],
-      ['Qué simplifica el juego', 0, 'Aquí va despacio y de verdad va casi a la velocidad de la luz. Aquí se lanza contra ti y de verdad no se lanza contra nadie.',
-        'En una sala tan pequeña, de verdad casi nunca oscilaría. El juego lo pone fácil para que lo veas.'],
+      ['What\'s real', 0, 'It feels neither light nor the strong force. It goes through matter and carries off energy nobody sees. Only the weak force changes it, and it changes it into its lepton. It oscillates. The Z pushes it without changing it.'],
+      ['What the game simplifies', 0, 'Here it\'s slow, and in reality it moves at almost the speed of light. Here it lunges at you, and in reality it lunges at nobody.',
+        'In a hall this small it would almost never oscillate for real. The game makes it easy so you get to see it.'],
     ],
   },
   pion: {
     sala: [
-      ['Qué es en la sala', 0, 'El murciélago pión vuela. Da vueltas a tu alrededor a un metro del suelo, a entre cinco y siete metros de ti, y no se está quieto.',
-        'Es lo que más sale de los choques, igual que en la realidad. Unos tienen carga más y otros menos. Cuando un gólem se rompe y nadie mide sus quarks, de la cuerda rota también nace un pión.',
-        'Lleva un aro violeta que gira. Significa que es inestable y que puede deshacerse en cualquier momento. No es una cuenta atrás. Nadie sabe cuándo.'],
-      ['Cómo ataca', 0, 'En picado. Cuando estás a menos de diez metros sube, apunta y deja una raya rosa con un aro al final. El aro cae más allá de ti, porque el picado sigue de largo.',
-        'Baja durante algo más de medio segundo. Solo hace daño si te pilla cerca cuando va bajo. Quita 14.'],
-      ['Cómo esquivarlo', 0, 'Apártate de la raya, de lado. Huir en la misma línea del picado no sirve, porque sigue de largo.'],
+      ['What it is in the hall', 0, 'The pion bat flies. It circles you a metre off the ground, five to seven metres away, and never keeps still.',
+        'It\'s what comes out of collisions most, just like in reality. Some have charge plus and some minus. When a golem breaks and nobody measures its quarks, a pion is also born from the broken string.',
+        'It wears a violet ring that spins. It means it\'s unstable and can fall apart at any moment. It\'s not a countdown. Nobody knows when.'],
+      ['How it attacks', 0, 'Dive bombing. When you\'re within ten metres it climbs, aims and leaves a pink line with a ring at the end. The ring lands beyond you, because the dive overshoots.',
+        'It drops for a little over half a second. It only hurts if it catches you close while it\'s low. It takes 14.'],
+      ['How to dodge it', 0, 'Step off the line, sideways. Running along the line of the dive is useless, because it overshoots.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Gluon le hace el doble. El Fotón le hace lo normal, porque tiene carga.'],
-      ['Por qué', 0, 'Es un hadrón, un quark y un antiquark que ata la fuerte. En el juego el Gluon tira de esa atadura y lo rompe. Y como tiene carga, la luz también lo toca. Solo y sin chocar con nada, de verdad se desintegra por la débil.'],
-      ['*La W', 0, 'La W lo hace decaer al instante. Sale un muon aturdido y una flecha. Si rematas el muon antes de que se le pase, es un remate y cuenta más.'],
-      ['*Qué deja', 0, 'Dos quarks atados, un color y su anticolor. Se miden igual que los del gólem.'],
-      ['*Si lo dejas', 0, 'Se deshace solo en un muon y su neutrino. Lo mismo que hace de verdad.'],
+      ['What hurts it', 0, 'The Gluon does double. The Photon does normal damage, because it has charge.'],
+      ['Why', 0, 'It\'s a hadron, a quark and an antiquark tied by the strong force. In the game the Gluon pulls on that tie and breaks it. And since it has charge, light hits it too. Alone and without hitting anything, in reality it decays through the weak force.'],
+      ['*The W', 0, 'The W makes it decay instantly. Out comes a stunned muon and an arrow. Finish the muon before it recovers and it\'s a finishing blow that counts for more.'],
+      ['*What it leaves', 0, 'Two quarks tied together, a colour and its anticolour. You measure them like the golem\'s.'],
+      ['*If you leave it', 0, 'It falls apart on its own into a muon and its neutrino. Exactly what it does in reality.'],
     ],
     real: [
-      ['Qué es', 2, 'Un pión. El mesón más ligero. Un quark y un antiquark de los dos más ligeros, arriba y abajo. Hay tres, con carga más, menos y cero.',
-        'Espín cero. Los que tienen carga pesan 139,57 MeV, casi siete veces menos que un protón. El neutro, 134,98.'],
-      ['*Cómo se deshace', 2, 'El pión con carga vive 26 milmillonésimas de segundo de media. Casi siempre, 99,988 veces de cada 100, se convierte en un muon y un neutrino.',
-        'El neutro vive unos trescientos millones de veces menos y casi siempre se deshace en dos fotones. Por eso el juego lo dibuja directamente como dos rayos de luz.'],
-      ['Cómo se descubrió', 3, 'Hideki Yukawa lo predijo en 1935. Pensó que algo tenía que pegar los protones y neutrones del núcleo y calculó cuánto pesaría. Ganó el Nobel en 1949.',
-        'Lo encontraron en 1947 Cecil Powell, César Lattes y Giuseppe Occhialini con placas fotográficas subidas a las montañas. Primero en el Pic du Midi, en Francia, y luego en Chacaltaya, en Bolivia, a unos 5.600 metros. Powell ganó el Nobel en 1950.'],
-      ['Dónde está', 3, 'En el cielo. Los rayos cósmicos chocan con el aire y fabrican piones. Esos piones se deshacen en los muones que llegan al suelo.'],
-      ['Cómo se ve en un detector', 3, 'El cargado deja una traza y llega al calorímetro de hadrones. En un choque del LHC salen a montones, en chorros. El neutro se ve por sus dos fotones en el calorímetro electromagnético.'],
+      ['What it is', 2, 'A pion. The lightest meson. A quark and an antiquark of the two lightest kinds, up and down. There are three, with charge plus, minus and zero.',
+        'Spin zero. The charged ones weigh 139.57 MeV, almost seven times less than a proton. The neutral one, 134.98.'],
+      ['*How it decays', 2, 'The charged pion lives 26 billionths of a second on average. Almost always, 99.988 times out of 100, it turns into a muon and a neutrino.',
+        'The neutral one lives about three hundred million times shorter and almost always decays into two photons. That\'s why the game draws it straight away as two rays of light.'],
+      ['How it was discovered', 3, 'Hideki Yukawa predicted it in 1935. He thought something had to glue the protons and neutrons of the nucleus together and worked out how much it would weigh. He won the Nobel in 1949.',
+        'Cecil Powell, César Lattes and Giuseppe Occhialini found it in 1947 with photographic plates carried up mountains. First at the Pic du Midi, in France, and then at Chacaltaya, in Bolivia, at about 5,600 metres. Powell won the Nobel in 1950.'],
+      ['Where it is', 3, 'In the sky. Cosmic rays hit the air and make pions. Those pions decay into the muons that reach the ground.'],
+      ['How it looks in a detector', 3, 'The charged one leaves a track and reaches the hadronic calorimeter. In an LHC collision they come out by the bucketload, in jets. The neutral one shows up through its two photons in the electromagnetic calorimeter.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Su composición. Que sea lo que más sale. Que decaiga en muon y neutrino. Que el neutro sean dos fotones. Que nazca de una cuerda que se rompe.'],
-      ['Qué simplifica el juego', 0, 'Aquí vive unos seis segundos y de verdad 26 milmillonésimas. Aquí vuela en círculos y de verdad sale disparado en línea recta.'],
+      ['What\'s real', 0, 'Its makeup. That it\'s what comes out most. That it decays into a muon and a neutrino. That the neutral one is two photons. That it\'s born from a string that snaps.'],
+      ['What the game simplifies', 0, 'Here it lives about six seconds and in reality 26 billionths. Here it flies in circles and in reality it shoots off in a straight line.'],
     ],
   },
   neutron: {
     sala: [
-      ['Qué es en la sala', 0, 'El gólem neutrón es primo del protón. Más gris, más pesado y más lento. Camina hacia ti hasta quedarse a unos tres metros.',
-        'Puede salir de un choque, de una captura electrónica que hagas con la W o arrancado del núcleo de plomo con el Gluon.'],
-      ['Cómo ataca', 0, 'Salta. Cuando estás entre tres metros y medio y once, fija dónde estás y salta hacia ese punto. Un aro gris en el suelo, de dos metros y medio, marca dónde va a caer.',
-        'Aterriza unas siete décimas de segundo después de fijar el sitio. Quita 26, el golpe más fuerte de los monstruos de siempre. Deja el suelo agrietado.'],
-      ['Cómo esquivarlo', 0, 'En cuanto veas el aro gris, sal de él. Tienes unas siete décimas de segundo.', 'Pegado a él no salta. Solo salta si estás entre tres metros y medio y once.'],
+      ['What it is in the hall', 0, 'The neutron golem is the proton\'s cousin. Greyer, heavier and slower. It walks towards you until it\'s about three metres away.',
+        'It can come out of a collision, out of an electron capture you cause with the W, or ripped from the lead nucleus with the Gluon.'],
+      ['How it attacks', 0, 'It jumps. When you\'re between three and a half and eleven metres away, it locks onto where you are and leaps at that spot. A grey ring on the floor, two and a half metres wide, marks where it will land.',
+        'It lands about seven tenths of a second after locking on. It takes 26, the hardest hit of the regular monsters. It leaves the floor cracked.'],
+      ['How to dodge it', 0, 'As soon as you see the grey ring, get out of it. You have about seven tenths of a second.', 'Right next to it, it doesn\'t jump. It only jumps if you\'re between three and a half and eleven metres away.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Gluon le hace el doble. El Fotón casi nada, una quinta parte.'],
-      ['Por qué', 0, 'No tiene carga, así que la luz casi no lo nota. Por dentro sí lleva cargas y por eso le hace algo. Son tres quarks, como el protón, y la fuerte es lo suyo.'],
-      ['*La W', 0, 'La W lo hace decaer. Se vuelve un gólem protón y suelta una chispa y una flecha. Es la desintegración beta, la de la radiactividad.'],
-      ['*Qué deja', 0, 'Tres quarks atados, como el protón.'],
-      ['*Si lo dejas', 0, 'Pasados unos veinte segundos se convierte solo en protón.'],
+      ['What hurts it', 0, 'The Gluon does double. The Photon almost nothing, a fifth.'],
+      ['Why', 0, 'It has no charge, so light barely notices it. Inside it does carry charges, and that\'s why it does something. It\'s three quarks, like the proton, and the strong force is its thing.'],
+      ['*The W', 0, 'The W makes it decay. It turns into a proton golem and lets out a spark and an arrow. That\'s beta decay, the one behind radioactivity.'],
+      ['*What it leaves', 0, 'Three quarks tied together, like the proton.'],
+      ['*If you leave it', 0, 'After about twenty seconds it turns into a proton on its own.'],
     ],
     real: [
-      ['Qué es', 2, 'Un neutrón. Un barión de tres quarks, uno arriba y dos abajo. Sin carga. Espín un medio.',
-        'Pesa 939,57 MeV. Un pelo más que el protón, un 0,14 % más. Ese pelo es lo que le permite deshacerse en protón.'],
-      ['*Cómo se deshace', 2, 'Suelto vive unos 878 segundos de media, casi un cuarto de hora. Luego se convierte en un protón, un electrón y un antineutrino.',
-        'Dentro de un núcleo estable no se deshace nunca. Si lo hiciera, el núcleo que queda pesaría más que el de antes, y eso no puede pasar.'],
-      ['Cómo se descubrió', 3, 'James Chadwick lo encontró en 1932. Se bombardeaba berilio con partículas alfa y salía una radiación sin carga que arrancaba protones a la parafina. Chadwick vio que eran partículas neutras con la masa de un protón. Ganó el Nobel en 1935.'],
-      ['Dónde está', 3, 'En casi todos los núcleos. Solo el hidrógeno de siempre no lleva ninguno.'],
-      ['Cómo se ve en un detector', 3, 'Sin carga no deja traza. Se ve cuando choca con un núcleo y suelta energía en el calorímetro de hadrones.'],
-      ['Curiosidades', 3, 'Su vida media sale distinta según cómo se mida. Contando los que quedan en una botella, unos 878 segundos. Contando los protones que salen de un haz, unos 888. Aún no se sabe por qué no cuadran.',
-        'No tiene carga y aun así es un pequeño imán. Es la pista de que por dentro hay cargas que se mueven.'],
+      ['What it is', 2, 'A neutron. A baryon of three quarks, one up and two down. No charge. Spin one half.',
+        'It weighs 939.57 MeV. A hair more than the proton, 0.14 % more. That hair is what lets it fall apart into a proton.'],
+      ['*How it decays', 2, 'Free, it lives about 878 seconds on average, almost a quarter of an hour. Then it turns into a proton, an electron and an antineutrino.',
+        'Inside a stable nucleus it never falls apart. If it did, the nucleus left behind would weigh more than the one before, and that can\'t happen.'],
+      ['How it was discovered', 3, 'James Chadwick found it in 1932. People were bombarding beryllium with alpha particles and getting a radiation with no charge that knocked protons out of paraffin. Chadwick saw they were neutral particles with the mass of a proton. He won the Nobel in 1935.'],
+      ['Where it is', 3, 'In almost every nucleus. Only ordinary hydrogen has none.'],
+      ['How it looks in a detector', 3, 'With no charge it leaves no track. You see it when it hits a nucleus and dumps energy in the hadronic calorimeter.'],
+      ['Fun facts', 3, 'Its lifetime comes out different depending on how you measure it. Counting the ones left in a bottle, about 878 seconds. Counting the protons that come out of a beam, about 888. Nobody knows yet why they don\'t match.',
+        'It has no charge and yet it\'s a tiny magnet. That\'s the clue that inside there are charges moving around.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Su composición, su masa, en qué se convierte y que la W lo provoque.'],
-      ['Qué simplifica el juego', 0, 'Aquí vive unos veinte segundos y de verdad casi un cuarto de hora. Un neutrón no salta.'],
+      ['What\'s real', 0, 'Its makeup, its mass, what it turns into and that the W triggers it.'],
+      ['What the game simplifies', 0, 'Here it lives about twenty seconds and in reality almost a quarter of an hour. A neutron doesn\'t jump.'],
     ],
   },
   muon: {
     sala: [
-      ['Qué es en la sala', 0, 'El ariete muon es un electrón grandote. Pesado y terco. Si está lejos se acerca. A menos de diez metros te rodea de lado, esperando su momento.',
-        'Puede salir de un choque, junto a su neutrino, o de un pión que se deshace. Lleva el aro violeta de lo inestable.'],
-      ['Cómo ataca', 0, 'Embiste en línea recta. Primero apunta y le salen dos raíles amarillos que crecen hacia ti hasta unos catorce metros. Tardan algo más de medio segundo.',
-        'Luego sale disparado por el pasillo a 21 metros por segundo. Si te pilla, quita 20. El plomo de tu equipo no lo frena. El muon atraviesa el plomo.'],
-      ['Cómo esquivarlo', 0, 'Sal de lado del pasillo entre los raíles. Una vez apunta ya no gira.'],
+      ['What it is in the hall', 0, 'The muon ram is a big chunky electron. Heavy and stubborn. If it\'s far it closes in. Within ten metres it circles you sideways, waiting for its moment.',
+        'It can come out of a collision, together with its neutrino, or from a pion that falls apart. It wears the violet ring of the unstable.'],
+      ['How it attacks', 0, 'It charges in a straight line. First it aims and two yellow rails grow towards you up to about fourteen metres. They take a little over half a second.',
+        'Then it shoots down the lane at 21 metres per second. If it catches you, it takes 20. The lead in your gear doesn\'t stop it. The muon goes straight through lead.'],
+      ['How to dodge it', 0, 'Step sideways out of the lane between the rails. Once it aims it no longer turns.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Fotón, una vez y media. El Gluon nada. Los golpes de materia, como una cascada o la Descarga, le hacen menos de un tercio.'],
-      ['Por qué', 0, 'Tiene carga y no tiene quarks. Es un leptón, como la chispa. Y cruza la materia mejor que nada con carga.'],
-      ['*La W', 0, 'La W lo hace decaer al momento en una chispa y una flecha.'],
-      ['*Si lo dejas', 0, 'Se deshace solo en una chispa y sus dos neutrinos, que son la flecha.'],
-      ['*Su reloj', 0, 'Mientras embiste corre a seis décimas de la luz del juego, que aquí va a 34 metros por segundo. A esa velocidad su reloj va un 21 % más lento y vive más. Es la relatividad de Einstein con la fórmula de verdad.'],
+      ['What hurts it', 0, 'The Photon, one and a half times. The Gluon nothing. Matter hits, like a shower or the Discharge, do less than a third.'],
+      ['Why', 0, 'It has charge and no quarks. It\'s a lepton, like the spark. And it crosses matter better than anything else with charge.'],
+      ['*The W', 0, 'The W makes it decay on the spot into a spark and an arrow.'],
+      ['*If you leave it', 0, 'It falls apart on its own into a spark and its two neutrinos, which are the arrow.'],
+      ['*Its clock', 0, 'While it charges it runs at six tenths of the game\'s light, which here goes 34 metres per second. At that speed its clock runs 21 % slower and it lives longer. That\'s Einstein\'s relativity with the real formula.'],
     ],
     real: [
-      ['Qué es', 2, 'Un muon. Un leptón como el electrón, con la misma carga, menos uno, y el mismo espín, un medio. Pero pesa 207 veces más, 105,66 MeV.'],
-      ['*Cómo se deshace', 2, 'Vive 2,2 millonésimas de segundo de media. Luego se convierte en un electrón, un antineutrino del electrón y un neutrino del muon.'],
-      ['Cómo se descubrió', 3, 'Carl Anderson y Seth Neddermeyer lo encontraron en 1936 y 1937 en los rayos cósmicos, con una cámara de niebla. Nadie lo esperaba.',
-        'En 1941 Bruno Rossi y David Hall midieron que los muones rápidos viven más que los lentos. Fue de las primeras pruebas de que el tiempo se frena al correr.'],
-      ['Dónde está', 3, 'Llueven del cielo. Nacen a unos quince kilómetros de altura, cuando los rayos cósmicos chocan con el aire. A ras de suelo cae más o menos uno por centímetro cuadrado cada minuto. Por la palma de tu mano, uno cada segundo o así.',
-        'Sin el frenazo del tiempo no llegarían. En 2,2 millonésimas de segundo ni la luz baja quince kilómetros. Llegan porque su reloj va más despacio.'],
-      ['Cómo se ve en un detector', 3, 'Es lo único con carga que cruza el detector entero. Atraviesa los calorímetros y llega a las cámaras de muones, por fuera de todo. CMS lleva el muon en el nombre, Compact Muon Solenoid.'],
-      ['Curiosidad', 3, 'Con muones del cielo se hizo una radiografía de la Gran Pirámide de Guiza. En 2017 encontraron un hueco de al menos treinta metros que nadie conocía.'],
+      ['What it is', 2, 'A muon. A lepton like the electron, with the same charge, minus one, and the same spin, one half. But it weighs 207 times more, 105.66 MeV.'],
+      ['*How it decays', 2, 'It lives 2.2 millionths of a second on average. Then it turns into an electron, an electron antineutrino and a muon neutrino.'],
+      ['How it was discovered', 3, 'Carl Anderson and Seth Neddermeyer found it in 1936 and 1937 in cosmic rays, with a cloud chamber. Nobody expected it.',
+        'In 1941 Bruno Rossi and David Hall measured that fast muons live longer than slow ones. It was one of the first proofs that time slows down when you run.'],
+      ['Where it is', 3, 'They rain from the sky. They\'re born about fifteen kilometres up, when cosmic rays hit the air. At ground level roughly one per square centimetre falls every minute. Through the palm of your hand, about one a second.',
+        'Without time slowing down they wouldn\'t make it. In 2.2 millionths of a second not even light gets down fifteen kilometres. They arrive because their clock runs slower.'],
+      ['How it looks in a detector', 3, 'It\'s the only charged thing that crosses the whole detector. It goes through the calorimeters and reaches the muon chambers, outside everything. CMS has the muon in its name, Compact Muon Solenoid.'],
+      ['Fun fact', 3, 'Muons from the sky were used to scan the inside of the Great Pyramid of Giza. In 2017 they found a void at least thirty metres long that nobody knew about.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Su masa, su vida, en qué se convierte y su reloj lento, con la fórmula exacta. Que atraviese el plomo.'],
-      ['Qué simplifica el juego', 0, 'Aquí vive unos once segundos y de verdad 2,2 millonésimas. La luz del juego va a 34 metros por segundo. Un muon no embiste a nadie.'],
+      ['What\'s real', 0, 'Its mass, its lifetime, what it turns into and its slow clock, with the exact formula. That it goes through lead.'],
+      ['What the game simplifies', 0, 'Here it lives about eleven seconds and in reality 2.2 millionths. Light in the game goes 34 metres per second. A muon doesn\'t ram anyone.'],
     ],
   },
   kaon: {
     sala: [
-      ['Qué es en la sala', 0, 'El murciélago kaón vuela como el pión, más morado. De un choque nunca sale solo. Llega con un antikaón o con un gólem lambda.',
-        'Tiene dos vidas. Al deshacerse, la mitad de las veces revienta en piones. La otra mitad resulta ser el kaón de vida larga y sigue un rato más.',
-        'El de vida larga ya no da vueltas. Cruza la sala en línea recta, rebota en las paredes y lo atraviesa todo.'],
-      ['Cómo ataca', 0, 'En picado, como el pión. Avisa con una raya morada a trazos y un rombo donde va a caer. Quita 14.',
-        'El de vida larga no avisa. Si te toca al pasar, quita 16.'],
-      ['Cómo esquivarlo', 0, 'Igual que al pión, de lado. Al de vida larga, mírale la trayectoria y apártate de su línea.'],
+      ['What it is in the hall', 0, 'The kaon bat flies like the pion, but more purple. It never comes out of a collision alone. It arrives with an antikaon or with a lambda golem.',
+        'It has two lives. When it falls apart, half the time it bursts into pions. The other half it turns out to be the long lived kaon and keeps going a while longer.',
+        'The long lived one no longer circles. It crosses the hall in a straight line, bounces off the walls and goes through everything.'],
+      ['How it attacks', 0, 'Dive bombing, like the pion. It warns you with a dashed purple line and a diamond where it will land. It takes 14.',
+        'The long lived one gives no warning. If it touches you on the way past, it takes 16.'],
+      ['How to dodge it', 0, 'Same as with the pion, sideways. With the long lived one, watch its path and get off its line.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Gluon le hace el doble. El Fotón, una quinta parte.'],
-      ['Por qué', 0, 'Es un hadrón sin carga, un quark y un antiquark extraño que ata la fuerte. En el juego el Gluon tira de esa atadura. La luz casi no lo ve. Solo y sin chocar con nada, de verdad se desintegra por la débil, que es la única que cambia la extrañeza.'],
-      ['*La W', 0, 'La W le quita la extrañeza. Se deshace al instante en dos piones que salen golpeando todo lo que tenga a menos de tres metros. Si había monstruos al lado, es una combinación y cuenta más. Lánzasela cuando esté rodeado.'],
-      ['*Qué deja', 0, 'Dos quarks atados, uno de ellos extraño.'],
+      ['What hurts it', 0, 'The Gluon does double. The Photon, a fifth.'],
+      ['Why', 0, 'It\'s a hadron with no charge, a quark and a strange antiquark tied by the strong force. In the game the Gluon pulls on that tie. Light barely sees it. Alone and without hitting anything, in reality it decays through the weak force, the only one that changes strangeness.'],
+      ['*The W', 0, 'The W strips its strangeness. It falls apart instantly into two pions that come out hitting everything within three metres. If there were monsters next to it, that\'s a combo and it counts for more. Throw it when it\'s surrounded.'],
+      ['*What it leaves', 0, 'Two quarks tied together, one of them strange.'],
     ],
     real: [
-      ['Qué es', 2, 'Un kaón neutro. Un mesón con un quark abajo y un antiquark extraño. Su gemelo, el antikaón, lleva un extraño y un antiabajo. Espín cero. Pesa 497,6 MeV, algo más de la mitad que un protón.',
-        'El extraño es el tercer quark más ligero. A estas partículas las llamaron extrañas porque nacían muy rápido y se deshacían despacio.'],
-      ['*Dos partículas a la vez', 2, 'El kaón neutro y su antikaón se mezclan. Lo que viaja es una mezcla de dos partículas con vidas distintas. La corta vive 0,09 milmillonésimas de segundo. La larga, 51 milmillonésimas, unas 570 veces más.',
-        'La corta se deshace en dos piones, con carga 69 veces de cada 100 y neutros el resto. La larga se deshace en pión, electrón y neutrino, en pión, muon y neutrino o en tres piones.'],
-      ['Cómo se descubrió', 3, 'George Rochester y Clifford Butler lo vieron en 1947 en Manchester. Fotografiaban rayos cósmicos en una cámara de niebla. En un puñado de fotos de entre miles salían trazas en forma de V. Era algo neutro que se deshacía en dos cargados.',
-        'En 1964 James Christenson, James Cronin, Val Fitch y René Turlay vieron en Brookhaven que el kaón largo a veces se deshace en dos piones, una vez de cada quinientas. No debería poder. Fue la primera prueba de que materia y antimateria no se portan exactamente igual. Cronin y Fitch ganaron el Nobel en 1980.'],
-      ['Cómo se ve en un detector', 3, 'Sin carga no deja traza. Se ve por lo que deja al deshacerse, dos trazas de carga contraria que salen de un mismo punto, lejos del choque. Una V, como en 1947.'],
-      ['Curiosidad', 3, 'Esa pequeña diferencia entre materia y antimateria es una pista de por qué el universo está hecho de materia. Una pista, no la respuesta entera.'],
+      ['What it is', 2, 'A neutral kaon. A meson with a down quark and a strange antiquark. Its twin, the antikaon, carries a strange and an antidown. Spin zero. It weighs 497.6 MeV, a bit more than half a proton.',
+        'Strange is the third lightest quark. These particles were called strange because they were born very fast and fell apart slowly.'],
+      ['*Two particles at once', 2, 'The neutral kaon and its antikaon mix. What travels is a mix of two particles with different lifetimes. The short one lives 0.09 billionths of a second. The long one, 51 billionths, about 570 times longer.',
+        'The short one decays into two pions, charged 69 times out of 100 and neutral the rest. The long one decays into a pion, an electron and a neutrino, into a pion, a muon and a neutrino, or into three pions.'],
+      ['How it was discovered', 3, 'George Rochester and Clifford Butler saw it in 1947 in Manchester. They were photographing cosmic rays in a cloud chamber. In a handful of photos out of thousands there were V shaped tracks. It was something neutral falling apart into two charged ones.',
+        'In 1964 James Christenson, James Cronin, Val Fitch and René Turlay saw at Brookhaven that the long kaon sometimes decays into two pions, once in five hundred. It shouldn\'t be able to. It was the first proof that matter and antimatter don\'t behave exactly the same. Cronin and Fitch won the Nobel in 1980.'],
+      ['How it looks in a detector', 3, 'With no charge it leaves no track. You see it by what it leaves when it falls apart, two tracks of opposite charge coming out of the same point, far from the collision. A V, like in 1947.'],
+      ['Fun fact', 3, 'That small difference between matter and antimatter is a clue to why the universe is made of matter. A clue, not the whole answer.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Que nazca a pares o con una lambda, porque los choques conservan la extrañeza. Que tenga dos vidas y la mitad caiga en cada una. Sus desintegraciones y cuánto sale de cada una.'],
-      ['Qué simplifica el juego', 0, 'Aquí la larga dura casi el doble que la corta. De verdad dura unas 570 veces más. Un kaón no vuela en picado.'],
+      ['What\'s real', 0, 'That it\'s born in pairs or with a lambda, because collisions conserve strangeness. That it has two lives and half go each way. Its decays and how often each one happens.'],
+      ['What the game simplifies', 0, 'Here the long one lasts almost twice as long as the short one. In reality it lasts about 570 times longer. A kaon doesn\'t dive bomb.'],
     ],
   },
   tau: {
     sala: [
-      ['Qué es en la sala', 0, 'El ariete tauón es un muon gordo y anaranjado. Se mueve y ataca igual que el muon, pero más grande y con más aguante.',
-        'Nace a pares. Un tauón y un antitauón salen del choque en direcciones opuestas.',
-        'Vive poquísimo. Unos tres segundos en la sala, si no menos.'],
-      ['Cómo ataca', 0, 'Igual que el muon. Raíles amarillos y embestida recta. Quita 20 y también atraviesa el plomo.'],
-      ['Cómo esquivarlo', 0, 'Sal del pasillo de lado. O espera. Muchas veces se deshace antes de llegar a ti.'],
+      ['What it is in the hall', 0, 'The tauon ram is a fat orange muon. It moves and attacks just like the muon, but bigger and tougher.',
+        'It\'s born in pairs. A tauon and an antitauon come out of the collision in opposite directions.',
+        'It lives for hardly any time. About three seconds in the hall, if that.'],
+      ['How it attacks', 0, 'Same as the muon. Yellow rails and a straight charge. It takes 20 and it also goes through lead.'],
+      ['How to dodge it', 0, 'Step sideways out of the lane. Or wait. It often falls apart before it reaches you.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Fotón, una vez y media. El Gluon nada, como al muon. Aguanta 80 de vida, el muon 55.'],
-      ['Por qué', 0, 'Es un leptón con carga, sin quarks. La luz lo toca y la fuerte no.'],
-      ['*La W', 0, 'La W lo hace decaer al instante.'],
-      ['*Si lo dejas', 0, 'Se deshace solo. Dos de cada tres veces en un pión y su neutrino. Las otras, en un muon o una chispa con sus neutrinos.'],
+      ['What hurts it', 0, 'The Photon, one and a half times. The Gluon nothing, like the muon. It has 80 health, the muon 55.'],
+      ['Why', 0, 'It\'s a charged lepton, with no quarks. Light touches it and the strong force doesn\'t.'],
+      ['*The W', 0, 'The W makes it decay instantly.'],
+      ['*If you leave it', 0, 'It falls apart on its own. Two times out of three into a pion and its neutrino. The rest, into a muon or a spark with their neutrinos.'],
     ],
     real: [
-      ['Qué es', 2, 'Un tauón. El tercer hermano del electrón y el muon. Leptón, carga menos uno, espín un medio. Pesa 1776,9 MeV, casi dos protones y unas 3500 veces un electrón.',
-        'Es el único leptón tan pesado que puede deshacerse en hadrones.'],
-      ['*Cómo se deshace', 2, 'Vive 0,29 billonésimas de segundo. Casi a la velocidad de la luz, en ese tiempo recorre unas 87 milésimas de milímetro. El grosor de un pelo.',
-        'Unas 18 veces de cada 100 sale un electrón con dos neutrinos. Otras 17, un muon con dos neutrinos. El resto, hadrones y un neutrino.'],
-      ['Cómo se descubrió', 3, 'Martin Perl lo encontró a mediados de los setenta en SPEAR, el colisionador de electrones y positrones de Stanford. Vio 24 choques raros con un electrón, un muon y energía que faltaba. Eran parejas de tauones. Ganó el Nobel en 1995.'],
-      ['Cómo se ve en un detector', 3, 'Nunca llega a las capas del detector. Se ve por sus hijos y por la energía que se llevan sus neutrinos.'],
-      ['Curiosidad', 3, 'Su neutrino fue el último de los tres en verse, en el año 2000, en el experimento DONUT de Fermilab.'],
+      ['What it is', 2, 'A tauon. The third sibling of the electron and the muon. Lepton, charge minus one, spin one half. It weighs 1776.9 MeV, almost two protons and about 3500 times an electron.',
+        'It\'s the only lepton heavy enough to fall apart into hadrons.'],
+      ['*How it decays', 2, 'It lives 0.29 trillionths of a second. At almost the speed of light, in that time it travels about 87 thousandths of a millimetre. The width of a hair.',
+        'About 18 times out of 100 an electron comes out with two neutrinos. Another 17, a muon with two neutrinos. The rest, hadrons and a neutrino.'],
+      ['How it was discovered', 3, 'Martin Perl found it in the middle of the seventies at SPEAR, the electron positron collider at Stanford. He saw 24 odd collisions with an electron, a muon and missing energy. They were tauon pairs. He won the Nobel in 1995.'],
+      ['How it looks in a detector', 3, 'It never reaches the layers of the detector. You see it by its children and by the energy its neutrinos carry off.'],
+      ['Fun fact', 3, 'Its neutrino was the last of the three to be seen, in the year 2000, in the DONUT experiment at Fermilab.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Sus desintegraciones y cuánto sale cada una. Que nazca a pares.'],
-      ['Qué simplifica el juego', 0, 'Vive segundos y de verdad lo que tarda la luz en cruzar un pelo. Usa el dibujo del muon teñido de naranja.'],
+      ['What\'s real', 0, 'Its decays and how often each one happens. That it\'s born in pairs.'],
+      ['What the game simplifies', 0, 'It lives for seconds, and in reality for the time light takes to cross a hair. It uses the muon\'s sprite tinted orange.'],
     ],
   },
   lambda: {
     sala: [
-      ['Qué es en la sala', 0, 'El gólem lambda es un neutrón con un quark extraño. Violeta, un poco más grande y con más aguante.',
-        'Nace junto a un kaón, que se lleva la extrañeza contraria. Lleva el aro de lo inestable y vive unos siete segundos.'],
-      ['Cómo ataca', 0, 'Como el neutrón. Salta hacia donde estás, con un aro gris que marca la caída. Quita 26.'],
-      ['Cómo esquivarlo', 0, 'Sal del aro gris. Si se deshace cerca, ojo con el protón y el pión que deja.'],
+      ['What it is in the hall', 0, 'The lambda golem is a neutron with a strange quark. Violet, a bit bigger and tougher.',
+        'It\'s born next to a kaon, which carries off the opposite strangeness. It wears the ring of the unstable and lives about seven seconds.'],
+      ['How it attacks', 0, 'Like the neutron. It leaps at where you are, with a grey ring marking the landing. It takes 26.'],
+      ['How to dodge it', 0, 'Get out of the grey ring. If it falls apart close by, watch out for the proton and the pion it leaves.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Gluon, el doble. El Fotón, una quinta parte. Aguanta 120 de vida.'],
-      ['Por qué', 0, 'Es un barión sin carga, tres quarks atados como el neutrón.'],
-      ['*La W', 0, 'La W lo hace decaer al momento.'],
-      ['*Si lo dejas', 0, 'Se deshace en un gólem protón y un pión de carga contraria, o en un gólem neutrón y dos rayos de luz. Lo primero sale unas dos veces de cada tres.'],
-      ['*Qué deja', 0, 'Tres quarks atados, uno de ellos extraño.'],
+      ['What hurts it', 0, 'The Gluon, double. The Photon, a fifth. It has 120 health.'],
+      ['Why', 0, 'It\'s a baryon with no charge, three quarks tied together like the neutron.'],
+      ['*The W', 0, 'The W makes it decay on the spot.'],
+      ['*If you leave it', 0, 'It falls apart into a proton golem and a pion of opposite charge, or into a neutron golem and two rays of light. The first happens about two times out of three.'],
+      ['*What it leaves', 0, 'Three quarks tied together, one of them strange.'],
     ],
     real: [
-      ['Qué es', 2, 'Una lambda. Un barión de tres quarks distintos, arriba, abajo y extraño. Sin carga. Espín un medio. Pesa 1115,7 MeV, un 19 % más que un protón.'],
-      ['*Cómo se deshace', 2, 'Vive 0,26 milmillonésimas de segundo. Casi a la luz, eso da para unos ocho centímetros. Se deshace en protón y pión negativo 64 veces de cada 100, y en neutrón y pión neutro casi todas las demás.'],
-      ['Cómo se descubrió', 3, 'V. D. Hopper y S. Biswas, en Melbourne, publicaron en 1950 la prueba de una partícula neutra nueva e inestable, encontrada en los rayos cósmicos. Se deshacía en un protón y un pión.'],
-      ['Cómo se ve en un detector', 3, 'Como el kaón. Ninguna traza propia y de pronto dos trazas en V, lejos del choque. Una del protón y otra del pión.'],
-      ['Curiosidad', 3, 'Al deshacerse dice hacia dónde giraba. En 2017 el experimento STAR, en Estados Unidos, usó lambdas para ver que el plasma de quarks y gluones es el fluido con más remolino que se conoce.'],
+      ['What it is', 2, 'A lambda. A baryon of three different quarks, up, down and strange. No charge. Spin one half. It weighs 1115.7 MeV, 19 % more than a proton.'],
+      ['*How it decays', 2, 'It lives 0.26 billionths of a second. At almost light speed, that\'s enough for about eight centimetres. It decays into a proton and a negative pion 64 times out of 100, and into a neutron and a neutral pion almost all the rest.'],
+      ['How it was discovered', 3, 'V. D. Hopper and S. Biswas, in Melbourne, published in 1950 the proof of a new, unstable neutral particle, found in cosmic rays. It fell apart into a proton and a pion.'],
+      ['How it looks in a detector', 3, 'Like the kaon. No track of its own and suddenly two tracks in a V, far from the collision. One from the proton and one from the pion.'],
+      ['Fun fact', 3, 'When it falls apart it tells you which way it was spinning. In 2017 the STAR experiment, in the United States, used lambdas to show that the quark gluon plasma is the most swirling fluid known.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Nace con un kaón y se deshace en protón y pión o en neutrón y dos fotones, con las proporciones reales.'],
-      ['Qué simplifica el juego', 0, 'Vive segundos en vez de una fracción de milmillonésima. Usa el dibujo del neutrón teñido.',
-        'En el juego siempre nace con un kaón. De verdad también puede nacer junto a su antilambda.'],
+      ['What\'s real', 0, 'It\'s born with a kaon and decays into a proton and a pion or into a neutron and two photons, with the real proportions.'],
+      ['What the game simplifies', 0, 'It lives for seconds instead of a fraction of a billionth. It uses the neutron\'s sprite, tinted.',
+        'In the game it\'s always born with a kaon. In reality it can also be born next to its antilambda.'],
     ],
   },
   antichispa: {
     sala: [
-      ['Qué es en la sala', 0, 'La antichispa es un positrón, el antielectrón. Se mueve y dispara como la chispa.',
-        'Nace a la vez que una chispa, y salen en direcciones opuestas. Así nace la antimateria en un choque, siempre con su pareja.',
-        'Si tiene una chispa a menos de dos metros, van una a por la otra.'],
-      ['Cómo ataca', 0, 'Su rayo es el de la chispa. Raya y aro rojos, y el rayo cae en el aro seis décimas después. Quita 12.',
-        'Además, si te toca, se aniquila contigo. Tú también eres materia. Quita 22.'],
-      ['Cómo aprovecharla', 0, 'Empújala contra una chispa. Se tocan, desaparecen las dos y salen dos fotones opuestos que dañan todo lo que tenga carga en su línea.',
-        'Si la empujaste hace poco, o se aniquilan cerca de ti, es una aniquilación dirigida y cuenta más. Varias seguidas hacen cadena.'],
+      ['What it is in the hall', 0, 'The antispark is a positron, the antielectron. It moves and shoots like the spark.',
+        'It\'s born at the same time as a spark, and they fly off in opposite directions. That\'s how antimatter is born in a collision, always with its partner.',
+        'If there\'s a spark within two metres, they go for each other.'],
+      ['How it attacks', 0, 'Its ray is the spark\'s. Red line and ring, and the ray hits the ring six tenths later. It takes 12.',
+        'Also, if it touches you, it annihilates with you. You\'re matter too. It takes 22.'],
+      ['How to use it', 0, 'Push it into a spark. They touch, both vanish, and out come two opposite photons that hurt everything with charge along their line.',
+        'If you pushed it recently, or they annihilate near you, it\'s a guided annihilation and it counts for more. Several in a row make a chain.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'Lo mismo que a la chispa. Fotón el doble y Gluon nada. El Fotón la empuja casi el doble que a la materia, para que la puedas dirigir.'],
-      ['Por qué', 0, 'Tiene carga y no tiene quarks. Igual que el electrón, con la carga al revés.'],
-      ['*La W', 0, 'Sola no cambia. Junto a un gólem antiprotón, la W los junta en un antineutrón y un neutrino.'],
+      ['What hurts it', 0, 'Same as the spark. Photon double and Gluon nothing. The Photon pushes it almost twice as hard as matter, so you can steer it.'],
+      ['Why', 0, 'It has charge and no quarks. Same as the electron, with the charge flipped.'],
+      ['*The W', 0, 'On its own it doesn\'t change. Next to an antiproton golem, the W joins them into an antineutron and a neutrino.'],
     ],
     real: [
-      ['Qué es', 2, 'Un positrón. La antipartícula del electrón. Misma masa, 0,511 MeV, mismo espín, un medio, y carga contraria, más uno.',
-        'Es estable mientras no toque un electrón. En cuanto lo toca, los dos se convierten en luz.'],
-      ['*La aniquilación', 2, 'Si se encuentran casi quietos salen dos fotones de 511 kiloelectronvoltios cada uno, en direcciones opuestas.',
-        'A veces antes forman un átomo de un instante, el positronio. De sus dos formas, una da dos fotones y la otra da tres.'],
-      ['Cómo se descubrió', 3, 'Carl Anderson lo vio en 1932 en los rayos cósmicos, con una cámara de niebla. Una traza se doblaba como la de un electrón, pero hacia el otro lado. Fue la primera antipartícula. Paul Dirac la había predicho poco antes con sus ecuaciones. Anderson ganó el Nobel en 1936.'],
-      ['Dónde está', 3, 'En los hospitales. La P de la prueba PET es de positrón. Inyectan un azúcar con flúor 18, que suelta positrones. Cada uno se aniquila con un electrón del cuerpo y los dos fotones opuestos dicen dónde estaba.'],
-      ['Cómo se ve en un detector', 3, 'Como un electrón con la curva al revés. Traza y lluvia en el calorímetro electromagnético.'],
+      ['What it is', 2, 'A positron. The electron\'s antiparticle. Same mass, 0.511 MeV, same spin, one half, and opposite charge, plus one.',
+        'It\'s stable as long as it doesn\'t touch an electron. The moment it does, both turn into light.'],
+      ['*The annihilation', 2, 'If they meet almost at rest, out come two photons of 511 kiloelectronvolts each, in opposite directions.',
+        'Sometimes they first form an atom that lasts an instant, positronium. Of its two forms, one gives two photons and the other gives three.'],
+      ['How it was discovered', 3, 'Carl Anderson saw it in 1932 in cosmic rays, with a cloud chamber. A track curved like an electron\'s, but the other way. It was the first antiparticle. Paul Dirac had predicted it shortly before with his equations. Anderson won the Nobel in 1936.'],
+      ['Where it is', 3, 'In hospitals. The P in a PET scan stands for positron. They inject a sugar with fluorine 18, which gives off positrons. Each one annihilates with an electron in the body, and the two opposite photons tell where it was.'],
+      ['How it looks in a detector', 3, 'Like an electron with the curve flipped. A track and a shower in the electromagnetic calorimeter.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Su masa, su carga, que se aniquile con la chispa y que salgan dos fotones opuestos.'],
-      ['Qué simplifica el juego', 0, 'Un positrón no persigue electrones. Se atraen porque tienen cargas contrarias, y el juego lo exagera para que puedas preparar la aniquilación.',
-        'El juego siempre saca dos fotones. De verdad, a veces salen tres.'],
+      ['What\'s real', 0, 'Its mass, its charge, that it annihilates with the spark and that two opposite photons come out.'],
+      ['What the game simplifies', 0, 'A positron doesn\'t chase electrons. They attract because they have opposite charges, and the game exaggerates it so you can set up the annihilation.',
+        'The game always makes two photons. In reality, sometimes three come out.'],
     ],
   },
   antiproton: {
     sala: [
-      ['Qué es en la sala', 0, 'El gólem antiprotón es el protón al revés. Rojo, con los colores de sus quarks cambiados. Camina y golpea igual que el protón.',
-        'Nace a la vez que un protón, y salen en direcciones opuestas. Si tiene su protón a menos de dos metros, van uno a por el otro.'],
-      ['Cómo ataca', 0, 'Como el protón. Aro amarillo a su alrededor y un golpe de 22 cuando se llena.',
-        'Si te toca, se aniquila contigo. Quita 22.'],
-      ['Cómo aprovecharlo', 0, 'Que se encuentre con su protón lejos de ti, o empújalo hacia él. Al tocarse desaparecen los dos en un destello enorme. Salen dos rayos de luz y hasta dos parejas de piones disparadas.'],
+      ['What it is in the hall', 0, 'The antiproton golem is the proton flipped. Red, with its quark colours swapped. It walks and hits just like the proton.',
+        'It\'s born at the same time as a proton, and they fly off in opposite directions. If its proton is within two metres, they go for each other.'],
+      ['How it attacks', 0, 'Like the proton. A yellow ring around it and a hit of 22 when it fills up.',
+        'If it touches you, it annihilates with you. It takes 22.'],
+      ['How to use it', 0, 'Let it meet its proton far from you, or push it towards it. When they touch, both vanish in a huge flash. Out come two rays of light and up to two pairs of pions flying off.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Gluon le hace el doble. El Fotón, poco.'],
-      ['Por qué', 0, 'Son tres antiquarks atados. La fuerte no distingue materia de antimateria.'],
-      ['*La W', 0, 'Junto a una antichispa, la W los junta en un antineutrón y un neutrino.'],
-      ['*Qué deja', 0, 'Tres antiquarks atados, con los colores al revés.'],
+      ['What hurts it', 0, 'The Gluon does double. The Photon, not much.'],
+      ['Why', 0, 'It\'s three antiquarks tied together. The strong force can\'t tell matter from antimatter.'],
+      ['*The W', 0, 'Next to an antispark, the W joins them into an antineutron and a neutrino.'],
+      ['*What it leaves', 0, 'Three antiquarks tied together, with the colours flipped.'],
     ],
     real: [
-      ['Qué es', 2, 'Un antiprotón. Dos antiquarks arriba y uno abajo. Carga menos uno. Espín un medio. La misma masa que el protón, 938,27 MeV.',
-        'Es estable mientras no toque materia.'],
-      ['*La aniquilación', 2, 'Cuando un antiprotón y un protón se tocan casi quietos, salen piones. Cinco de media.'],
-      ['Cómo se descubrió', 3, 'Owen Chamberlain, Emilio Segrè, Clyde Wiegand y Thomas Ypsilantis lo fabricaron en 1955 en el Bevatron de Berkeley, un acelerador con energía de sobra para crearlo. Chamberlain y Segrè ganaron el Nobel en 1959.'],
-      ['Dónde está', 3, 'Casi en ningún sitio. En el CERN se fabrican chocando protones contra un blanco y luego se frenan para estudiarlos. El experimento BASE ha guardado antiprotones más de un año en trampas frías.',
-        'En marzo de 2026 BASE subió 92 antiprotones a un camión, dentro de su trampa, y los paseó por el CERN. La idea es llevarlos algún día a otros laboratorios.'],
-      ['Cómo se ve en un detector', 3, 'Traza de carga negativa y, al final, una aniquilación de la que sale una estrella de piones.'],
+      ['What it is', 2, 'An antiproton. Two up antiquarks and one down. Charge minus one. Spin one half. The same mass as the proton, 938.27 MeV.',
+        'It\'s stable as long as it doesn\'t touch matter.'],
+      ['*The annihilation', 2, 'When an antiproton and a proton touch almost at rest, pions come out. Five on average.'],
+      ['How it was discovered', 3, 'Owen Chamberlain, Emilio Segrè, Clyde Wiegand and Thomas Ypsilantis made it in 1955 at the Bevatron in Berkeley, an accelerator with energy to spare to create it. Chamberlain and Segrè won the Nobel in 1959.'],
+      ['Where it is', 3, 'Almost nowhere. At CERN they\'re made by smashing protons into a target and then slowed down to study them. The BASE experiment has kept antiprotons for over a year in cold traps.',
+        'In March 2026 BASE loaded 92 antiprotons onto a lorry, inside their trap, and drove them around CERN. The idea is to take them to other labs one day.'],
+      ['How it looks in a detector', 3, 'A negatively charged track and, at the end, an annihilation that throws out a star of pions.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Que se aniquile con su protón y que salgan piones y fotones.'],
-      ['Qué simplifica el juego', 0, 'De verdad salen cinco piones de media. Aquí salen dos parejas de carga opuesta y uno neutro, que son los dos rayos de luz. Un antiprotón no persigue protones ni da golpes.'],
+      ['What\'s real', 0, 'That it annihilates with its proton and that pions and photons come out.'],
+      ['What the game simplifies', 0, 'In reality five pions come out on average. Here two pairs of opposite charge come out plus a neutral one, which is the two rays of light. An antiproton doesn\'t chase protons or throw punches.'],
     ],
   },
   antineutron: {
     sala: [
-      ['Qué es en la sala', 0, 'El gólem antineutrón es el neutrón al revés. Salta y aplasta igual que el neutrón.',
-        'No sale de los choques. Solo aparece si lo fabricas tú, juntando con la W un gólem antiprotón y una antichispa.',
-        'Si tiene un neutrón cerca, van uno a por el otro. Si te toca, se aniquila contigo.'],
-      ['Cómo ataca', 0, 'Como el neutrón, con salto y aro gris. Quita 26. Si te toca, 22.'],
-      ['Cómo esquivarlo', 0, 'Sal del aro gris. Y mejor que encuentre un neutrón antes que a ti.'],
+      ['What it is in the hall', 0, 'The antineutron golem is the neutron flipped. It jumps and crushes just like the neutron.',
+        'It doesn\'t come out of collisions. It only appears if you make it yourself, joining an antiproton golem and an antispark with the W.',
+        'If there\'s a neutron nearby, they go for each other. If it touches you, it annihilates with you.'],
+      ['How it attacks', 0, 'Like the neutron, with a jump and a grey ring. It takes 26. If it touches you, 22.'],
+      ['How to dodge it', 0, 'Get out of the grey ring. And better it finds a neutron before it finds you.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Gluon, el doble. El Fotón, casi nada.'],
-      ['Por qué', 0, 'Son tres antiquarks sin carga total. Como al neutrón, la luz casi no lo ve.'],
-      ['*Si lo dejas', 0, 'Se convierte en antiprotón y suelta una antichispa y una flecha. Contra un neutrón se aniquila.'],
+      ['What hurts it', 0, 'The Gluon, double. The Photon, almost nothing.'],
+      ['Why', 0, 'It\'s three antiquarks with no total charge. Like the neutron, light barely sees it.'],
+      ['*If you leave it', 0, 'It turns into an antiproton and lets out an antispark and an arrow. Against a neutron it annihilates.'],
     ],
     real: [
-      ['Qué es', 2, 'Un antineutrón. Un antiquark arriba y dos abajo. Sin carga, espín un medio y la misma masa que el neutrón.',
-        'No tiene carga y aun así es antimateria. Sus quarks llevan todas las cargas al revés. Hasta su imán apunta al revés que el del neutrón.'],
-      ['*Cómo se deshace', 2, 'Suelto se convierte en antiprotón, positrón y neutrino. Por simetría debe vivir lo mismo que el neutrón, casi un cuarto de hora.'],
-      ['Cómo se descubrió', 3, 'En 1956, un año después del antiprotón, Bruce Cork, Glen Lambertson, Oreste Piccioni y William Wenzel lo vieron en el Bevatron de Berkeley. Un antiprotón chocaba con un protón y se cambiaban la carga. Salían un neutrón y un antineutrón.'],
-      ['Cómo se ve en un detector', 3, 'Sin traza. Se ve cuando se aniquila y suelta de golpe casi dos gigaelectronvoltios en el calorímetro.'],
+      ['What it is', 2, 'An antineutron. One up antiquark and two down. No charge, spin one half and the same mass as the neutron.',
+        'It has no charge and still it\'s antimatter. Its quarks carry all their charges flipped. Even its magnet points the opposite way to the neutron\'s.'],
+      ['*How it decays', 2, 'Free, it turns into an antiproton, a positron and a neutrino. By symmetry it must live as long as the neutron, almost a quarter of an hour.'],
+      ['How it was discovered', 3, 'In 1956, a year after the antiproton, Bruce Cork, Glen Lambertson, Oreste Piccioni and William Wenzel saw it at the Bevatron in Berkeley. An antiproton hit a proton and they swapped charge. Out came a neutron and an antineutron.'],
+      ['How it looks in a detector', 3, 'No track. You see it when it annihilates and dumps almost two gigaelectronvolts at once in the calorimeter.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Existe, se aniquila con un neutrón y se deshace en antiprotón y positrón.'],
-      ['Qué simplifica el juego', 0, 'Aquí solo se fabrica con la W. De verdad sale de choques, como en 1956. Un antiprotón y un positrón sueltos y lentos no tienen energía para formarlo.'],
+      ['What\'s real', 0, 'That it exists, that it annihilates with a neutron and that it decays into an antiproton and a positron.'],
+      ['What the game simplifies', 0, 'Here it\'s only made with the W. In reality it comes out of collisions, as in 1956. A free, slow antiproton and positron don\'t have the energy to form it.'],
     ],
   },
   nucleo: {
     sala: [
-      ['Qué es en la sala', 0, 'El jefe. Un núcleo de plomo entero, 208 nucleones juntos. Entra por el haz aplastado como un disco, porque va casi a la velocidad de la luz.',
-        'Aparece cuando llegas a tres sigma, el indicio.'],
-      ['Fase uno', 0, 'Anda hacia ti. Tocarlo quita 20. De vez en cuando carga, y unas líneas amarillas dibujan en el suelo el pasillo por el que va a pasar. Al rato deja de seguirte y fija la línea. A los 1,1 segundos sale disparado.',
-        'Si te pilla en la embestida, quita 30. Se para al chocar con el muro o con un bloque de plomo. Si pasa por un blanco de tungsteno, lo dispara en cascada.'],
-      ['Fase dos', 0, 'Cuando le queda algo más de la mitad, una de cada dos embestidas te pasa rozando. Su campo aplastado suelta un pulso de luz en un círculo blanco de unos cinco metros. Quita 24. Sal del círculo.',
-        'Cada protón que le arrancas lo cambia de elemento. Plomo, talio, mercurio y oro. Cada cambio lo hace algo más rápido.'],
-      ['Fase tres', 0, 'Con una cuarta parte de vida se va al centro. Entra otro núcleo por el haz y chocan de frente. Nace la gota de plasma.'],
-      ['Cómo esquivarlo', 0, 'Mira el pasillo amarillo y sal de él. Ponte con un bloque de plomo a la espalda para que se estrelle ahí.'],
+      ['What it is in the hall', 0, 'The boss. A whole lead nucleus, 208 nucleons together. It comes in through the beam squashed flat like a disc, because it moves at almost the speed of light.',
+        'It shows up when you reach three sigma, the level called evidence.'],
+      ['Phase one', 0, 'It walks towards you. Touching it takes 20. Every so often it charges, and yellow lines draw on the floor the lane it will run down. After a moment it stops tracking you and locks the line. After 1.1 seconds it shoots off.',
+        'If it catches you in the charge, it takes 30. It stops when it hits the wall or a lead block. If it runs over a tungsten target, it sets it off in a shower.'],
+      ['Phase two', 0, 'When it has a bit over half left, one charge in two just grazes past you. Its squashed field lets out a pulse of light in a white circle about five metres wide. It takes 24. Get out of the circle.',
+        'Every proton you rip off changes its element. Lead, thallium, mercury and gold. Each change makes it a bit faster.'],
+      ['Phase three', 0, 'With a quarter of its health left it goes to the centre. Another nucleus comes in through the beam and they collide head on. The plasma drop is born.'],
+      ['How to dodge it', 0, 'Watch the yellow lane and get out of it. Stand with a lead block behind you so it crashes into that.'],
     ],
     rompe: [
-      ['Cerrado', 0, 'Mientras anda y embiste va cerrado. Casi todo le rebota y la sala te dice que lo hagas estrellarse.'],
-      ['Abierto', 0, 'Después de estrellarse se abre unos dos segundos y medio. Ahí entra el daño. El Fotón y el Gluon le pegan, y el Gluon además le arranca nucleones. La W es lo que más le entra y cambia un neutrón por un protón dentro de él.'],
-      ['*Espalación', 0, 'Cada vez que el Gluon le quita bastante, le arranca un gólem neutrón que sale andando. Pasa de verdad cuando algo muy rápido golpea un núcleo pesado.'],
+      ['Closed', 0, 'While it walks and charges it\'s closed. Almost everything bounces off it, and the hall tells you to make it crash.'],
+      ['Open', 0, 'After crashing it opens up for about two and a half seconds. That\'s when damage goes in. The Photon and the Gluon hit it, and the Gluon also rips nucleons off it. The W hurts it most and turns a neutron into a proton inside it.'],
+      ['*Spallation', 0, 'Every time the Gluon takes enough off it, it rips out a neutron golem that walks away. It really happens when something very fast hits a heavy nucleus.'],
     ],
     real: [
-      ['Qué es', 2, 'Plomo 208. Ochenta y dos protones y ciento veintiséis neutrones. Los dos números son mágicos, cierran capas del núcleo, y por eso es muy estable. Es el núcleo estable más pesado que existe.',
-        'Espín cero. Carga más 82. Pesa unas 206 veces un protón. Mide unos 5,5 femtómetros de radio, seis veces y media un protón.'],
-      ['*Por qué va aplastado', 2, 'Lo que va casi a la luz se encoge en la dirección en que se mueve. En el LHC los núcleos de plomo van al 99,999994 % de la velocidad de la luz. Vistos desde fuera son tortitas.'],
-      ['En el LHC', 3, 'El LHC no solo choca protones. También choca núcleos de plomo. Así se fabrica el plasma de quarks y gluones.',
-        'Cuando dos núcleos se cruzan sin tocarse, la luz de uno puede arrancar tres protones al otro. Con 79 protones, el plomo es oro. ALICE lo midió en 2025. Entre 2015 y 2018 salieron unos 86.000 millones de núcleos de oro, 29 billonésimas de gramo. Duran un suspiro, porque chocan enseguida contra el tubo.'],
-      ['Curiosidad', 3, 'El bismuto 209 pasó mucho tiempo por el núcleo estable más pesado. En 2003 se vio que se deshace, aunque tarda mil millones de veces la edad del universo. Desde entonces el récord es del plomo 208.'],
+      ['What it is', 2, 'Lead 208. 82 protons and 126 neutrons. Both numbers are magic, they close shells of the nucleus, and that\'s why it\'s so stable. It\'s the heaviest stable nucleus there is.',
+        'Spin zero. Charge plus 82. It weighs about 206 times a proton. Its radius is about 5.5 femtometres, six and a half times a proton.'],
+      ['*Why it\'s squashed', 2, 'Anything moving at almost the speed of light shrinks in the direction it moves. At the LHC lead nuclei travel at 99.999994 % of the speed of light. Seen from outside they\'re pancakes.'],
+      ['At the LHC', 3, 'The LHC doesn\'t only collide protons. It also collides lead nuclei. That\'s how quark gluon plasma is made.',
+        'When two nuclei pass without touching, the light from one can knock three protons off the other. With 79 protons, lead is gold. ALICE measured it in 2025. Between 2015 and 2018 about 86 billion gold nuclei came out, 29 trillionths of a gram. They last a breath, because they hit the beam pipe straight away.'],
+      ['Fun fact', 3, 'Bismuth 209 spent a long time as the heaviest stable nucleus. In 2003 it was seen to fall apart, although it takes a billion times the age of the universe. Since then the record belongs to lead 208.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Va aplastado, suelta neutrones al golpearlo y cambia de elemento al perder protones. Choca contra otro y hace plasma. Lo del oro pasa de verdad en el LHC.'],
-      ['Qué simplifica el juego', 0, 'El punto duro que se abre es licencia de juego. Un núcleo no anda ni embiste a nadie. Aquí los elementos cambian de uno en uno y despacio.'],
+      ['What\'s real', 0, 'It travels squashed, sheds neutrons when you hit it and changes element as it loses protons. It collides with another and makes plasma. The gold thing really happens at the LHC.'],
+      ['What the game simplifies', 0, 'The weak spot that opens up is game licence. A nucleus doesn\'t walk or ram anyone. Here the elements change one by one and slowly.'],
     ],
   },
   plasma: {
     sala: [
-      ['Qué es en la sala', 0, 'La gota de plasma nace en la fase tres del jefe, cuando dos núcleos de plomo chocan de frente. Es una bola enorme de luz naranja que se arrastra despacio hacia ti.',
-        'Se enfría sola en unos treinta segundos. Al enfriarse encoge y escupe hadrones nuevos, piones, kaones y protones.'],
-      ['Cómo ataca', 0, 'Al nacer revienta. Si estás a menos de seis metros, quita 30.',
-        'Dentro de ella te quemas poco a poco, 9 cada cuatro décimas de segundo. A los hadrones que entran los funde.'],
-      ['Cómo esquivarla', 0, 'Dispárale desde fuera. Rómpela antes de que se enfríe. Si se enfría del todo, se escapa en una última tanda de hadrones y no hay premio.'],
+      ['What it is in the hall', 0, 'The plasma drop is born in the boss\'s phase three, when two lead nuclei collide head on. It\'s a huge ball of orange light that drags itself slowly towards you.',
+        'It cools down on its own in about thirty seconds. As it cools it shrinks and spits out new hadrons, pions, kaons and protons.'],
+      ['How it attacks', 0, 'When it\'s born it bursts. If you\'re within six metres, it takes 30.',
+        'Inside it you burn little by little, 9 every four tenths of a second. Hadrons that go in get melted.'],
+      ['How to dodge it', 0, 'Shoot it from outside. Break it before it cools. If it cools completely, it escapes in one last batch of hadrons and there\'s no prize.'],
     ],
     rompe: [
-      ['Qué le duele', 0, 'El Fotón le entra bien y la W lo normal. El Gluon, menos de la mitad.'],
-      ['Por qué', 0, 'El látigo tira de las cuerdas que atan los quarks. En el plasma no hay cuerdas. Los quarks y los gluones van sueltos.'],
+      ['What hurts it', 0, 'The Photon gets in well and the W normal. The Gluon, less than half.'],
+      ['Why', 0, 'The whip pulls on the strings that tie quarks. In the plasma there are no strings. Quarks and gluons roam free.'],
     ],
     real: [
-      ['Qué es', 2, 'Un estado de la materia. Cuando se calienta y se aprieta lo bastante, protones y neutrones se funden y sus quarks y gluones quedan libres en un caldo.',
-        'Se fabrica chocando núcleos pesados. En el LHC, plomo contra plomo.'],
-      ['Cuánto dura', 2, 'Un suspiro de verdad. Lo que tarda la luz en recorrer unos diez femtómetros, el ancho de unos pocos protones. Luego se enfría y vuelve a ser hadrones.'],
-      ['Lo más caliente', 3, 'En 2012 ALICE midió un plasma de unos 5,5 billones de grados. El récord anterior, de unos 4 billones, era del RHIC, en Estados Unidos. Es más de cien mil veces el centro del Sol.'],
-      ['Cómo se descubrió', 3, 'En febrero de 2000 el CERN anunció que siete experimentos del acelerador SPS, chocando plomo, veían un estado nuevo de la materia. Luego se vio que se porta como un líquido casi perfecto, que fluye casi sin rozamiento.'],
-      ['Dónde está', 3, 'Ya en ningún sitio. Así era todo el universo unas pocas millonésimas de segundo después del Big Bang.'],
-      ['Cómo se ve en un detector', 3, 'Por lo que sale de él. Miles de partículas de un solo choque. Y los chorros de quarks muy rápidos que lo cruzan pierden energía por el camino.'],
+      ['What it is', 2, 'A state of matter. When it gets hot enough and squeezed enough, protons and neutrons melt and their quarks and gluons are set free in a soup.',
+        'It\'s made by smashing heavy nuclei. At the LHC, lead against lead.'],
+      ['How long it lasts', 2, 'A real blink. The time light takes to travel about ten femtometres, the width of a few protons. Then it cools and turns back into hadrons.'],
+      ['The hottest thing', 3, 'In 2012 ALICE measured a plasma of about 5.5 trillion degrees. The previous record, about 4 trillion, belonged to RHIC, in the United States. That\'s over a hundred thousand times the centre of the Sun.'],
+      ['How it was discovered', 3, 'In February 2000 CERN announced that seven experiments at the SPS accelerator, smashing lead, were seeing a new state of matter. Later it turned out to behave like an almost perfect liquid, flowing with almost no friction.'],
+      ['Where it is', 3, 'Nowhere any more. The whole universe was like this a few millionths of a second after the Big Bang.'],
+      ['How it looks in a detector', 3, 'By what comes out of it. Thousands of particles from a single collision. And the jets of very fast quarks that cross it lose energy on the way.'],
     ],
     rigor: [
-      ['Qué es real', 0, 'Existe, se hace chocando plomo, funde los hadrones y al enfriarse vuelve a ser hadrones. El Gluon no tiene cuerdas de las que tirar.'],
-      ['Qué simplifica el juego', 0, 'Aquí dura treinta segundos y es una bola de varios metros. De verdad dura menos de lo que tarda la luz en cruzar diez femtómetros y mide como un núcleo.'],
+      ['What\'s real', 0, 'That it exists, that it\'s made by smashing lead, that it melts hadrons and that it turns back into hadrons when it cools. The Gluon has no strings to pull.'],
+      ['What the game simplifies', 0, 'Here it lasts thirty seconds and it\'s a ball several metres wide. In reality it lasts less than the time light takes to cross ten femtometres and it\'s the size of a nucleus.'],
     ],
   },
 };
 // El espín de cada ficha, para la tabla de datos.
-const ESPIN = { chispa: '1/2', proton: '1/2', neutrino: '1/2', pion: '0', neutron: '1/2', muon: '1/2', kaon: '0', tau: '1/2', lambda: '1/2', antichispa: '1/2', antiproton: '1/2', antineutron: '1/2', nucleo: '0', plasma: 'No tiene' };
+const ESPIN = { chispa: '1/2', proton: '1/2', neutrino: '1/2', pion: '0', neutron: '1/2', muon: '1/2', kaon: '0', tau: '1/2', lambda: '1/2', antichispa: '1/2', antiproton: '1/2', antineutron: '1/2', nucleo: '0', plasma: 'None' };
 // En qué se convierte cada una, ya con la antimateria al revés. Las estables dicen que no se deshacen.
-const B_DECAE = { antineutron: 'Antiprotón, positrón y neutrino', antichispa: 'Nada. Solo se aniquila con un electrón', antiproton: 'Nada. Solo se aniquila con materia', chispa: 'Nada. Es estable', proton: 'Nada. Es estable', neutrino: 'Nada. Cambia de sabor por el camino', nucleo: 'Nada. Es estable', plasma: 'Se enfría en hadrones' };
-// Qué pestaña de texto va en cada índice de TABS_FICHA. La 0 es la tabla de datos.
-const B_PESTANA = [null, 'sala', 'rompe', 'real', 'rigor'];
+const B_DECAE = { antineutron: 'Antiproton, positron and neutrino', antichispa: 'Nothing. It only annihilates with an electron', antiproton: 'Nothing. It only annihilates with matter', chispa: 'Nothing. It\'s stable', proton: 'Nothing. It\'s stable', neutrino: 'Nothing. It changes flavour on the way', nucleo: 'Nothing. It\'s stable', plasma: 'It cools into hadrons' };
 
 // ===================== el panel que se desliza =====================
 // Todo lo que va en una pestaña se convierte en una lista de piezas, cada una con su alto y cómo se pinta.
 // Solo se pinta entero lo que cabe entero en la ventana. Lo que asoma por un borde va tenue, como fundido, y se recorta.
-const B_LIN = 17, B_TIT = 24, B_PAR = 6, B_SEC = 12, B_CACHE = {};
+const B_LIN = 17;
 // El movimiento: la rueda y las teclas fijan una meta y el texto llega suave. El dedo arrastra en directo y al soltar sigue con inercia.
 function bmueve(ui, max) {
   const dt = clamp(ui.t - (ui.tDesp || ui.t), 0, 0.1); ui.tDesp = ui.t; ui.despMax = max;
@@ -466,7 +464,6 @@ let B_DONDE = null;
 function bDonde(k) { if (!B_DONDE) { B_DONDE = {}; if (typeof NIVS !== 'undefined') NIVS.forEach((N, L) => { if (!N) return;
     const ks = [N.jefe && N.jefe.id, ...Object.keys(N.base || {}), ...(N.orden || []).map(o => o.k)]; for (const q of ks) for (const m of [q, ...(B_BOLSA[q] || []), ...(B_HIJOS[q] || [])]) if (m && !B_DONDE[m]) B_DONDE[m] = L; }); }
   return B_DONDE[k] || 0; }
-function bPista(k) { const L = bDonde(k); return L ? 'It shows up in level ' + L : 'Find it in the hall'; }
 
 // ----- el retrato -----
 // Qué se pinta de cada uno. Por defecto, el ciclo de andar de la sala (ufrMon). Los jefes y los que en la sala se pintan con otro nombre llevan aquí sus cuadros.
@@ -500,7 +497,7 @@ function bCaja(k) { if (B_CAJA[k]) return B_CAJA[k]; const S = bSpec(k); if (S.p
 const B_SIL = { cuerpo: '#0e1540', tinte: [0.07, 0.1, 0.3, 0.84], brillo: 0.32 };
 // Un cuadro con su contorno. sil lo deja en silueta con filo de color. e es la escala.
 function bPinta(n, x, pie, e, o) {
-  const f = M.frames[n]; if (!f || !ATLAS_IMG) return null; const ctx = UI_CTX, w = f.w * e, h = f.h * e, ax = o.esp ? f.w - f.px : f.px;
+  const f = M.frames[n]; if (!f || !atlasImg(f)) return null; const ctx = UI_CTX, w = f.w * e, h = f.h * e, ax = o.esp ? f.w - f.px : f.px;
   const dx = Math.round(x - ax * e), dy = Math.round(pie - kpie(n) * e), r = Math.max(1, Math.round(e));
   ctx.save(); ctx.imageSmoothingEnabled = e < 1; if (o.esp) { ctx.translate(dx * 2 + w, 0); ctx.scale(-1, 1); }
   if (o.sil) { const filo = ksilueta(n, o.filo || K.azul); if (filo) { ctx.globalAlpha = B_SIL.brillo; for (const [ox, oy] of [[-2, 0], [2, 0], [0, -2], [0, 2]]) ctx.drawImage(filo, dx + ox * r, dy + oy * r, w, h);      /* un halo ancho y tenue */
@@ -520,7 +517,7 @@ function bRetrato(k, cx, pie, maxW, maxH, o) {
   const sube = S.flota ? Math.round((C.y1 - C.y0) * 0.22 / 1.22) * e + Math.round(Math.sin(t * 3) * e) : 0;
   const ps = S.piezas.slice().sort((a, b) => a[2] - b[2]); let r = null;
   ps.forEach(([fr, dx, dy], i) => { const n = fr[Math.floor(t / (S.per || 0.15)) % fr.length], q = bPinta(n, ox + (o.esp ? -dx : dx) * e, pie + dy * e - sube, e, { sil: o.sil, filo: o.filo, tinte: S.tinte, cont: S.cont, esp: o.esp }); if (!r) r = q; });
-  if (o.apunta && r) window.__kmon = Object.assign(r, { flota: !!S.flota }); return e; }
+  return e; }
 // Los que no tienen cuadro. La gota de plasma y el átomo de hidrógeno del gas, con su forma también en silueta.
 function bProc(tipo, cx, pie, e, o, t) {
   const ctx = UI_CTX, sil = o.sil, filo = o.filo || K.azul;
@@ -614,9 +611,9 @@ const B15_PDG=(y,s2)=>"Particle Data Group, Review of Particle Physics, Internat
     espin: typeof ESPIN !== 'undefined' && ESPIN[id] || null, decay: (V.dec || []).map(d => ({ p: d[0], productos: d[1], rot: d[2] })), pruebas: b15PruebasViejo(id), tabs: null, fuentes: b15FuentesViejo(id) }; }
 function b15PruebasViejo(k) { const out = {}, ef = (mu) => mu === undefined || mu === null ? null : mu <= 0 ? 'atraviesa' : mu < 0.75 ? 'poco' : mu < 1.75 ? 'normal' : 'doble';
   [['foton', 0], ['gluon', 1]].forEach(([q, i]) => { const e = ef(typeof TABLA !== 'undefined' && TABLA[i] ? TABLA[i][k] : undefined); if (e) out[q] = { efecto: e, linea: B15_LINEA[q][e] }; });
-  const w = b15SecW(k), cambia = typeof PAREJA !== 'undefined' && PAREJA[k]; out.w = { efecto: cambia || (w && !/^(nothing|nada)/i.test(trK(w))) ? 'transforma' : 'normal', linea: w || (cambia ? B15_LINEA.w.transforma : B15_LINEA.w.normal) }; return out; }
+  const w = b15SecW(k), cambia = typeof PAREJA !== 'undefined' && PAREJA[k]; out.w = { efecto: cambia || (w && !/^(nothing|nada)/i.test(String(w))) ? 'transforma' : 'normal', linea: w || (cambia ? B15_LINEA.w.transforma : B15_LINEA.w.normal) }; return out; }
 // La primera frase de la sección de la W de la ficha vieja, ya en inglés.
-function b15SecW(k) { const B = BESTIARIO[k]; if (!B || !B.rompe) return null; const s = B.rompe.find(q => /^\*?(la w|the w)$/i.test(q[0])); return s && s[2] ? b15Frases(trK(s[2]))[0] : null; }
+function b15SecW(k) { const B = BESTIARIO[k]; if (!B || !B.rompe) return null; const s = B.rompe.find(q => /^\*?(la w|the w)$/i.test(q[0])); return s && s[2] ? b15Frases(String(s[2]))[0] : null; }
 const b15Frases = (s) => String(s || '').split(/(?<=[.!?])\s+(?=\S)/).filter(Boolean);
 // La lista entera, por familia, nivel de aparición y masa. Las armas (nivel 0) van primero en su familia.
 function b15Lista() { b15Reset(); if (B15.lista) return B15.lista; const E = b15E2(), fi = (f) => Math.max(0, B15_FAM.findIndex(q => q.id === f));
@@ -644,7 +641,7 @@ function bAbreFicha(ui, g, id) { const F = fichaE(id); if (!F) return; const c =
 // ----- piezas de dibujo comunes -----
 
 const b15ColQ = (q) => { const B = typeof BIBLIA !== 'undefined' && BIBLIA.carga; return q === null || q === undefined || !q ? (B ? B.neu.luz : K.gris) : q < 0 ? (B ? B.neg.luz : K.azul) : (B ? B.pos.luz : K.naranja); };
-function b15tx(s, x, y, tam, col, al, fu, it) { if (!it) return ktx(s, x, y, tam, col, al, fu); const ctx = UI_CTX; s = trK(s); ctx.font = 'italic ' + kfu(tam, fu); ctx.textAlign = al || 'left'; ctx.fillStyle = col; ctx.fillText(s, x, y); return ctx.measureText(s).width; }
+function b15tx(s, x, y, tam, col, al, fu, it) { if (!it) return ktx(s, x, y, tam, col, al, fu); const ctx = UI_CTX; s = String(s); ctx.font = 'italic ' + kfu(tam, fu); ctx.textAlign = al || 'left'; ctx.fillStyle = col; ctx.fillText(s, x, y); return ctx.measureText(s).width; }
 // El texto de un símbolo. '‾' delante pide una raya encima de todo, la de la antimateria.
 const b15SimTxt = (s) => String(s || '').replace(/^‾/, '');
 // La chapa del símbolo. Contorno del color de su carga y doble si la carga es dos (biblia, código de color).
@@ -656,14 +653,8 @@ function b15Chapa(s, x, y, q, o) { o = o || {}; const ctx = UI_CTX, t = b15SimTx
 // El dibujo de cada familia (b15Glifo) se quitó. Ninguna etiqueta de categoría lleva símbolo, solo el nombre
 // Las fichas de los quarks. Color de carga por posición, el antiquark en anillo con el anticolor, y la letra del sabor dentro (biblia, código de color).
 const B15_QCOL = { R: '#ff4538', G: '#45d466', B: '#4785ff', r: '#38f0ff', g: '#ff45e0', b: '#ffe045' };
-const B15_SABOR = { s: '#a46cff', c: '#2fd0c0', b: '#3a5cff', t: '#ffc23a' };
 function b15QCols(qs) { if (typeof kitColoresQuarks === 'function') { try { const Q = kitColoresQuarks(qs); if (Q && Q.length === qs.length) return Q.map(q => q.col); } catch (e) { } } let k = 0, j = 0; return qs.map(q => b15EsAnti(q) ? B15_QCOL['rgb'[j++ % 3]] : B15_QCOL['RGB'[k++ % 3]]); }
 const b15EsAnti = (q) => /[\u0304\u0305]/.test(String(q).normalize('NFD'));
-function b15Fmt(v, uni) { if (v === null || v === undefined || !(v > 0)) return uni === 'MeV' ? 'no single mass' : 'no single lifetime'; if (v === Infinity) return 'stable';
-  if (uni === 'MeV' && typeof kitMasaTxt === 'function' && v <= 1e7) return kitMasaTxt(v); if (uni !== 'MeV' && typeof kitVidaTxt === 'function') return kitVidaTxt(v);
-  if (uni === 'MeV') { const t = [[1e6, 'TeV'], [1e3, 'GeV'], [1, 'MeV'], [1e-3, 'keV'], [1e-6, 'eV']]; if (v > 1e7) return 'off the scale'; for (const [k, u] of t) if (v >= k || u === 'eV') { const z = v / k; return String(z >= 100 ? Math.round(z) : z >= 10 ? z.toFixed(1) : z.toPrecision(3)).replace(/\.0+$/, '') + ' ' + u; } }
-  const t = [[3.156e16, 'billion years'], [3.156e7, 'years'], [86400, 'days'], [60, 'minutes'], [1, 's'], [1e-3, 'ms'], [1e-6, 'µs'], [1e-9, 'ns'], [1e-12, 'ps'], [1e-15, 'fs'], [1e-18, 'as'], [1e-21, 'zs'], [1e-24, 'ys']];
-  for (const [k, u] of t) if (v >= k || u === 'ys') { const z = v / k; return String(z >= 100 ? Math.round(z) : z >= 10 ? z.toFixed(1) : z.toPrecision(2)).replace(/\.0+$/, '') + ' ' + u; } return String(v); }
 
 // ----- el panel que se desliza, ahora para cualquier lista de piezas -----
 // Las piezas que apuntan zonas van después de la zona de arrastre, así un toque abre y un arrastre lee.
@@ -692,7 +683,7 @@ function b15Textos(F, g) {
       physics: (T.physics || []).map((s, i) => b15Sec(s, i ? 2 : 1)), hall: (T.hall || []).map(s => b15Sec(s, 1)),
       history: { fecha: H.fecha || '', quien: H.quien || '', donde: H.donde || '', imagen: H.imagen || '', txt: (H.txt || []).map((p, i) => ({ nv: i ? 3 : 2, p: String(p) })) },
       rigour: { real: (T.rigour && T.rigour.real) || [], game: (T.rigour && T.rigour.game) || [] } }; }
-  const B = BESTIARIO[F.id] || {}, Fi = FICHAS[F.id] || {}, real = B.real || [], sala = B.sala || [], rompe = B.rompe || [], rigor = B.rigor || [], tr1 = (s) => trK(String(s || ''));
+  const B = BESTIARIO[F.id] || {}, Fi = FICHAS[F.id] || {}, real = B.real || [], sala = B.sala || [], rompe = B.rompe || [], rigor = B.rigor || [], tr1 = (s) => String(s || '');
   const hist = real.filter(s => b15EsHist(s[0])), idx = b15Lista().filter(q => q.familia === F.familia).indexOf(F) + 1;
   const dos = (secs) => { const s = secs && secs[0]; return s ? b15Frases(tr1(s[2])).slice(0, 2).join(' ') : ''; };
   return { caso: { cab: 'CASE FILE ' + b15SimTxt(F.simbolo) + ' ' + String(Math.max(1, idx)).padStart(2, '0') + '. NIGHT ' + Math.max(1, F.nivel || 1) + '. HALL B.', vis: dos(sala), varela: dos(real.filter(s => !b15EsHist(s[0]))), souto: tr1(Fi.aviso || Fi.truco || ''), tu: b15TuAuto(st), frag: null },
@@ -795,7 +786,6 @@ function b15VitBase(F, x, y, w, h, t, modo, ui) { const ctx = UI_CTX, col = B15_
     if (fz) { const a = clamp(1 - u / 1.2, 0, 1), pasa = R.ef === 'atraviesa'; ctx.globalAlpha = a; ctx.fillStyle = fz; ctx.fillRect(x, cy - 2, (pasa ? w : cx - x) * clamp(u * 4, 0, 1), 4); if (!pasa && u > 0.25) { const r = (R.ef === 'doble' ? 22 : R.ef === 'poco' ? 8 : 14) * (0.6 + u); ctx.strokeStyle = fz; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, r, 0, 6.2832); ctx.stroke(); } if (R.ef === 'transforma') { ctx.strokeStyle = K.violeta; ctx.lineWidth = 2; for (let i = 0; i < 3; i++) { ctx.beginPath(); ctx.arc(cx, cy, 10 + i * 8 + u * 20, 0, 6.2832); ctx.stroke(); } } ctx.globalAlpha = 1; }
     if (R.que === 'decay' && F.decay && F.decay.length) { const D = F.decay[0], n = D.productos.length; D.productos.forEach((p, i) => { const a = -1.57 + (i - (n - 1) / 2) * 0.9, r = 12 + u * 50, px = cx + Math.cos(a) * r, py = cy + Math.sin(a) * r * 0.7, Q = fichaE(p), KP = !Q && typeof kitProducto === 'function' ? kitProducto(p) : null; ctx.globalAlpha = clamp(1.6 - u, 0, 1); ctx.fillStyle = Q ? B15_FAM[b15FamDe(Q.id)].col : KP && KP.col || '#ffffff'; ctx.beginPath(); ctx.arc(px, py, 4, 0, 6.2832); ctx.fill(); ktx(Q ? b15SimTxt(Q.simbolo) : KP && KP.s || p, px, py + 6, 13, '#ffffff', 'center', 'ChakraB'); }); ctx.globalAlpha = 1; } }
   ctx.restore(); }
-const b15Pct = (p) => { const v = p * 100; return (v >= 99 && v < 100 ? v.toFixed(2) : v >= 10 ? v.toFixed(0) : v >= 1 ? v.toFixed(1) : v.toPrecision(2)) + ' %'; };
 
 
 // ----- el índice. Tres vistas. Familias con cartas vivas, línea del tiempo y mapa del modelo estándar -----
@@ -808,7 +798,7 @@ function b15Ind(ui) { const T = ktoque(), v = clamp(ui.bVis || 0, 0, B15_VISTAS.
   b15Seg(B15_VISTAS, v, 8 + 76 + 12, 8, VW - 8 - (8 + 76 + 12), T, ui, 'bvis_', 'set:bVis:');
   const y0 = 8 + T + 10; if (v === 0) b15Familias(ui, y0); else if (v === 1) b15Tiempo(ui, y0); else b15Mapa(ui, y0); }
 // Un nombre en una o dos líneas, en Goldman si cabe y si no en la letra estrecha. Nunca se corta.
-function b15Ajusta(s, w, n) { for (const fu of ['Goldman', 'ChakraB']) { const ls = kancho(s, 13, fu) <= w ? [trK(s)] : klineas(s, w, 13, fu); if (ls.length <= n && ls.every(l => kancho(l, 13, fu) <= w + 0.5)) return { ls, fu }; } return { ls: klineas(s, w, 13, 'ChakraB'), fu: 'ChakraB' }; }
+function b15Ajusta(s, w, n) { for (const fu of ['Goldman', 'ChakraB']) { const ls = kancho(s, 13, fu) <= w ? [String(s)] : klineas(s, w, 13, fu); if (ls.length <= n && ls.every(l => kancho(l, 13, fu) <= w + 0.5)) return { ls, fu }; } return { ls: klineas(s, w, 13, 'ChakraB'), fu: 'ChakraB' }; }
 function b15Familias(ui, y0) { const ctx = UI_CTX, g = ui.guarda, c = g.cuaderno, T = ktoque(), sw = clamp(Math.round(VW * 0.355), 220, 270), sx = 8, fi = clamp(ui.bFam || 0, 0, 7), th = Math.max(T, 50), tw = Math.floor((sw - 6) / 2), L = b15Lista();
   B15_FAM.forEach((Q, i) => { const x = sx + (i % 2) * (tw + 6), y = y0 + Math.floor(i / 2) * (th + 5), on = i === fi, foco = ui.foco === 'bfam_' + i, Ms = b15DeFam(i), vis = Ms.filter(F => bNivelE(F, g) > 0).length, nuevo = Ms.some(F => c.nuevos && c.nuevos[F.clave]);
     kcaja(x, y, tw, th, { col: on ? Q.col : foco ? K.azul : K.apagado, c: 5, sombra: on, arriba: on ? '#22307a' : K.panel, abajo: on ? '#151f5c' : K.panel2 });
@@ -821,7 +811,7 @@ function b15Familias(ui, y0) { const ctx = UI_CTX, g = ui.guarda, c = g.cuaderno
   const Q = B15_FAM[fi], Ms = b15DeFam(fi), px = sx + sw + 10, pw = VW - 8 - px, py = y0, ph = VH - 8 - py, vis = Ms.filter(F => bNivelE(F, g) > 0).length;
   kcaja(px, py, pw, ph, { col: fi === 4 ? 'rojo2' : 'azul2' });      /* el título sin el dibujo de la familia delante */
   const ct = vis + ' of ' + b17Cuentan(Ms, g).length + ' seen', cw = Math.ceil(kancho(ct, 13, 'Goldman')); let tam = 22; while (tam > 15 && kancho(Q.n, tam, 'Goldman') * 1.1 > pw - 28 - cw - 20) tam--; krot(Q.n, px + 14, py + 9, tam, { col: fi === 4 ? 'rojo' : 'azul' }); ktx(ct, px + pw - 12, py + 13, 13, Ms.length && vis === b17Cuentan(Ms, g).length ? K.verde : K.gris, 'right', 'Goldman');
-  const ls = klineas(Q.l, pw - 28, 13, 'ChakraB').slice(0, 2); ls.forEach((l, i) => ktx(l, px + 14, py + 38 + i * 16, 13, K.hielo, 'left', 'ChakraB'));
+  const ls = kcabe(klineas(Q.l, pw - 28, 13, 'ChakraB'), 2, pw - 28); ls.forEach((l, i) => ktx(l, px + 14, py + 38 + i * 16, 13, K.hielo, 'left', 'ChakraB'));
   const gx = px + 10, gy = py + 38 + ls.length * 16 + 8, gw = pw - 20, gh = py + ph - 8 - gy, n = Ms.length, sep = 7; if (!n) { ktx('Nothing here yet.', gx + gw / 2, gy + gh / 2 - 7, 13, K.tenue, 'center', 'ChakraB'); return; }
   let best = null; for (let cols = 1; cols <= n; cols++) { const rows = Math.ceil(n / cols), cw2 = Math.floor((gw - (cols - 1) * sep) / cols), ch = Math.floor((gh - (rows - 1) * sep) / rows), w = Math.min(cw2, Math.round(ch / 1.25), 132), h = Math.min(ch, Math.round(w * 1.6)); if (w < 56) continue; const s = w * h; if (!best || s > best.s) best = { cols, rows, w, h, s }; }
   if (!best) best = { cols: n, rows: 1, w: Math.floor((gw - (n - 1) * sep) / n), h: gh };
@@ -830,7 +820,7 @@ function b15Familias(ui, y0) { const ctx = UI_CTX, g = ui.guarda, c = g.cuaderno
 // Una carta viva. La vitrina pequeña en bucle, el nombre, el símbolo, el papel y los tres sellos en pequeño.
 function b15Carta(ui, F, x, y, w, h, Q, i) { const ctx = UI_CTX, g = ui.guarda, nv = bNivelE(F, g), foco = ui.foco === 'ficha_' + F.id, nuevo = g.cuaderno.nuevos && g.cuaderno.nuevos[F.clave];      /* carta limpia. El ente arriba, solo. Debajo el nombre, y abajo la chapa y tres puntos */
   kcaja(x, y, w, h, { col: foco ? K.naranja : nv ? (F.anti ? 'rojo2' : 'azul3') : K.apagado, c: 6, sombra: foco, arriba: nv ? '#1a2766' : '#0d1440', abajo: nv ? '#0c1236' : '#080d2c', brillo: false });
-  const A = nv ? klineas(b16Nombre(F), w - 10, 13, 'ChakraB').slice(0, 2) : ['???'], fh = 25, nh = A.length * 15 + 4, vh = h - nh - fh - 4;
+  const A = nv ? kcabe(klineas(b16Nombre(F), w - 10, 13, 'ChakraB'), 2, w - 10) : ['???'], fh = 25, nh = A.length * 15 + 4, vh = h - nh - fh - 4;
   ctx.save(); ctx.beginPath(); ctx.rect(x + 3, y + 3, w - 6, vh); ctx.clip(); b15Vit(F, x + 3, y + 3, w - 6, vh, ui.t + i * 0.37, nv ? 'carta' : 'sil', null); ctx.restore();
   A.forEach((l, j) => ktx(l, x + w / 2, y + 3 + vh + 2 + j * 15, 13, nv ? '#ffffff' : K.gris, 'center', nv ? 'ChakraB' : 'Goldman'));
   const fy = y + h - fh, dw = 26; let cw = 0; if (nv) { const sw = Math.ceil(kancho(b15SimTxt(F.simbolo), 13, 'ChakraB')) + 14; if (sw <= w - dw - 16) cw = b15Chapa(F.simbolo, x + 6, fy, F.carga, { tam: 13 }); }
@@ -958,18 +948,14 @@ function b16Ficha(F) { if (!F) return {}; if (B16.ficha[F.id]) return B16.ficha[
   out.beat = A.beat && typeof A.beat === 'object' ? A.beat : null;
   return (B16.ficha[F.id] = out); }
 // Lo que se puede sacar de lo que ya hay. Primera frase de physics y de hall en los ente2, y de REAL y SALA en los 28 de hoy.
-function b16Deriva(F) { const fr = (s, n) => b15Frases(trK(String(s || ''))).slice(0, n).join(' '), out = { masaComp: b16MasaComp(F.masaMeV) };
+function b16Deriva(F) { const fr = (s, n) => b15Frases(String(s || '')).slice(0, n).join(' '), out = { masaComp: b16MasaComp(F.masaMeV) };
   if (!F.viejo && F.tabs) { const P = (F.tabs.physics || [])[0], H = (F.tabs.hall || [])[0], par = (s) => Array.isArray(s) ? s.slice(typeof s[1] === 'number' ? 2 : 1).find(b16Vale) : s;
-    out.que = b16Vale(par(P)) ? fr(par(P), 2) : ''; out.dato = b16Vale(par(H)) ? fr(par(H), 1) : ''; out.lema = trK(F.real || ''); return out; }
+    out.que = b16Vale(par(P)) ? fr(par(P), 2) : ''; out.dato = b16Vale(par(H)) ? fr(par(H), 1) : ''; out.lema = String(F.real || ''); return out; }
   const B = (typeof BESTIARIO !== 'undefined' && BESTIARIO[F.id]) || {}, R = (B.real || [])[0], S = (B.sala || [])[0];
-  out.que = R ? fr(R[2], 2) : ''; out.dato = S ? fr(S[2], 1) : ''; out.lema = trK(F.real || ''); return out; }
+  out.que = R ? fr(R[2], 2) : ''; out.dato = S ? fr(S[2], 1) : ''; out.lema = String(F.real || ''); return out; }
 function b16MasaComp(m) { if (!(m > 0)) return ''; if (m < 1e-3) return 'almost nothing'; if (m < 0.6) return '1/' + Math.round(938.272 / m) + ' of a proton'; if (m < 100) return Math.round(m / 0.511) + ' electrons';      /* Sin unidades de física. Lo pesado en protones, lo ligero en electrones */
   const p = m / 938.272; if (p < 0.4) return '1/' + Math.round(1 / p) + ' of a proton'; if (p < 0.6) return 'half a proton'; if (p < 0.95) return +p.toFixed(1) + ' of a proton'; if (p < 1.05) return 'about a proton'; return (p >= 10 ? Math.round(p) : +p.toPrecision(2)) + ' protons'; }
-// Las tres cifras. Una masa enorme (el gemelo) va en kilos.
-function b16Masa(F) { const m = F.masaMeV; if (!(m > 0)) return null; if (m <= 1e-6) return '< 0.45 eV';      /* el neutrino. La regla lleva 10⁻⁷ MeV de relleno, la medida es solo un tope (KATRIN 2024) */ if (m > 1e9) return Math.round(m * 1.78266e-30) + ' kg'; return typeof kitMasaTxt === 'function' ? kitMasaTxt(m) : b15Fmt(m, 'MeV'); }
 const B16_SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
-const b16Cien = (v) => { const e = Math.floor(Math.log10(v)), m = v / Math.pow(10, e), mm = +m.toPrecision(2); return (mm === 1 ? '' : mm + '×') + '10' + String(e).split('').map(c => B16_SUP[c]).join(''); };
-function b16Vida(F) { const s = F.vidaS; if (s === Infinity) return 'Stable'; if (!(s > 0)) return null; if (s < 1e-9) return b16Cien(s) + ' s'; return typeof kitVidaTxt === 'function' ? kitVidaTxt(s) : b15Fmt(s, 's'); }
 // La vida en potencia de diez y segundos (2.2 × 10⁻⁶ s), que ocupa poco. Entre 1 y 1000 s la cifra tal cual
 function b16VidaPal(sg) { if (sg === Infinity) return 'Stable'; if (!(sg > 0)) return null; if (sg >= 0.01 && sg < 1000) return String(+sg.toPrecision(sg < 1 ? 2 : 3)) + ' s';
   let e = Math.floor(Math.log10(sg)), m = +(sg / Math.pow(10, e)).toPrecision(2); if (m >= 10) { m = +(m / 10).toPrecision(2); e++; }
@@ -980,7 +966,7 @@ function b16Carga(F) { if (F.cargaTxt) return String(F.cargaTxt).replace(/-/g, '
 function b16Efecto(F, q) { const B = b16Ficha(F).beat; if (B && B[q]) { const w = String(B[q]).toLowerCase().trim(); if (B16_PAL[w]) return B16_PAL[w]; }
   let P = F.pruebas && F.pruebas[q]; if (!P && typeof kitPruebasFisica === 'function') { try { P = kitPruebasFisica(F)[q]; } catch (e) { P = null; } } return P && P.efecto || null; }
 // La línea corta de la prueba. Si la primera frase solo repite el efecto (Double damage.), sale la segunda, que dice por qué.
-function b16Linea(s) { const fr = b15Frases(trK(String(s || ''))); if (fr.length > 1 && fr[0].split(/\s+/).length <= 4) fr.shift(); return fr.join(' '); }
+function b16Linea(s) { const fr = b15Frases(String(s || '')); if (fr.length > 1 && fr[0].split(/\s+/).length <= 4) fr.shift(); return fr.join(' '); }
 function b16LineaF(F, q) { const P = (F.pruebas && F.pruebas[q]) || (typeof kitPruebasFisica === 'function' ? (() => { try { return kitPruebasFisica(F)[q]; } catch (e) { return null; } })() : null); return P && P.linea ? b16Linea(P.linea) : ''; }
 function b16Decae(F) { const D = (F.decay || []).slice().sort((a, b) => b.p - a.p)[0]; if (D) return (D.rot || '') + (D.p < 0.9995 ? '. ' + Math.round(D.p * 1000) / 10 + '% of the time.' : '.');
   return F.aniquila ? 'Stable. It only vanishes when it meets its matter twin.' : F.estableTxt ? String(F.estableTxt) : F.vidaS === Infinity ? 'Stable. It never decays.' : 'It does not decay into named products.'; }
@@ -1149,8 +1135,8 @@ function b16T3(F) { const Fi = b16Ficha(F), hadron = (F.quarks || []).length > 1
     { l: 'LIFETIME', v: vida || 'One event', col: vida === 'Stable' ? K.verde : '#ffffff', s: largo ? 'or ' + largo : '', chica: !vida },      /* el kaón neutro lleva su vida larga debajo si cabe */
   ]; }
 // La cifra grande. En Goldman si cabe en una línea, si no en la letra de cuerpo y en las líneas que pida, entera
-function b16ValLs(Q, iw) { let tam = Q.chica ? 13 : 18, fu = Q.chica ? 'ChakraB' : 'Goldman'; while (tam > 13 && kancho(Q.v, tam, fu) > iw) tam--; if (kancho(Q.v, tam, fu) <= iw) return { ls: [trK(Q.v)], tam, fu };
-  if (kancho(Q.v, 13, 'ChakraB') <= iw) return { ls: [trK(Q.v)], tam: 13, fu: 'ChakraB' }; return { ls: klineas(Q.v, iw, 13, 'ChakraB'), tam: 13, fu: 'ChakraB' }; }
+function b16ValLs(Q, iw) { let tam = Q.chica ? 13 : 18, fu = Q.chica ? 'ChakraB' : 'Goldman'; while (tam > 13 && kancho(Q.v, tam, fu) > iw) tam--; if (kancho(Q.v, tam, fu) <= iw) return { ls: [String(Q.v)], tam, fu };
+  if (kancho(Q.v, 13, 'ChakraB') <= iw) return { ls: [String(Q.v)], tam: 13, fu: 'ChakraB' }; return { ls: klineas(Q.v, iw, 13, 'ChakraB'), tam: 13, fu: 'ChakraB' }; }
 function b16Ficha3(ui, F, nv, x, y, w, h) { const ctx = UI_CTX, gap = 6, tw = Math.floor((w - 2 * gap) / 3), T3 = b16T3(F);
   T3.forEach((Q, i) => { const tx = x + i * (tw + gap); kcaja(tx, y, tw, h, { col: 'azul3', c: 5, sombra: false, brillo: false, arriba: '#121b4c', abajo: '#0b1232' });
     const ix = tx + 8, iw = tw - 15; ktx(Q.l, ix, y + 7, 13, K.gris, 'left', 'Goldman');
@@ -1158,9 +1144,6 @@ function b16Ficha3(ui, F, nv, x, y, w, h) { const ctx = UI_CTX, gap = 6, tw = Ma
     const V = b16ValLs(Q, iw); V.ls.forEach((l, k) => ktx(l, ix, y + 23 + (V.tam > 13 ? 0 : 3) + k * 15, V.tam, Q.col || '#ffffff', 'left', V.fu));
     const sy = y + h - 20; if (Q.quarks) { const cs = b15QCols(Q.quarks), r = 6, sep = Math.min(17, Math.floor((iw - 4) / Q.quarks.length)); Q.quarks.forEach((q, k) => b16Quark(q, cs[k], ix + r + 1 + k * sep, sy + 7, r)); }
     else if (Q.s && V.ls.length === 1 && kancho(Q.s, 13, 'ChakraB') <= iw) ktx(Q.s, ix, sy, 13, K.gris, 'left', 'ChakraB'); }); }
-// Una vida larga dicha en tiempo de persona. Las cortas no llevan subtítulo, la cifra basta
-function b16VidaHumana(v) { if (!(v >= 60) || v === Infinity) return ''; const a = v / 3.156e7; if (a >= 1e9) return +(a / 1e9).toPrecision(2) + ' billion years'; if (a >= 1e6) return Math.round(a / 1e6) + ' million years'; if (a >= 2) return 'about ' + Math.round(a) + ' years';
-  if (v >= 7200) return 'about ' + Math.round(v / 3600) + ' hours'; return 'about ' + Math.round(v / 60) + ' minutes'; }
 // El alto de las tres fichas. Crece una línea si la comparación de la masa no cabe en una
 function b16Alto3(F, w, nv, base) { if (!nv) return base; const iw = Math.floor((w - 12) / 3) - 15; let need = base;
   b16T3(F).forEach(Q => { const n = b16ValLs(Q, iw).ls.length; if (n >= 2) need = Math.max(need, 26 + n * 15 + (Q.quarks ? 20 : 4)); }); return need; }
@@ -1184,7 +1167,7 @@ function b16Der(ui, F, nv, G) { const ctx = UI_CTX, x = G.rx, w = G.rw, Fi = b16
   // los bloques con su alto. El aire que sobra se reparte igual en los tres huecos y el último renglón acaba donde acaba la fila de iconos
   const bloque = (n) => eti + (n - 1) * lin + alto13, hBeat = arma ? 0 : eti + T, hDato = ld.length ? bloque(ld.length) : 0, nb = (arma ? 0 : 1) + 1 + (ld.length ? 1 : 0);
   const sobra = (q) => fin - y - hBeat - bloque(q.length) - hDato;
-  let qv = lineas(que, w); if (sobra(qv) < nb * 8) { const fr = b15Frases(trK(que)); while (fr.length > 1 && sobra(lineas(fr.join(' '), w)) < nb * 8) fr.pop(); qv = lineas(fr.join(' '), w); }
+  let qv = lineas(que, w); if (sobra(qv) < nb * 8) { const fr = b15Frases(String(que)); while (fr.length > 1 && sobra(lineas(fr.join(' '), w)) < nb * 8) fr.pop(); qv = lineas(fr.join(' '), w); }
   const gap = Math.max(8, Math.floor(sobra(qv) / nb)); y += gap;
   if (!arma) { ktx('HOW TO BEAT IT', x, y, 13, K.gris, 'left', 'Goldman'); y += eti; b16Fila(ui, F, nv, x, y, w, T); y += T + gap; }
   ktx('WHAT IT IS', x, y, 13, K.gris, 'left', 'Goldman'); y += eti; qv.forEach((l, k) => ktx(l, x, y + k * lin, 13, K.hielo, 'left', 'ChakraB')); y += (qv.length - 1) * lin + alto13 + gap;
@@ -1194,12 +1177,12 @@ function b16Falta(F, g, que) { const c = g.cuaderno, k = F.clave, m = c.medidos[
   return 'Measure it ' + (n === 1 ? 'once more' : n + ' more times') + ' to learn ' + (que === 'decay' ? 'how it decays.' : 'how to beat it.'); }
 
 // Un párrafo que acaba abajo. El renglón j contado desde abajo (0 es el último) es estrecho si estrecho(j) lo dice. Se repite hasta que el número de renglones no cambia
-function b16Envuelve(s, wAncho, wEstrecho, estrecho) { const pal = String(trK(s)).split(' ').filter(Boolean); let n = klineas(s, wAncho, 13, 'ChakraB').length, out = [];
+function b16Envuelve(s, wAncho, wEstrecho, estrecho) { const pal = String(s).split(' ').filter(Boolean); let n = klineas(s, wAncho, 13, 'ChakraB').length, out = [];
   for (let vuelta = 0; vuelta < 6; vuelta++) { out = []; let l = ''; const ancho = (i) => estrecho(n - 1 - i) ? wEstrecho : wAncho;
     for (const q of pal) { const c = l ? l + ' ' + q : q; if (l && kancho(c, 13, 'ChakraB') > ancho(out.length)) { out.push(l); l = q; } else l = c; } if (l) out.push(l);
     if (out.length === n) break; n = out.length; }
   if (out.some((l, i) => kancho(l, 13, 'ChakraB') > (estrecho(out.length - 1 - i) ? wEstrecho : wAncho) + 0.5)) return klineas(s, wEstrecho, 13, 'ChakraB');      /* si no se asienta, todo estrecho como antes */
-  return typeof trLineas === 'function' ? trLineas(out) : out; }
+  return out; }
 // ----- la página MORE. Historia, cuaderno y lo que es real, apilados y con desplazamiento -----
 function b16Mas(ui, F, nv, G) { const ctx = UI_CTX, g = ui.guarda, x = G.rx, y = G.top, w = G.rw, h = VH - G.M - y, iw = w - 30, T = b16Textos(F, g), Fi = b16Ficha(F), out = [], lin = 16;
   kcaja(x, y, w, h, { col: F.anti ? 'rojo2' : 'azul3', c: 6, brillo: false });
@@ -1214,7 +1197,7 @@ function b16Mas(ui, F, nv, G) { const ctx = UI_CTX, g = ui.guarda, x = G.rx, y =
     const ps = H.txt.filter(q => q.nv <= nv && b16Vale(q.p)).map(q => q.p); if (ps.length) ps.slice(0, 2).forEach((p, i) => { if (i) hueco(6); par(p); }); else if (!cab) par('Nothing written yet.', { col: K.tenue }); }
   hueco(18);
   // LOGBOOK. El fragmento del cuaderno, si este ente tiene uno
-  tit('SCIENCE CHECK'); const Rg = T.rigour, cw = Math.floor((iw - 16) / 2), real = Rg.real.filter(b16Vale).slice(0, 3).map(s => b15Frases(trK(s)).slice(0, 2).join(' ')), game = Rg.game.filter(b16Vale).slice(0, 3).map(s => b15Frases(trK(s)).slice(0, 2).join(' '));
+  tit('SCIENCE CHECK'); const Rg = T.rigour, cw = Math.floor((iw - 16) / 2), real = Rg.real.filter(b16Vale).slice(0, 3).map(s => b15Frases(String(s)).slice(0, 2).join(' ')), game = Rg.game.filter(b16Vale).slice(0, 3).map(s => b15Frases(String(s)).slice(0, 2).join(' '));
   if (!real.length && !game.length) par('Nothing written yet.', { col: K.tenue });
   else { out.push({ h: 22, pinta: (xx, yy) => { ktx('REAL', xx, yy, 13, K.verde, 'left', 'Goldman'); ktx('GAME', xx + cw + 16, yy, 13, K.amarillo, 'left', 'Goldman'); } }); hueco(4);      /* REAL y GAME sin raya, el color va en la palabra */
     for (let i = 0; i < Math.max(real.length, game.length); i++) { const a = real[i] ? klineas(real[i], cw, 13, 'ChakraB') : [], b = game[i] ? klineas(game[i], cw, 13, 'ChakraB') : [];
@@ -1235,8 +1218,8 @@ function b16Ficcion(F, T) { const G = T.rigour.game.filter(b16Vale); if (G.lengt
   mas.push(B16_FICCION.todos); T.rigour = { real: T.rigour.real, game: G.concat(mas.filter(q => !G.includes(q))).slice(0, 3) }; return T; }
 // El fragmento solo cuenta si tiene texto de verdad. La cabecera se lee como Night 1, Hall B, nunca la críptica
 
-function b16Nombre(F) { const Z = typeof FICHA0 !== 'undefined' && (FICHA0[F.id] || FICHA0[F.clave]); let n = (F.ficha && b16Vale(F.ficha.nombre) && F.ficha.nombre) || (Z && Z.nombre) || trK(F.real || F.n || '');
-  n = n.replace(/\([^)]*\)/g, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ₛʟ₀-₉]/g, '').replace(/\s+/g, ' ').trim(); return n || trK(F.n || ''); }
+function b16Nombre(F) { const Z = typeof FICHA0 !== 'undefined' && (FICHA0[F.id] || FICHA0[F.clave]); let n = (F.ficha && b16Vale(F.ficha.nombre) && F.ficha.nombre) || (Z && Z.nombre) || String(F.real || F.n || '');
+  n = n.replace(/\([^)]*\)/g, '').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁺⁻ₛʟ₀-₉]/g, '').replace(/\s+/g, ' ').trim(); return n || String(F.n || ''); }
 // ----- la ficha entera -----
 function b16Fic(ui) { const g = ui.guarda, L = b15Lista(), F = fichaE(ui.ficha) || L[0]; if (!F) return; ui.ficha = F.id; const nv = bNivelE(F, g), G = b16Geo();
   if (!nv) ui.bMas = 0;

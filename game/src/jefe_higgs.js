@@ -105,7 +105,7 @@ function jm1Tope(m, B, f, k) { if (!B || m.e9 !== 'vive' || m.hpAnt === undefine
 // La gráfica de la barra sube el bulto de 125 GeV según le quitas vida. Es adorno. No hay nada que medir.
 // Daño ×1,3 y la fase 3 algo más seguida, para que el combate tenga tensión.
 const HG12 = { dano: 1.3, sig: [1.6, 1.3, 0.9] };
-const HG_ENT = 4.8, HG_HP = 7000, HG_VIVE = [1.45, 1.5, 1.5], HG_V = 9;
+const HG_ENT = 4.8, HG_HP = 7000, HG_V = 9;
 const HG_SEC = [['gg', 'gg', 'gg'], ['zz', 'gg', 'zz'], ['bb', 'ww', 'bb', 'gg']], HG_CARGA = { gg: 1.15, zz: 1.2, bb: 1.1, ww: 1.1 }, HG_DESP = { gg: 0.5, zz: 1.0, bb: 0.8, ww: 1.3 };
 m9Tipo('jefeHiggs', { hp: HG_HP, r: 1.5, vel: 2.2, rs: [36, 12], q: 0, alto: 70, jefe: true }, [0.6, 1, 1.5]);
 JEFES9.higgs = { entra() { const m = m9Jefe('jefeHiggs', 0, 1, HG_HP, HG_ENT); Object.assign(m, { vis: 0, olas: [], at: null, nAt: 0, nCiclo: 0, tRoom: -9, conos: [], cruces: [], balas: [], vuela: [], st: 'vive', armTxt: 'Re-forming from the field', ev: 0 }); j2S(); return m; },
@@ -211,17 +211,6 @@ M9.jefeHiggs = {
   },
   W(m) { return m.e9 === 'vive' && m.vis > 0.5; },
   transforma(m, s) { jm1GolpeW(m, s, 28, 'the W couples to the Higgs directly'); efecto({ k: 'onda', x: m.x, y: m.y, z: 1.8, r0: 10, r1: 90, dur: 0.4, col: VIOL, gr: 3 }); SON.cambia(m.x, m.y); return true; },
-  botNo(m) { return m.e9 !== 'vive' || m.vis < 0.6; },
-  botArma(m, d, alG, pol) { return pol.sinW ? (d < alG ? 1 : 0) : (d < alG * 0.8 ? 1 : 2); },
-  botMueve(m, J, huye, huyeRecta) { const A = m.at, t = G.t; let mx = 0, my = 0; huye(m.x, m.y, 4.5, 4, false);
-    if (A) { const k = (t - A.t0) / (A.t1 - A.t0), ya = !A.tf && k > 0.5 || A.tf;
-      if (A.k === 'gg' && (!A.tf || t - A.tf < 0.3)) { for (const s of [0, Math.PI]) { const e = j2Muro(A.x, A.y, A.ang + s); huyeRecta(A.x, A.y, e[0], e[1], 2.2, 7, ya); } if (A.bg) for (const s of [0, Math.PI]) { const e = j2Muro(A.bg.x, A.bg.y, A.bg.ang + s); huyeRecta(A.bg.x, A.bg.y, e[0], e[1], 2, 6, ya); } }
-      if (A.k === 'zz' && !A.tf) for (const z of A.zs) { huye(z.x, z.y, 4, 6, ya); for (const s of [0, Math.PI]) huyeRecta(z.x, z.y, z.x + Math.cos(z.eje + s) * 12, z.y + Math.sin(z.eje + s) * 12, 1.6, 4, k > 0.7); }
-      if (A.k === 'bb' && !A.tf) for (const b of A.bs) huyeRecta(b.x, b.y, b.x + Math.cos(b.ang) * 9, b.y + Math.sin(b.ang) * 9, 3, 6, ya);
-      if (A.k === 'ww' && !A.wHecho) for (const w of A.ws) huye(w.bx, w.by, 3.8, 6, ya); }
-    for (const b of m.balas) if (!b.fin) huyeRecta(b.x, b.y, b.x + b.vx * 0.6, b.y + b.vy * 0.6, 1.6, 6, true);
-    for (const o of m.olas) { const r = (t - o.t0) * HG_V, d = Math.hypot(J.x - o.x, J.y - o.y); if (r > 0 && d - r > 0 && d - r < 1.6) huye(J.x + 0.01, J.y, 1, 0, true); }
-    return [mx, my]; },
   dibuja(m, S, pon) {
     const t = G.t, s = m.vis || 0, A = m.at; if (s <= 0.02) return; const k = A && !A.tf ? clamp((t - A.t0) / (A.t1 - A.t0), 0, 1) : m.e9 === 'muere' ? clamp(m.jt / 1.1, 0, 1) : 0;
     const pul = 1 + (0.05 + 0.12 * k) * Math.sin(t * (8 + 30 * k)) + (m.tPop && t - m.tPop < 0.2 ? 0.25 * (1 - (t - m.tPop) / 0.2) : 0), z = 0.9 + 0.25 * Math.sin(t * 1.7);
@@ -290,9 +279,9 @@ function hgGrafica(ctx, x, y, w, m, med) {
 }
 m9Ficha('jefeHiggs', { n: 'Higgs Boson', real: 'Higgs boson', fam: 'Scalar boson', carga: '0', masa: 133, masaTxt: '125 GeV, about 133 protons', comp: 'Nothing. It is elementary', quarks: [],
     vidaReal: '0.16 zeptoseconds', siente: 'It couples to mass', ataca: 'It decays as it fights. Photon beams, two Z bursts with four leptons, b jets and two W bosons.', truco: 'The W hits it hardest. Stay off the white corridors. Dash through the gold ripples.',
-    datoJuega: false, dato: 'ATLAS and CMS announced it on 4 July 2012 in two photons and four leptons.', fid: 'Simplificada', fidTxt: 'The channels are real and b b̄ is the most common. A real Higgs lives far too short to be hit. Here it lingers so you can fight it.', cuadro: 'jefeHiggs_m0', aviso: '',
+    datoJuega: false, dato: 'ATLAS and CMS announced it on 4 July 2012 in two photons and four leptons.', fid: 'Simplified', fidTxt: 'The channels are real and b b̄ is the most common. A real Higgs lives far too short to be hit. Here it lingers so you can fight it.', cuadro: 'jefeHiggs_m0', aviso: '',
     fisica: 'It couples to mass. The heavy W touches it directly. Gluons and photons reach it only through loops of heavy particles.',
-    practica: { que: ['A ripple in the field that gives mass to elementary particles.', 'Found in 2012 at 125 GeV.'], ataca: ['Two white corridors are photon beams. Violet discs are Z bosons.', 'Orange cones are b jets. Gold ripples make you heavy.'], mata: ['Wear its health down. The W hits it hardest.', 'The Gluon hits it fully, the Photon weakest.'], fuerza: 2, n: 1, jefe: true, quien: 'souto', sale: () => window.__saca('higgs') } },
+    practica: { que: ['A ripple in the field that gives mass to elementary particles.', 'Found in 2012 at 125 GeV.'], ataca: ['Two white corridors are photon beams. Violet discs are Z bosons.', 'Orange cones are b jets. Gold ripples make you heavy.'], mata: ['Wear its health down. The W hits it hardest.', 'The Gluon hits it fully, the Photon weakest.'], fuerza: 2, n: 1, jefe: true, quien: 'souto', sale: () => sacaEnte('higgs') } },
   { sala: [['What it is here', 0, 'The boss of level 4. A bubble of the gold field that drifts eight metres from you. Every three attacks it melts back into the field and condenses somewhere else, sending out a ripple of mass.'], ['Phase one, two photons', 0, 'Two white corridors through it, then two fat photon beams to the walls. Later a grey background pair too.'], ['Phase two, four leptons', 0, 'Two violet discs burst, a Z and a Z*. Each throws a lepton pair down its coloured lanes. Their four tracks join back at 125 GeV.'], ['Phase three, b quarks and W bosons', 0, 'Two b quarks fly and burst into jets. A yellow cross marks each displaced vertex. Two W bosons fly out, burst and each throws a lepton at you.']],
     rompe: [['*It couples to mass', 0, 'The W is heavy and couples to it directly, so it hits hardest. Gluons reach it through a loop of top quarks, which is how the LHC makes most Higgs bosons.', 'Photons reach it through a loop of W bosons and top quarks. They hit weakest.']],
     real: [['What it is', 2, 'Spin zero, 125 GeV. It decays to b quarks 58 %, W pairs 21 %, two photons 0.2 %, four leptons about 0.01 %.'], ['Why a bump', 2, 'Most photon pairs are background. Only Higgs pairs add up to 125 GeV, so a bump rises above the smooth fall.'], ['Why b jets', 3, 'b hadrons live about 1.5 ps and fly millimetres before decaying. Silicon detectors see that displaced vertex.']],

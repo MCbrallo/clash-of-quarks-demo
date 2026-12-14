@@ -12,7 +12,6 @@
 //      una envoltura de pintaArmas9. El daño, la cadencia, la recarga y el alcance no cambian. Solo se mueve lo que se ve.
 //   3. Las fichas en inglés con la voz nueva, puestas en marcha sobre las tablas de siempre, y una frase de radio
 //      la primera vez que se usa cada una.
-// Sin ventana (los bots de node) no se envuelve nada, así sus medidas no cambian.
 
 // ===================== 1. el pincel de texeles =====================
 const TQO = { lz: {}, ic: {}, celdas: {}, ultimo: null, tun: [], rastro: new Map(), radio: {} };
@@ -150,22 +149,9 @@ function tqoDibujaTunel(L) { const h = tqoTec(), cian = tqoK().azul;
   const kap = 0.17; tqoTubo(L, onda(24, 34.5, (x) => 7 * Math.exp(-kap * (x - 23.5))), 1.0, tqoMez(cian, '#ffffff', 0.25), 1);      // dentro se apaga
   const A1 = 7 * Math.exp(-kap * 11); tqoTubo(L, onda(35, 55, () => Math.max(1.4, A1)), 0.95, h, 1);
 }
-// Los cuadros de la sala. El pickup y el kicker son un poste con su caja arriba
-function tqoDibujaPoste(L, col) { tqoCil(L, 9, 14, 30, 2.2, 1.2, TQO_MAT.acero); tqoCil(L, 9, 30, 31, 5, 2, TQO_MAT.hierro);
-  tqoCaja(L, 2, 6, 14, 9, 3, col); tqoPon(L, 6, 9, tqoRGB('#ffffff'), 1); tqoPon(L, 11, 9, tqoRGB('#ffffff'), 1); }
 const TQO_ICONOS = { enfriamiento: tqoDibujaFrio, penning: tqoDibujaTrampa, campo: tqoDibujaCampo, colimador: tqoDibujaColimador, tunel: tqoDibujaTunel };
 // El icono acabado de 56. Se guarda la primera vez
 function tqoIcono(id) { if (TQO.ic[id]) return TQO.ic[id]; const L = tqoLienzo(56, 56); TQO_ICONOS[id](L); const r = tqoAcaba(L, { lienzo: 'ic_' + id }); if (!r) return null; return (TQO.ic[id] = r.c); }
-// Lo que va al atlas. Cuerpo sin contorno ni sombra, la máscara de luz y el pie
-const TQO_CUADROS = {
-  tq_trampa: () => { const L = tqoLienzo(56, 56); tqoDibujaTrampa(L, { sala: true }); return { L, pie: 48 }; },
-  tq_pickup: () => { const L = tqoLienzo(18, 36); tqoDibujaPoste(L, tqoK().azul); return { L, pie: 33 }; },
-  tq_kicker: () => { const L = tqoLienzo(18, 36); tqoDibujaPoste(L, tqoK().naranja); for (let i = 0; i < 3; i++) tqoRaya(L, 5 + i * 3, 10, 4 + i * 3, 13, tqoMez(tqoK().naranja, '#ffffff', 0.55)); return { L, pie: 33 }; },
-};
-// Para el horneado (juego/tq_hornea.mjs). Devuelve cada cuadro en PNG con su máscara de luz y su pie
-function tqoHornea() { const out = {}; for (const k in TQO_CUADROS) { const { L, pie } = TQO_CUADROS[k](), r = tqoAcaba(L, { cel: true, lienzo: 'h_' + k }), e = tqoLz('he_' + k, L.w, L.h), q = e.getContext('2d'), im = q.createImageData(L.w, L.h);
-  for (let i = 0; i < L.w * L.h; i++) { const v = r.emis[i] ? 255 : 0; im.data[i * 4] = im.data[i * 4 + 1] = im.data[i * 4 + 2] = v; im.data[i * 4 + 3] = 255; } q.putImageData(im, 0, 0);
-  out[k] = { cel: r.c.toDataURL('image/png'), emis: e.toDataURL('image/png'), w: L.w, h: L.h, pie }; } return out; }
 
 // Las casillas de PIEZAS_IMG. Las dos técnicas de ARMAS9 se dibujan desde DIBUJO9 al extender la tira. Las tres de la categoría al azar
 // vienen del dibujo de Blender (tcam, tcol, ttun) y se repintan cada vez que PIEZAS_IMG cambia de lienzo
@@ -177,12 +163,6 @@ function tqoCeldas() {
   for (const id in TQO_PZ) { const ix = PIEZA_ORDEN.indexOf(TQO_PZ[id]); if (ix < 0) continue; const c = tqoIcono(id); if (!c) continue; g.clearRect(ix * 112, 0, 112, 112); g.drawImage(c, 0, 0, 56, 56, ix * 112, 0, 112, 112); }
   TQO.ultimo = PIEZAS_IMG; try { for (const k in H_OBJ_C) delete H_OBJ_C[k]; } catch (e) { } }
 if (typeof window !== 'undefined') setInterval(tqoCeldas, 250);
-// Una hoja con los cinco iconos a 112, 56 y 34 y en silueta, para las capturas (juego/tq_hoja.mjs)
-function tqoHojaIconos(fondo) { const ids = Object.keys(TQO_ICONOS), c = document.createElement('canvas'); c.width = 20 + ids.length * 250; c.height = 330; const q = c.getContext('2d'); q.fillStyle = fondo || '#0a1238'; q.fillRect(0, 0, c.width, c.height); q.imageSmoothingEnabled = false;
-  ids.forEach((id, i) => { const ic = tqoIcono(id), x = 20 + i * 250; q.drawImage(ic, x, 10, 112, 112); q.drawImage(ic, x + 125, 10, 56, 56); q.imageSmoothingEnabled = true; q.drawImage(ic, x + 125, 80, 34, 34); q.imageSmoothingEnabled = false;
-    const s = document.createElement('canvas'); s.width = s.height = 56; const sq = s.getContext('2d'); sq.drawImage(ic, 0, 0); sq.globalCompositeOperation = 'source-in'; sq.fillStyle = '#3d4b8c'; sq.fillRect(0, 0, 56, 56);
-    q.drawImage(s, x, 140, 112, 112); q.imageSmoothingEnabled = true; q.drawImage(s, x + 125, 140, 34, 34); q.imageSmoothingEnabled = false; q.fillStyle = '#fff'; q.font = '16px sans-serif'; q.fillText(id, x, 290); });
-  return c.toDataURL('image/png'); }
 
 // ===================== 2. los efectos en partida =====================
 // Un cuadro del atlas en la sala, ordenado con los personajes por su pie. Si el cuadro aún no está, devuelve false y se pinta lo de antes
@@ -345,7 +325,7 @@ const TQO_RADIO = {
   tunel: ['Tunnelling. You can\'t climb the wall, so you leak through it. | Gamow, 1928. Don\'t ask me how it feels.', 'varela'],
 };
 function tqoRadio(id) { const R = TQO_RADIO[id]; if (!R || TQO.radio[id]) return; TQO.radio[id] = 1;
-  try { const C = window.__coq; if (!C || !C.ui || C.ui.tutorial || C.ui.practica || typeof window.radioJuego !== 'function') return; const GU = C.guarda(); GU.conocidos = GU.conocidos || {}; if (GU.conocidos['tq_' + id]) return; GU.conocidos['tq_' + id] = true;
+  try { const C = window.COQ; if (!C || !C.ui || C.ui.tutorial || C.ui.practica || typeof window.radioJuego !== 'function') return; const GU = C.guarda(); GU.conocidos = GU.conocidos || {}; if (GU.conocidos['tq_' + id]) return; GU.conocidos['tq_' + id] = true;
     setTimeout(() => { try { window.radioJuego(R[0], 6.5, R[1]); } catch (e) { } }, 300); } catch (e) { } }
 // Puesto en marcha cuando el guion entero ha corrido (FIS_SERIE vive en niveles.js, CORTO en interfaz.js)
 function tqoFichas() {

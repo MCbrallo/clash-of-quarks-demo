@@ -44,15 +44,15 @@ const tamMin = (tam) => Math.max(tam || 13, Math.ceil(13 / (window.ESC_CSS || 1)
 // El lado mínimo de lo que se toca. 44 px CSS con dedos. Con ratón basta menos y la pantalla respira.
 const ktoque = () => UI_TACTIL ? Math.max(44, Math.ceil(44 / (window.ESC_CSS || 1))) : 36;
 function kfu(tam, fu) { if (tam && typeof tam === 'object') { fu = fu || tam.fu; tam = tam.px; } return tamMin(tam) + 'px ' + (fu || 'Chakra') + ', sans-serif'; }
-// Todo texto pasa por tr() de idiomas.js antes de medirse o pintarse. En español sale tal cual.
-let K_CRUDO = false;      /* lo que escribe quien juega, como su nombre en el carnet, se pinta sin pasar por la puerta */
-const trK = (s) => typeof tr === 'function' && !K_CRUDO ? tr(s) : s;
-function ktx(s, x, y, tam, col, al, fu) { const ctx = UI_CTX; s = trK(s); ctx.font = kfu(tam, fu); ctx.textAlign = al || 'left'; ctx.fillStyle = col || K.hielo; ctx.fillText(s, x, y); return ctx.measureText(s).width; }
-function kancho(s, tam, fu) { const ctx = UI_CTX; s = trK(s); ctx.font = kfu(tam, fu); return ctx.measureText(s).width; }
+// Las líneas de un texto, n como mucho. Si no caben, lo que sobra se junta a la última, que ktx pinta un poco estrechada para que se lea entera.
+const K_ESTRECHA = new Map();
+function kcabe(ls, n, w) { if (ls.length <= n) return ls; const out = ls.slice(0, n - 1), ult = ls.slice(n - 1).join(' '); if (K_ESTRECHA.size > 400) K_ESTRECHA.clear(); K_ESTRECHA.set(ult, w); out.push(ult); return out; }
+function ktx(s, x, y, tam, col, al, fu) { const ctx = UI_CTX; s = String(s); ctx.font = kfu(tam, fu); ctx.textAlign = al || 'left'; ctx.fillStyle = col || K.hielo; const mw = K_ESTRECHA.get(s); if (mw) ctx.fillText(s, x, y, mw); else ctx.fillText(s, x, y); return mw ? Math.min(mw, ctx.measureText(s).width) : ctx.measureText(s).width; }
+function kancho(s, tam, fu) { const ctx = UI_CTX; s = String(s); ctx.font = kfu(tam, fu); return ctx.measureText(s).width; }
 function klineas(s, w, tam, fu) {
-  const pal = String(trK(s)).split(' '), out = [], ctx = UI_CTX; let l = ''; ctx.font = kfu(tam, fu);      /* se corta el texto ya traducido y se mide sin volver a la puerta */
+  const pal = String(s).split(' '), out = [], ctx = UI_CTX; let l = ''; ctx.font = kfu(tam, fu);
   for (const p of pal) { const q = l ? l + ' ' + p : p; if (ctx.measureText(q).width > w && l) { out.push(l); l = p; } else l = q; }
-  if (l) out.push(l); return typeof trLineas === 'function' ? trLineas(out) : out;
+  if (l) out.push(l); return out;
 }
 function kparrafo(s, x, y, w, tam, col, alto, max, fu) {
   const ls = klineas(s, w, tam, fu); let n = 0;
@@ -61,7 +61,7 @@ function kparrafo(s, x, y, w, tam, col, alto, max, fu) {
 }
 // Rótulo al estilo del logo: inclinado, con tres trazos en capas y relleno claro. col: 'azul' o 'rojo'.
 function krot(s, x, y, tam, o) {
-  o = o || {}; s = trK(s); const ctx = UI_CTX, rojo = o.col === 'rojo', c1 = rojo ? K.rojo2 : K.azul2, c2 = rojo ? K.naranja : K.azul, c3 = rojo ? K.crema : K.hielo; tam = tamMin(tam && typeof tam === 'object' ? tam.px : tam || KE.rotulo.px);
+  o = o || {}; s = String(s); const ctx = UI_CTX, rojo = o.col === 'rojo', c1 = rojo ? K.rojo2 : K.azul2, c2 = rojo ? K.naranja : K.azul, c3 = rojo ? K.crema : K.hielo; tam = tamMin(tam && typeof tam === 'object' ? tam.px : tam || KE.rotulo.px);
   if (typeof prot === 'function') return prot(s, x, y, tam, o.al, c1, c2, c3);      /* el rótulo en letra de píxel, con los mismos colores del logo */
   ctx.save(); ctx.font = kfu(tam, 'Goldman'); const w = ctx.measureText(s).width, ox = o.al === 'center' ? -w / 2 : o.al === 'right' ? -w : 0;
   ctx.translate(x + ox + tam * 0.16, y); ctx.transform(1, 0, -0.16, 1, 0, 0); ctx.textAlign = 'left'; ctx.lineJoin = 'miter'; ctx.miterLimit = 3;
@@ -119,17 +119,6 @@ function kfondo(ui, tipo) {
 }
 // Pinta una imagen vectorial (logo, símbolo) con suavizado y lo deja como estaba.
 function kimagen(img, x, y, w, h, alfa) { if (!img) return; const ctx = UI_CTX; ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; if (alfa !== undefined) ctx.globalAlpha = alfa; ctx.drawImage(img, x, y, w, h); ctx.restore(); }
-// Un monstruo girado. i va de 0 a n-1, de un lado al otro. Se apoya en (cx, pie). silueta lo deja en sombra.
-let K_SIL = null;
-function kgira(nombre, cx, pie, alto, i, silueta, tope) {
-  const m = GIRA[nombre]; if (!m || !GIRA_IMG) return 0; const ctx = UI_CTX, e = Math.min(alto / m.h, tope || 1.4), w = m.w * e, h = m.h * e; i = clamp(Math.round(i), 0, m.n - 1);
-  const dx = Math.round(cx - m.px * e), dy = Math.round(pie - h);
-  if (silueta) {
-    if (!K_SIL) K_SIL = document.createElement('canvas'); K_SIL.width = m.w; K_SIL.height = m.h; const q = K_SIL.getContext('2d'); q.clearRect(0, 0, m.w, m.h); q.drawImage(GIRA_IMG, i * m.w, m.y, m.w, m.h, 0, 0, m.w, m.h);
-    q.globalCompositeOperation = 'source-in'; q.fillStyle = '#060a22'; q.fillRect(0, 0, m.w, m.h); q.globalCompositeOperation = 'source-over'; ctx.save(); ctx.imageSmoothingEnabled = true; ctx.drawImage(K_SIL, dx, dy, w, h); ctx.restore();
-  } else { ctx.save(); ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high'; ctx.drawImage(GIRA_IMG, i * m.w, m.y, m.w, m.h, dx, dy, w, h); ctx.restore(); }
-  return h;
-}
 // Peana: el anillo del colisionador visto en perspectiva, con dos paquetes dando vueltas en sentidos contrarios.
 function kpeana(cx, cy, rx, t, col) {
   /* La peana en píxel con la misma mano que las cajas. Un píxel del arte mide PXU, sin suavizado, contorno de tinta de un píxel
@@ -168,7 +157,7 @@ function kinterruptor(id, x, y, w, h, on, ui) {
   const ctx = UI_CTX, en = kentra(Math.min(UI_NB++, 9) * 0.035), mw = Math.round(w / 2);
   ctx.save(); ctx.globalAlpha *= en; kcaja(x, y, w, h, { col: ui.foco === id ? 'azul' : 'azul3', c: 6, sk: 3, sombra: false });
   kpoli(on ? x + 3 : x + mw, y + 3, mw - 3, h - 6, 5, 3); ctx.fillStyle = on ? K.azul2 : '#3a2440'; ctx.fill();
-  ktx('SÍ', x + mw / 2 + 1, y + Math.round((h - 15) / 2), 15, on ? '#ffffff' : K.tenue, 'center', 'Goldman'); ktx('NO', x + mw + mw / 2 - 2, y + Math.round((h - 15) / 2), 15, on ? K.tenue : K.crema, 'center', 'Goldman');
+  ktx('YES', x + mw / 2 + 1, y + Math.round((h - 15) / 2), 15, on ? '#ffffff' : K.tenue, 'center', 'Goldman'); ktx('NO', x + mw + mw / 2 - 2, y + Math.round((h - 15) / 2), 15, on ? K.tenue : K.crema, 'center', 'Goldman');
   ctx.restore(); kzona(id, x, y, w, h, id);
 }
 // Deslizador de volumen. Menos y más a los lados, diez puntos en medio y la cifra. Nunca da la vuelta: en 0 y en 10 se queda.
@@ -186,13 +175,13 @@ function kpestanas(nombres, sel, x, y, w, h, accion, ui, col) {
 // Placa del marcador: la misma caja de los menús, más fina y sin sombra, para que marcador y menús sean un solo material.
 function kplaca(x, y, w, h, col, relleno) { kcaja(x, y, w, h, { col: col || 'azul3', c: Math.min(5, h / 3), sombra: false, brillo: false, arriba: relleno || 'rgba(17,26,72,0.9)', abajo: relleno || 'rgba(8,12,38,0.9)' }); }
 // Texto del marcador sobre la sala: el del kit con un filo marino para que se lea encima de cualquier cosa.
-function ktxF(s, x, y, tam, col, al, fu) { const ctx = UI_CTX; s = trK(s); ctx.font = kfu(tam, fu || 'Goldman'); ctx.textAlign = al || 'left'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(5,8,24,0.9)'; ctx.lineWidth = 3; ctx.strokeText(s, x, y); return ktx(s, x, y, tam, col, al, fu || 'Goldman'); }
+function ktxF(s, x, y, tam, col, al, fu) { const ctx = UI_CTX; s = String(s); ctx.font = kfu(tam, fu || 'Goldman'); ctx.textAlign = al || 'left'; ctx.lineJoin = 'round'; ctx.strokeStyle = 'rgba(5,8,24,0.9)'; ctx.lineWidth = 3; ctx.strokeText(s, x, y); return ktx(s, x, y, tam, col, al, fu || 'Goldman'); }
 
 // ===== monstruos de la sala en la ficha =====
 // El mismo sprite que anda por la sala, a escala entera y sin suavizar, con un contorno marino de un texel.
 // Se apoya por la fila más baja que tiene color, así el pie toca el anillo en cada cuadro del paso. Los que flotan se apoyan por su sombra.
 const K_PIE = {}, K_SILC = {}, K_TIN = {};
-function kcuadro(nombre, tinte) { const f = M.frames[nombre]; if (!f || !ATLAS_IMG) return null; const k = nombre + (tinte ? '|' + tinte.join(',') : '');
+function kcuadro(nombre, tinte) { const f = M.frames[nombre]; if (!f || !atlasImg(f)) return null; const k = nombre + (tinte ? '|' + tinte.join(',') : '');
   if (!K_TIN[k]) { const c = document.createElement('canvas'); c.width = f.w; c.height = f.h; const q = c.getContext('2d'); q.drawImage(atlasImg(f), f.x, f.y, f.w, f.h, 0, 0, f.w, f.h);
     if (tinte) { q.globalCompositeOperation = 'source-atop'; q.fillStyle = 'rgba(' + tinte.slice(0, 3).map(v => Math.round(v * 255)).join(',') + ',' + tinte[3] + ')'; q.fillRect(0, 0, f.w, f.h); }      // el mismo tinte que en la sala
     K_TIN[k] = c; }
@@ -203,12 +192,12 @@ function kpie(nombre) { if (K_PIE[nombre] !== undefined) return K_PIE[nombre]; c
 function ksilueta(nombre, col) { const k = nombre + col; if (K_SILC[k]) return K_SILC[k]; const f = M.frames[nombre], c0 = kcuadro(nombre); if (!c0) return null; const c = document.createElement('canvas'); c.width = f.w; c.height = f.h; const q = c.getContext('2d'); q.drawImage(c0, 0, 0); q.globalCompositeOperation = 'source-in'; q.fillStyle = col; q.fillRect(0, 0, f.w, f.h); return (K_SILC[k] = c); }
 // Pinta el cuadro con el pie en (cx, pie). o.flota apoya por el ancla de la sala. o.sombra lo deja en negro. Devuelve dónde ha caído, y lo apunta para la prueba.
 function ksprite(nombre, cx, pie, esc, o) {
-  o = o || {}; const f = M.frames[nombre]; if (!f || !ATLAS_IMG) return null; const ctx = UI_CTX, w = f.w * esc, h = f.h * esc, base = o.flota ? f.py : kpie(nombre), ax = o.esp ? f.w - f.px : f.px;
+  o = o || {}; const f = M.frames[nombre]; if (!f || !atlasImg(f)) return null; const ctx = UI_CTX, w = f.w * esc, h = f.h * esc, base = o.flota ? f.py : kpie(nombre), ax = o.esp ? f.w - f.px : f.px;
   const dx = Math.round(cx - ax * esc), dy = Math.round(pie - base * esc), img = o.sombra ? ksilueta(nombre, '#060a22') : kcuadro(nombre, o.tinte), cont = ksilueta(nombre, K.borde);
   ctx.save(); ctx.imageSmoothingEnabled = false; if (o.esp) { ctx.translate(dx * 2 + w, 0); ctx.scale(-1, 1); }
   if (cont && !o.sinContorno) for (const [ox, oy] of [[-1, 0], [1, 0], [0, -1], [0, 1], [-1, -1], [1, -1], [-1, 1], [1, 1]]) ctx.drawImage(cont, dx + ox * esc, dy + oy * esc, w, h);
   ctx.drawImage(img, dx, dy, w, h); ctx.restore();
-  const r = { f: nombre, dx, dy, esc, w, h, pie, flota: !!o.flota }; if (o.apunta) window.__kmon = r; return r; }
+  const r = { f: nombre, dx, dy, esc, w, h, pie, flota: !!o.flota }; return r; }
 
 // ===== entrada y salida de cada pantalla =====
 // Al cambiar de pantalla se guarda una foto del último fotograma y se funde encima en 120 ms mientras la nueva entra en 200 ms.

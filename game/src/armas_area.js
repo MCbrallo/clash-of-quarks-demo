@@ -28,7 +28,7 @@ const INST_AR = {
   decaimiento: { fuerza: 2, n: 'Decay Cluster', d: AREA_AR.decaimiento.corto, cad: 1.2, dano: 38, dispara: 'decaimiento', alcance: 11, patada: 2.4 },
   beta: { fuerza: 2, n: 'Beta Spectrum Bomb', d: AREA_AR.beta.corto, cad: 1.15, dano: 24, dispara: 'beta', alcance: 11, patada: 2.4 },
 };
-const COL_W = [0.25, 0.35, 0.3], COL_TUNG = [0.72, 0.74, 0.8], COL_ION = [1, 0.48, 0.26], COL_EL = [0.4, 0.7, 1], COL_DEC = [0.75, 0.45, 1], COL_BETA = [0.45, 0.85, 1], COL_NU = [0.85, 0.85, 0.95];
+const COL_TUNG = [0.72, 0.74, 0.8], COL_ION = [1, 0.48, 0.26], COL_EL = [0.4, 0.7, 1], COL_DEC = [0.75, 0.45, 1], COL_BETA = [0.45, 0.85, 1], COL_NU = [0.85, 0.85, 0.95];
 queueMicrotask(() => { try { registraMA(AREA_AR, INST_AR); PASOMA.push(pasoAreaAR); PINTAMA_ANTES.push(pintaSueloAR); PINTAMA.push(pintaAreaAR); Object.assign(DIBUJOMA, DIBUJO_AR); } catch (e) { console.warn('armas_area registro', e); } });
 
 // ---------- el lanzamiento en arco, común a las cuatro ----------

@@ -29,7 +29,6 @@ JEFES9.jefeGemelo = {
 JEFES9.gemelo = JEFES9.jefeGemelo;
 const gmF = () => GM_FASE[(G.jefe ? G.jefe.fase : 1) - 1];
 const gmG8 = (fx, fy) => ((Math.round(Math.atan2(fx, -fy) * 180 / Math.PI / 45) * 45) % 360 + 360) % 360;
-const gmPinta = (q, txt) => { const p = pies(q.x, q.y, 2.6); return p; };
 // lo que tiene puesto quien juega en cada fuerza, para copiarlo
 function gmArmas() { const J = G.J, I = J.inst || []; return [I[0] === 'laser' ? 'laser' : 'emisor', I[1] === 'chorro' ? 'chorro' : 'latigo', I[2] === 'canonZ' ? 'canonZ' : 'lanzaW']; }
 const GM_NOM = { emisor: 'ANTI PHOTON', laser: 'ANTI LASER', latigo: 'ANTI GLUON WHIP', chorro: 'ANTI JET', lanzaW: 'W⁻ LAUNCHER', canonZ: 'Z CANNON' };
@@ -76,9 +75,6 @@ M9.jefeGemelo = {
   dibuja(m, S, pon) { gmDibuja(m, S, pon); },
   mundoD(m, S, pon, dtR) { gmMundoD(m, S, pon, dtR); jmPintaInmune(S); },
   barra(m, B) { B.yRadio = 64; const g = m.g, f = B.fase; return { n: 'YOUR ANTIMATTER TWIN', cifra: m.e9 === 'entra' ? 'q = −q' : g.st === 'recula' ? 'OPEN ×' + GM_K.ventMul : g.armaN, col: '#ff5ab8', colS: '#3a1060', colCifra: '#9ff8ff', cortes: GM_K.cortes, titulo: 'YOUR ANTIMATTER TWIN', sub: 'Same mass. Opposite charge. Same weapons.' }; },
-  botNo(m) { return m.e9 !== 'vive'; },
-  botArma(m, d, alG) { return d < 3.2 ? 1 : 0; },
-  botMueve(m, J, huye, huyeRecta, E, pol) { return gmBot(m, J, huye, huyeRecta, E, pol); },
 };
 M9.jefeGemelo.finD = (f, S, pon, dtR) => { if (G.t - f.t0 < 3) j4Pinta(S, dtR); };
 function gmLimpia(g, deja) { g.b = g.b.filter(b => deja && b.k === 'foton'); g.latigo = g.col = g.tunel = g.liana = null; if (!deja) g.ulti = null; g.clones.length = 0; g.st = 'mueve'; g.apuntaFijo = false; g.sig = G.t + 1.2; g.racha = 0; if (G.jefe && G.jefe.m && G.jefe.m.g === g) G.jefe.m.arm = 1; }
@@ -351,21 +347,6 @@ function gmMundoAtaques(m, g, S, dtR) {
   // las copias del espejo CPT con su letra
   for (const c of g.clones) { const p = S(pies(c.x, c.y, 2.7)), g0 = S(pies(c.x, c.y)); ktxMundo(c.s, p[0], p[1] - 6, 1); PIN.anilloVivo(g0[0], g0[1], 14, 1.2, GM_CIAN, 0.5); }
 }
-// ---------- el bot ----------
-function gmBot(m, J, huye, huyeRecta, E, pol) {
-  let mx = 0, my = 0; const g = m.g, t = G.t; if (!g || m.e9 !== 'vive') return [0, 0];
-  huye(m.x, m.y, 4.5, 6, Math.hypot(J.x - m.x, J.y - m.y) < 1.8);
-  for (const b of g.b) { if (b.k === 'par' && !b.hecho) { const ux = Math.cos(b.ang), uy = Math.sin(b.ang); huyeRecta(b.x - ux * GM_K.parL, b.y - uy * GM_K.parL, b.x + ux * GM_K.parL, b.y + uy * GM_K.parL, 1.6, 7, b.t0 - t < 0.35); continue; }
-    if (b.fin) continue; if (b.k === 'foton') huyeRecta(b.x, b.y, b.x + b.vx * 0.6, b.y + b.vy * 0.6, 1.4, 7, t >= b.t0 && Math.hypot(J.x - b.x, J.y - b.y) < 7); else if (b.k === 'W' || b.k === 'Z') huye(b.x1, b.y1, b.r + 1.2, 7, t - b.t0 > b.dur - 0.4); else if (b.k === 'laser') huyeRecta(b.x, b.y, b.x + Math.cos(b.ang) * 40, b.y + Math.sin(b.ang) * 40, 1.4, 6, true); }
-  if (g.st === 'apunta') { const n = G.jefe.fase === 1 ? 3 : 4, ab = G.jefe.fase === 1 ? 0.2 : 0.17; for (let i = 0; i < n; i++) { const a = (g.aim || 0) + (i - (n - 1) / 2) * ab; huyeRecta(m.x, m.y, m.x + Math.cos(a) * 20, m.y + Math.sin(a) * 20, 1.2, 5, t - g.t0 > g.dur - 0.25); } }
-  if (g.latigo && !g.latigo.hecho) huye(m.x, m.y, (g.latigo.chorro ? 9 : 5) + 1.2, 8, t - g.latigo.t0 > g.dur - 0.25);
-  if (g.tunel && !g.tunel.hecho) huye(g.tunel.x, g.tunel.y, 6.5, 7, false);
-  if (g.col) { const C = g.col; huyeRecta(C.x, C.y, C.x + C.ux * 15, C.y + C.uy * 15, 3.4, 7, t - C.t0 > 0.5); }
-  if (g.liana) huye(g.liana.x, g.liana.y, 3.6, 8, t - g.liana.t0 > 0.4);
-  if (g.ulti && g.ulti.k === 'descarga') { const U = g.ulti; huyeRecta(U.ox, U.oy, U.ox + U.fx * 60, U.oy + U.fy * 60, 3.6, 9, t > U.on - 0.3); }
-  for (const c of g.clones) huye(c.x, c.y, 2.5, 4, false);
-  return [mx, my];
-}
 // lo que sale en la pantalla final si te tumba
 Object.assign(CAUSAS, { gm_foton: ['Your twin shot you with your own light', 'Pink cones show where its photons go. Move sideways when they light up.'], gm_gluon: ['Your twin caught you with its anticolour whip', 'The cyan, magenta and yellow cone is its reach. Back off when it glows.'],
   gm_W: ['Its W minus landed on you', 'The violet ring is where it falls. Keep moving, it aims where you stand.'], gm_colimador: ['The collimator jaws closed on you', 'Leave the pink corridor before the jaws meet.'], gm_descarga: ['Your twin called the machine on you', 'Step out of the striped corridor or dash through the front.'],
@@ -373,8 +354,8 @@ Object.assign(CAUSAS, { gm_foton: ['Your twin shot you with your own light', 'Pi
 // ================= FICHA =================
 m9Ficha('jefeGemelo', { n: 'Your Antimatter Twin', real: 'You, made of antimatter', fam: 'Antimatter. Every particle in you, flipped', carga: 'All charges opposite', masa: 7.5e28, masaTxt: 'Exactly yours', comp: 'Antiprotons, antineutrons and positrons. Antiquarks with anticolour', quarks: ['r', 'g', 'b'],
     vidaReal: 'Until it touches matter', siente: 'All four forces, like you', ataca: 'Your weapons, read and aimed. It dodges, tunnels, calls the machine and in the end mirrors itself.', truco: 'Wait for OPEN. After a few shots it plants its feet and cannot dodge. Never let it touch you.',
-    datoJuega: false, dato: 'Every particle has an antiparticle of the same mass. Dirac predicted it in 1928 and Anderson found the positron in 1932.', fid: 'Imaginaria', fidTxt: 'Nobody can make an anti person. The heaviest antinuclei ever made are antihelium 4. Everything it does follows the real rules of antimatter.', cuadro: 'fisico_180_q', aviso: '',
-    practica: { que: ['You, made of antimatter. Same mass, every charge flipped.', 'If you touch, both turn into light.'], ataca: ['Pink cones are photons. A tricolour cone is its whip. Violet rings are W minus.', 'Stripes are the machine.'], mata: ['It dodges what you spam. After a few shots it shows OPEN.', 'Then it cannot dodge. Hit it hard. The W makes it stagger.'], fuerza: 0, n: 1, jefe: true, quien: 'varela', sale: () => window.__saca('jefeGemelo') } },
+    datoJuega: false, dato: 'Every particle has an antiparticle of the same mass. Dirac predicted it in 1928 and Anderson found the positron in 1932.', fid: 'Imaginary', fidTxt: 'Nobody can make an anti person. The heaviest antinuclei ever made are antihelium 4. Everything it does follows the real rules of antimatter.', cuadro: 'fisico_180_q', aviso: '',
+    practica: { que: ['You, made of antimatter. Same mass, every charge flipped.', 'If you touch, both turn into light.'], ataca: ['Pink cones are photons. A tricolour cone is its whip. Violet rings are W minus.', 'Stripes are the machine.'], mata: ['It dodges what you spam. After a few shots it shows OPEN.', 'Then it cannot dodge. Hit it hard. The W makes it stagger.'], fuerza: 0, n: 1, jefe: true, quien: 'varela', sale: () => sacaEnte('jefeGemelo') } },
   { sala: [['What it is here', 0, 'The last boss. The beam hits the glass under you and your reflection stops copying you. It climbs out made of antimatter, in your clothes.'],
       ['Phase one, mirror', 0, 'It fires your photons in a fan after a pink cone. Up close it lunges with an anticolour whip. It tunnels behind you, the pink ring shows where.'],
       ['Phase two, flipped', 0, 'It adds W minus orbs that land where you are going, collimator jaws that close a corridor, and it calls the machine on you, a striped corridor and a moving front.'],

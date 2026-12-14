@@ -116,10 +116,6 @@ function extiendeIconos11() {
 }
 if (typeof window !== 'undefined') { const iv = setInterval(() => { extiendeIconos11(); if (ICONOS11) clearInterval(iv); }, 300); }
 
-// ---------- sonido ----------
-// Usa son9 de armas9.js, que sube la ganancia y calla si no hay contexto
-const SON11 = {};
 
 // ---------- modo de prueba ----------
 // __tec('lorentz') pone la técnica y la deja lista. __tec11() lista las de este paquete.
-if (typeof window !== 'undefined') { window.__tec = (id) => { if (!TECNICAS[id]) { console.warn('técnica desconocida', id); return false; } G.J.tec = id; G.J.tecCd = 0; return true; }; window.__tec11 = () => ORDEN11.slice(); }

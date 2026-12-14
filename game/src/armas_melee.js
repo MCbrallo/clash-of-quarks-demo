@@ -91,7 +91,6 @@ registraMA(MELEEMA, {
 });
 // Lo que está en interfaz.js y hud.js, que cargan después, se rellena cuando ha corrido el guion entero.
 queueMicrotask(() => { try { for (const id of ORDENMA) { const F = FICHASMA[id]; NOMBRE_CORTO[id] = F.c; INFO_ARMA[id] = F.ficha; CORTO[id] = F.corto || F.ficha; H_OBJ[id] = F.pz; } } catch (e) { console.warn('armasMA registro', e); } });
-if (typeof window !== 'undefined') window.__melee = () => ORDENMA.slice();
 
 // ---------- salen al azar en las pausas de los niveles ----------
 // Después de las tres piezas de siempre, con cierta suerte una de ellas pasa a ser un arma de esta ola para su fuerza. Solo dentro de un nivel.

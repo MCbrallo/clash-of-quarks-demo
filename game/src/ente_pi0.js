@@ -29,7 +29,6 @@ const p0ColPar = (i) => { const [f, c] = P0_PAR[i], C = BIBLIA.color; return { f
 
 const p0Cl = (v, a, b) => Math.max(a, Math.min(b, v));
 const p0Suave = (u) => { u = p0Cl(u, 0, 1); return u * u * (3 - 2 * u); };
-const p0h = (n) => { const s = Math.sin(n * 12.9898 + 78.233) * 43758.5453; return s - Math.floor(s); };
 
 // ===================== el dibujo =====================
 // Ocho direcciones. th es hacia dónde mira el farol, en grados desde la cámara. 0 de frente (vista 180) y 180 de espaldas
@@ -294,7 +293,7 @@ function p0Revienta(m, por, fuerza) {
 // El primer π⁰ que estalla en la vida del cuaderno sale como par de Dalitz, una sola vez, para que se vea.
 // Después es una vez de cada 85, como de verdad. Dicho en RIGOUR
 function p0PrimerDalitz() { const S = p0S(); if (S.primero) return false; S.primero = true; if (S.dalitz) return false;
-  try { const C = typeof window !== 'undefined' && window.__coq, GU = C && C.guarda && C.guarda(), cu = GU && GU.cuaderno; if (!cu) return false; return !((cu.medidos && cu.medidos.bengala) || (cu.decaidos && cu.decaidos.bengala)); } catch (e) { return false; } }
+  try { const C = typeof window !== 'undefined' && window.COQ, GU = C && C.guarda && C.guarda(), cu = GU && GU.cuaderno; if (!cu) return false; return !((cu.medidos && cu.medidos.bengala) || (cu.decaidos && cu.decaidos.bengala)); } catch (e) { return false; } }
 // El momento épico. La cascada del Omega suelta tres π⁰ a la vez alrededor de ti. Sus ejes se cruzan cerca de donde estás y dejan huecos
 function pi0Trio(om) {
   const J = G.J, a0 = azar() * 6.2832, R = 4.4, t1 = G.t + 1.7, giro = 1.2, S = p0S(); S.trio = { t0: G.t, t1, cx: J.x, cy: J.y, ids: [], rotos: 0, vida: 0 };
@@ -323,8 +322,6 @@ if (typeof M9 !== 'undefined') M9.bengala = { alto0: 1.0,
   mata(m, fuerza) { p0Revienta(m, 'dano', fuerza); return true; },
   W() { return false; },
   noW: 'neutral pion. It turns into light, not by the W',
-  botArma(m, d, alG) { return d < alG + 0.5 ? 1 : 0; },
-  botMueve(m, J, huye, huyeRecta) { if (m.est === 'ataca' && m.dang !== undefined) for (const s of [0, Math.PI]) huyeRecta(m.x, m.y, m.x + Math.cos(m.dang + s) * P0.L, m.y + Math.sin(m.dang + s) * P0.L, P0.ancho + 1.1, 7, m.q > 0.3); return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, at = m.est === 'ataca', k = at ? p0Cl(m.q, 0, 1) : 0, corte = m.tCorte && t - m.tCorte < 0.7, g = S(pies(m.x, m.y)), z = m.z || 0;
     let st, i = 0; if (at) { st = 's'; i = Math.min(4, Math.floor(k * 5)); } else if (corte) { st = 'c'; i = Math.min(2, Math.floor((t - m.tCorte) / 0.7 * 3)); }

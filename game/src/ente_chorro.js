@@ -309,7 +309,7 @@ function qjPareja(sq, c) {
 // Primero salen en estrella con sus carriles y luego los tres vuelven a la vez hacia ti. Una vez por nivel, con la sala tranquila.
 function qjEstrellaVale(S) {
   if (!G.niv || G.niv < 2 || S.estrellaNiv === G.niv || (G.calma > 0) || !epicoLibre('chorros')) return false;      /* el árbitro común mira jefe, élite y los demás momentos */
-  try { const UI = window.__coq && window.__coq.ui; if (UI && UI.practica) return false; } catch (err) { }
+  try { const UI = window.COQ && window.COQ.ui; if (UI && UI.practica) return false; } catch (err) { }
   if (G.mon.filter(q => !q.muerto).length > 9 || G.t < 30) return false;
   return (G.oleada || 0) >= 7 || S.pares >= 2;
 }
@@ -468,8 +468,6 @@ if (typeof M9 !== 'undefined') M9.quarkjet = {
   W(m) { if (!m.qj) qjSuelto(m); return !m.qj.gluon && m.qj.modo !== 'agota'; },
   noW: 'A gluon has no flavour. The W cannot change it',
   transforma(m) { return qjW(m); },
-  botArma(m, d) { return m.qj && m.qj.gluon ? 1 : d < 5.5 ? 1 : 0; },
-  botMueve(m, J, huye, huyeRecta) { const Q = m.qj; if (Q && Q.lane && (Q.modo === 'avisa' || Q.modo === 'corre' || Q.modo === 'apunta' || Q.modo === 'sale')) huyeRecta(Q.lane.x0, Q.lane.y0, Q.lane.x1, Q.lane.y1, 2.3, 7, true); if (Q && Q.modo !== 'frena') huye(m.x, m.y, 1.6, 3); return [0, 0]; },
   dibuja(m, S, pon) {
     if (!m.qj) qjSuelto(m); const Q = m.qj, t = G.t, z = m.z || QJ.z, col = qjColRGB(Q.cc), u = qjCl((t - Q.tm) / Math.max(0.05, Q.dur), 0, 1), E = Q.n0 ? (qjQuedan(m) + 1) / Q.n0 : 1;
     // el carril. Una franja amarilla del núcleo al final, que acaba en la boca de un cono, el chorro que viene
@@ -544,6 +542,3 @@ if (typeof FICHAS !== 'undefined' && !FICHAS.quarkjet) FICHAS.quarkjet = { n: 'Q
     mata: ['The Gluon on its head does double and cuts the string. It drops fewer pions.', 'Broken, it leaves the two quarks of its last hadron. Run over them to measure it.'],
     meta: 'Your turn. Measure three quark jets.',
     sale: (x, y, desde) => { const c = desde || { x, y }; let uno = null; qjPareja((t, anti, a) => { const n = engendra(t, x, y, null, anti); if (!uno) uno = n; return n; }, c); return uno; } } };
-// Para probar. window.__qj(n) saca n parejas cerca de ti. window.__qjE() saca la estrella
-if (typeof window !== 'undefined') { window.__qj = (n) => { const J = G.J; for (let i = 0; i < (n || 1); i++) { const c = { x: clamp(J.x + 6, -20, 20), y: clamp(J.y + (i - 0.5) * 3, -9, 9) }; qjPareja((t, anti) => engendra(t, c.x, c.y, null, anti), c); } };
-  window.__qjE = () => { const J = G.J, c = { x: clamp(J.x + 7, -18, 18), y: clamp(J.y, -8, 8) }; qjS().estrellaNiv = -1; qjEstrella((t, anti) => engendra(t, c.x, c.y, null, anti), c); }; }

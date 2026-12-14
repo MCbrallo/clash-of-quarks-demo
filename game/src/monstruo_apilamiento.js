@@ -38,8 +38,6 @@ M9.apilamiento = {
     m12Fin({ t: 'apilamiento', x: m.x, y: m.y, dur: 0.9, cp: (m.cp || []).map(c => c.slice()), real: m.real }); return true;
   },
   noW: 'a vertex is not a particle. Nothing for the W to change',
-  botArma() { return 0; },
-  botMueve(m, J, huye, huyeRecta) { if (m.est === 'ataca' && m.fijo && !m.hecho) for (const a of m.angs) huyeRecta(m.x, m.y, m.x + Math.cos(a) * AP.L, m.y + Math.sin(a) * AP.L, 1.4, 6, m.q > 0.35); return [0, 0]; },
   dibuja(m, S, pon) { if (!m.cp) return; const t = G.t, at = m.est === 'ataca', fr = at ? (m.q < 0.62 ? 'apilamiento_a0' : 'apilamiento_a1') : 'apilamiento_m' + (Math.floor(t * 6 + m.id) % 4), F = m12F(fr, 'chispa_m0'), hay = !!M.frames[fr];
     // la línea del haz, con los cinco vértices encima. Un cruce nuevo la recorre de punta a punta
     const iz = S(pies(m.cx - AP.paso * 3.2, m.cy)), de = S(pies(m.cx + AP.paso * 3.2, m.cy)); fxBanda(iz[0], iz[1], de[0], de[1], 5, AP.HAZ, 0.22); PIN.linea(iz[0], iz[1], de[0], de[1], 1.4, AP.HAZ, 0.35, 1.6, 6, -t * 40);
@@ -65,7 +63,7 @@ M9.apilamiento = {
 };
 m9Ficha('apilamiento', { n: 'Pile Up', real: 'Pile up in a collider', fam: 'Detector phenomenon', carga: '0', masa: 0, masaTxt: 'It is many collisions, not one particle', comp: 'Dozens of proton collisions in one crossing', quarks: [], spr: 'apilamiento',
     vidaReal: 'One bunch crossing, 25 ns', siente: 'Whatever its tracks feel', ataca: 'Five copies attack at once. Only the one with the yellow cross shoots straight tracks.', truco: 'Photon, with good aim. Shots pass through the cold copies.',
-    datoJuega: false, dato: 'About 60 proton pairs collide in each LHC crossing. Detectors keep the vertex with the hardest tracks.', fid: 'Simplificada', fidTxt: 'Real vertices do not move or attack. Soft tracks really curl in the magnetic field, hard ones fly straight.', cuadro: 'apilamiento_m0', aviso: 'Pile up. Only the vertex with the yellow cross is real.',
+    datoJuega: false, dato: 'About 60 proton pairs collide in each LHC crossing. Detectors keep the vertex with the hardest tracks.', fid: 'Simplified', fidTxt: 'Real vertices do not move or attack. Soft tracks really curl in the magnetic field, hard ones fly straight.', cuadro: 'apilamiento_m0', aviso: 'Pile up. Only the vertex with the yellow cross is real.',
     practica: { que: ['Many proton collisions happen in the same crossing of the beams.', 'The detector must find the one that matters, the primary vertex.'], ataca: ['All five light up. Only the real one fires straight golden tracks.', 'The cold copies throw curls that fade. Ignore them, dodge the gold lanes.'], mata: ['Find the yellow cross and shoot it. Shots pass through the copies.', 'Every new crossing moves the real one. Look again.'], fuerza: 0, n: 3, quien: 'souto' } },
   { sala: [['What it is here', 0, 'Five glowing vertices in a row along the beam line. One has a hard outline and a yellow cross under it. The rest are cold copies.'],
       ['How it attacks', 0, 'All five charge for 0.7 s. The real one shows five golden lanes and fires straight tracks along them. 11 each.', 'The copies only curl tiny loops of soft tracks. They never hurt.'],

@@ -566,8 +566,6 @@ if (typeof M9 !== 'undefined') M9.tau = {
   mata(m, fuerza) { if (!m.rompe) { m.fuerzaMata = fuerza; tauRompe(m, 'dano', TAU.telDano); texto(m.x, m.y + 2.2, 'the shell breaks', TAU.CAL); } m.hp = 1; m.hpAnt = 1; return true; },
   W(m) { return !m.rompe; },
   transforma(m) { m.wHecho = true; marcaW(m); mide(clave(m)); G.cambiados.tau = (G.cambiados.tau || 0) + 1; evento(2, '*'); texto(m.x, m.y + 1.6, 'the W breaks it open', VIOL); SON.cambia(m.x, m.y); tauRompe(m, 'w', TAU.telW); return true; },
-  botArma(m, d, alG) { return m.rompe ? 2 : 0; },
-  botMueve(m, J, huye, huyeRecta) { if (m.est === 'ataca' && !m.hecho) huye(m.x, m.y, TAU.pisa.R + 0.8, 5, m.q > 0.25); if (m.onda) huye(m.x, m.y, TAU.pisa.R + 0.8, 4, true); if (m.rompe && TAU_DECAY[m.canalI].canal !== 'h') huye(m.x, m.y, 2.6, 3, true); return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, k = tauK(m), g = S(pies(m.x, m.y)), D = TAU_DECAY[m.canalI === undefined ? 3 : m.canalI];
     const cu = tauCuadro(m), C = typeof dirCuadro === 'function' ? dirCuadro(TAU_VISTAS, tauRumbo(m), cu[0], cu[1], 'tau_v90_m0', (m.d8 && m.d8.lr) || (m.esp ? -1 : 1)) : { f: 'tau_v90_m0', esp: m.esp, v: 90 };

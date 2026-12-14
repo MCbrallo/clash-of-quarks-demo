@@ -10,7 +10,7 @@
 const OM_F = [{ n: 'OMEGA MINUS', s: 'Ω⁻', S: -3, mev: 1672, tf: 1 }, { n: 'XI ZERO', s: 'Ξ⁰', S: -2, mev: 1315, tf: 0 }, { n: 'LAMBDA', s: 'Λ', S: -1, mev: 1116, tf: 0 }];
 // Los colores de la sala, del violeta de la extrañeza y de las cargas de la biblia.
 // Este archivo va antes que el kit (construye.py pone jefe_*.js antes de ente_*.js), así que aquí van cifras de respaldo y ente_omega.js
-// las vuelve a sacar de BIBLIA al cargar (omColoresSala). Los bots de bots.sh no cargan ente_* y se quedan con estas
+// las vuelve a sacar de BIBLIA al cargar (omColoresSala).
 const OM_HP = 14500, OM_ENTRA = 5.4, OM_TOCA = 1.85,      // OM_TOCA.
   OM_TIZA = [0.9, 0.94, 1], OM_AZUL = [0.25, 0.45, 0.95], OM_ORO = [1, 0.84, 0.36];
 let OM_K = [0.18, 0.72, 1], OM_PIM = [0.39, 0.79, 1], OM_PROT = [1, 0.6, 0.16], OM_POS = [1, 0.72, 0.5], OM_VIO = [0.72, 0.53, 1], OM_GRIS = [0.71, 0.74, 0.85];
@@ -63,9 +63,7 @@ M9.jefeOmega = {
   transforma(m, s) { jm1GolpeW(m, s, 30, 's → u. One step down the cascade'); j1Onda({ x: m.x, y: m.y, r0: 1, r1: 5, dur: 0.4, col: VIOL, gr: 8, lente: 6 }); SON.cambia(m.x, m.y); return true; },
   // neutro (Ξ⁰ y Λ), la luz no tiene carga que empujar y pasa. Se dice con el kit común y la radio la primera vez. El Gluon y la W siguen pegando
   inmune(m, f) { if (f !== 0 || !m.forma || m.e9 !== 'vive') return null; return { k: 'jefeOmega0', rot: 'IMMUNE', porque: 'Neutral now. Light has no charge to push', radio: 'Neutral now. Light walks right through it. | Gluon its quarks, or use the W.', quien: 'souto', z: 3, R: 2.6 }; },
-  botArma(m, d, alG, pol) { if (!m.forma) return d > alG ? 0 : 1; return d < alG + 1 || pol.sinW ? 1 : 2; },
   mundo(m, dt) { j1Paso(dt); },
-  botMueve(m, J, huye, huyeRecta) { const q = j1BotMueve(J, huye, huyeRecta); huye(m.x, m.y, m.forma === 1 ? 4 : 4.8, 4, false); for (const mi of m.mini || []) if (!mi.hecho) huye(mi.x, mi.y, 2.4, 3, false); return q; },
   dibuja(m, S, pon) { omDibuja(m, S, pon); },
   mundoD(m, S, pon) { omSala(m, S); j1Dibuja(S, pon); if (typeof jmPintaInmune === 'function') jmPintaInmune(S); },
   finD(f, S, pon, dtR) { if (G.jefe) { f.fuera = true; return; } j1Paso(Math.min(0.05, dtR)); j1Dibuja(S, pon); if (f.foto) omFotoPinta(f.foto, S, G.t - f.t0 + 2.4, Math.max(0, Math.min(1, (f.t0 + 9 - G.t) / 2)));
@@ -260,8 +258,8 @@ function omSala(m, S) {
 // El bestiario viejo y la práctica (practica.js lee de FICHAS.jefeOmega). La ficha que manda es la ente2 'omega'
 m9Ficha('jefeOmega', { n: 'Amethyst Colossus', real: 'Omega baryon Ω⁻', fam: 'Baryon with three strange quarks', carga: '-1', masa: 1.78, masaTxt: '1672 MeV, about 1.8 protons', comp: 'Three strange quarks', quarks: ['Rs', 'Gs', 'Bs'],
     vidaReal: '82 picoseconds', siente: 'All three', ataca: 'K⁻ tracks curve across the bubble chamber. Then it cascades, Xi and Lambda.', truco: 'Photon while it is Ω⁻. Gluon once it turns neutral.',
-    datoJuega: false, dato: 'Gell-Mann predicted its charge and mass in 1962. Brookhaven found it in 1964 in one bubble chamber photo.', fid: 'Simplificada', fidTxt: 'The cascade Ω⁻ → Ξ⁰ π⁻ → Λ π⁰ π⁻ is the real 1964 event. The beam makes extra omegas that decay to Λ K⁻.', cuadro: 'om15_v135_q', aviso: '',
-    practica: { que: ['Three strange quarks. In 1962 a gap in a table of particles said it must exist.', 'Found in 1964 in one photo of bubble trails.'], ataca: ['Bubbles on the floor show where the kaons will curve. Then it jumps as a Lambda.', 'Leave the tracks and the violet disc.'], mata: ['Use the Photon while it has charge. Once the charge is gone, use the Gluon.', 'The W hurts it in every phase.'], fuerza: 0, n: 1, jefe: true, quien: 'varela', sale: () => window.__saca('jefeOmega') } },
+    datoJuega: false, dato: 'Gell-Mann predicted its charge and mass in 1962. Brookhaven found it in 1964 in one bubble chamber photo.', fid: 'Simplified', fidTxt: 'The cascade Ω⁻ → Ξ⁰ π⁻ → Λ π⁰ π⁻ is the real 1964 event. The beam makes extra omegas that decay to Λ K⁻.', cuadro: 'om15_v135_q', aviso: '',
+    practica: { que: ['Three strange quarks. In 1962 a gap in a table of particles said it must exist.', 'Found in 1964 in one photo of bubble trails.'], ataca: ['Bubbles on the floor show where the kaons will curve. Then it jumps as a Lambda.', 'Leave the tracks and the violet disc.'], mata: ['Use the Photon while it has charge. Once the charge is gone, use the Gluon.', 'The W hurts it in every phase.'], fuerza: 0, n: 1, jefe: true, quien: 'varela', sale: () => sacaEnte('jefeOmega') } },
   { sala: [['What it is here', 0, 'The boss of level 3. An amethyst colossus with three strange quarks. It falls into the empty box of the baryon decuplet, drawn in chalk on the floor, and the room turns into a bubble chamber.'], ['The chamber', 0, 'A magnetic field comes out of the screen. Charged things curve, negative to the left and positive to the right, and leave bubbles. Neutral things leave nothing.'],
       ['Phase one, Ω⁻', 0, 'K⁻ from the beam cross the chamber. Their path boils on the floor first. Electrons that lose energy spiral in. The beam also makes more omegas, and each one leaves a lambda and a kaon.'],
       ['Phase two, Ξ⁰', 0, 'A spike breaks off and a π⁻ runs. Now it is neutral glass, so the Photon passes through. A hidden photon turns into a pair in a pale disc. The electron and the positron curl opposite ways.'],

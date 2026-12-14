@@ -9,7 +9,7 @@
 // 2. Efectos en partida. Se envuelven por su nombre pintaArmas9 y armas9Paso (los enganches de armas9.js, guardando y llamando siempre
 //    los viejos), pintaLaser de dibuja.js y pintaGam, pintaLep y convierte de armas9.js. Ninguna cifra de daño, cadencia ni alcance cambia.
 // 3. Se ponen en las tablas de datos al cargar, como hace armas_melee.js.
-// Todo lo de dibujo se lee en marcha, nunca al cargar. Sin ventana (los bots de node) solo quedan las funciones, que nadie llama.
+// Todo lo de dibujo se lee en marcha, nunca al cargar.
 
 // =====================================================================
 // 1. El pintor de píxeles

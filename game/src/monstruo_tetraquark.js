@@ -45,8 +45,6 @@ M9.tetraquark = {
     m12Fin({ t: 'tetraquark', x: m.x, y: m.y, dur: 1.0, a }); return true;
   },
   noW: 'it falls apart by the strong force. Nothing for the W',
-  botArma(m, d, alG) { return d < alG + 1 ? 1 : 0; },
-  botMueve(m, J, huye, huyeRecta) { if (m.est === 'ataca' && m.L && m.q < 0.86) for (let i = 0; i < 2; i++) huyeRecta(m.L.s[i][0], m.L.s[i][1], m.L.e[i][0], m.L.e[i][1], 1.8, 6, m.q > 0.4); return [0, 0]; },
   dibuja(m, S, pon) { const t = G.t, g = S(pies(m.x, m.y)), H = tqMitades(m);
     if (m.est === 'ataca' && m.fijo && m.L && m.q < 0.86) { const k = clamp((m.q - 0.12) / 0.5, 0, 1), al = m.q > 0.62 ? 1 - (m.q - 0.62) / 0.24 * 0.6 : 1;
       for (let i = 0; i < 2; i++) { const a = S(pies(m.L.s[i][0], m.L.s[i][1])), b = S(pies(m.L.e[i][0], m.L.e[i][1])); fxCarril(a[0], a[1], b[0], b[1], 11, k, i ? TQ.AZUL : TQ.CORAL, al); }
@@ -74,7 +72,7 @@ M9.tetraquark = {
 };
 m9Ficha('tetraquark', { n: 'Tetraquark', real: 'Tetraquark T꜀꜀⁺', fam: 'Exotic hadron, four quarks', carga: '+1', masa: 4.1, masaTxt: '3875 MeV, about four protons', comp: 'Two charm quarks, an anti up and an anti down', quarks: ['R', 'r', 'G', 'g'], spr: 'tetraquark',
     vidaReal: 'About 10 zeptoseconds', siente: 'Strong, electromagnetic and weak', ataca: 'Dances around you. Then the two halves let go and cross in an X over you.', truco: 'Gluon while they hold hands. When they split, step off both lanes.',
-    datoJuega: false, dato: 'Two charm quarks and two light antiquarks. LHCb found it in 2021 as D⁰ D⁰ π⁺.', fid: 'Simplificada', fidTxt: 'It sits 0.36 MeV below a D⁰ plus a D*⁺, so it is probably those two mesons barely bound. The dance and the X charge are licence.', cuadro: 'tetraquark_m0', aviso: 'Tetraquark. Two dancers. When they let go, leave the X.',
+    datoJuega: false, dato: 'Two charm quarks and two light antiquarks. LHCb found it in 2021 as D⁰ D⁰ π⁺.', fid: 'Simplified', fidTxt: 'It sits 0.36 MeV below a D⁰ plus a D*⁺, so it is probably those two mesons barely bound. The dance and the X charge are licence.', cuadro: 'tetraquark_m0', aviso: 'Tetraquark. Two dancers. When they let go, leave the X.',
     practica: { que: ['Two charm quarks and two light antiquarks. LHCb found it in 2021.', 'Probably two D mesons barely holding hands.'], ataca: ['It lets go. A coral and a blue lane cross in an X on you.', 'Step off both lanes. The middle of the X is the worst place.'], mata: ['Gluon does double. Hit it while they dance, it cuts the attack.', 'Split, nothing is in the middle. Only 30 % goes in.'], fuerza: 1, n: 3, quien: 'varela' } },
   { sala: [['What it is here', 0, 'Two meson dancers back to back, coral and sky blue, holding hands with green gluon grips.', 'It spirals around you, closer and closer.'],
       ['How it attacks', 0, 'It lets go. The halves slide apart and two lanes appear, crossing in an X where you stand.', 'After 0.8 s both charge through. 14 each. In the middle of the X you take both.'],

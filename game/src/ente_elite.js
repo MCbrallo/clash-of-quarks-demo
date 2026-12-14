@@ -5,7 +5,6 @@
 // E = { nivel, olas: [a, b], retraso (s dentro de la oleada), ritmo (lo que corre la máquina mientras está), entra() que la pone en la sala y devuelve su monstruo,
 //       barra(m, El) que da { n, cifra, u, pips, col, titulo, sub } para la placa, col (color de la placa) }.
 // La élite avisa al acabar con eliteFin(resultado), con resultado 'gana' (la mediste), 'escapa' (se fue sin premio) o 'sola' (se acabó sola).
-// Prueba: window.__elite('mensajero') la lanza ya en la partida en curso, en cualquier nivel.
 // Aquí vive también el árbitro común de los momentos épicos de todos los entes.
 'use strict';
 const ELITES = {};
@@ -66,7 +65,6 @@ function elitePaso(dt, tO, oO) {
 if (typeof empiezaNivel === 'function') { const _emp = empiezaNivel; empiezaNivel = function (L) { _emp(L); try { eliteElige(G.niv); } catch (e) { console.warn('eliteElige', e); } }; }
 if (typeof nivOleada === 'function') { const _ola = nivOleada; nivOleada = function (dt) { const tO = G.tOleada, oO = G.oleada; _ola(dt); try { elitePaso(dt, tO, oO); } catch (e) { console.warn('elitePaso', e); } }; }
 if (typeof holeada === 'function') { const _hol = holeada; holeada = function (ui) { const El = G && G.elite, tapa = El && (El.est === 'viva' || (El.est === 'hecha' && G.t - El.tFin < 2.5)); if (!tapa) _hol(ui); try { eliteHud(ui); } catch (e) { if (!eliteHud.err) { eliteHud.err = 1; console.warn('eliteHud', e); } } }; }
-if (typeof window !== 'undefined') window.__elite = (id) => { if (!G || !ELITES[id]) return false; G.elite = { id, ola: G.oleada, est: 'espera', tw: 0, t0: 0, m: null, res: null }; eliteLanza(G.elite); return true; };
 
 // ----- la placa y el rótulo de entrada -----
 // La placa va bajo la de la oleada. El rótulo cruza la pantalla a media altura al entrar, con cinta de su color y el nombre grande.

@@ -1,7 +1,6 @@
 // Jefe del nivel 7, el antinúcleo de antihelio.
-// Arriba van las piezas comunes de mis dos jefes (partículas con física, orbes con volumen, zonas de aviso, ayuda al bot). jefe_ducha.js las usa,
+// Arriba van las piezas comunes de mis dos jefes (partículas con física, orbes con volumen, zonas de aviso). jefe_ducha.js las usa,
 
-// Prueba en la consola: window.__saca('jefeAntihelio'). Física en la ficha. Lo que es licencia se dice en RIGOR.
 
 // ================= PIEZAS COMUNES DE JEFES 3 =================
 const J3_TINTA = [0.02, 0.03, 0.08];
@@ -78,16 +77,6 @@ function j3Estrella(S, x, y, z, R, u, col, rayos) {
 }
 // Golpe que se siente: parada de unos fotogramas, temblor medido y destello.
 function j3Golpe(fz) { G.parada = Math.max(G.parada || 0, 0.03 + 0.05 * fz); tiembla(3 + 9 * fz); G.destello = Math.max(G.destello, 0.25 * fz); }
-// Lo que le enseña al bot de bots.js. Uso los enganches genéricos que ya tiene (M9[t].botNo, botArma y botMueve), sin tocar bots.js.
-const J3BOT = {};
-function j3Mueve(J, huye, huyeRecta) {
-  if (!G.m9 || !G.m9.j3) return; const W = j3W(), t = G.t;
-  for (const o of W.o) if (!o.fin && o.dano) huyeRecta(o.x, o.y, o.x + o.vx * 0.5, o.y + o.vy * 0.5, 1.9, 6, true);
-  for (const z of W.z) if (!z.hecho && z.dano) huye(z.x, z.y, z.r + 1.2, 7, t > z.t1 - 0.5);
-}
-function j3Bot(t) { const B = J3BOT[t], F = M9[t]; if (!B || !F) return; F.botNo = (m) => B.no(m); if (B.arma) F.botArma = (m, d, alG, pol) => B.arma(m, d, alG, pol);
-  if (B.mueve) F.botMueve = (m, J, huye, huyeRecta, E, pol) => { j3Mueve(J, huye, huyeRecta); return B.mueve(m, J, G.mon.filter(o => !o.muerto), huye, huyeRecta, E, pol) || [0, 0]; }; }
-
 // ================= INMUNIDADES CON SU PORQUÉ =================
 // Un jefe recibe daño solo de las armas que tienen sentido contra él. M9[tipo].inmune(m, fuerza) devuelve el porqué si esa fuerza no le hace nada,
 // y M9[tipo].multF(m, fuerza) un multiplicador que cambia con la fase. Se mira en el golpe mismo, con la fuerza del golpe, así vale para todas las armas.
@@ -105,7 +94,7 @@ function jmInmune(m, r, fuerza) {
   if (!q) { q = { m, r, t0: t, tz: r.z || 3.2 }; L.push(q); } else if (t - q.t0 > 0.75) q.t0 = t; else return;
   const p = pies(m.x, m.y, (r.z || 2) * 0.6), col = fuerza === 0 ? AMBAR : fuerza === 1 ? QG : VIOL; SON.nopuede && SON.nopuede(m.x, m.y);
   efecto({ k: 'onda', x: m.x, y: m.y, z: (r.z || 2) * 0.6, r0: 10, r1: 70, dur: 0.35, col: JM_GRIS, gr: 3 }); chispas(p[0], p[1], 14, BLANCO, col, 60, 220, 0, Math.PI * 2, 200, 0.4, 2);
-  const D = G.jmDichos || (G.jmDichos = {}), UI = window.__coq && window.__coq.ui, ocupada = UI && (UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur) || UI.radioCola && UI.radioCola.length);
+  const D = G.jmDichos || (G.jmDichos = {}), UI = window.COQ && window.COQ.ui, ocupada = UI && (UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur) || UI.radioCola && UI.radioCola.length);
   if (r.radio && !D[r.k] && !ocupada) { D[r.k] = 1; m9Radio(r.radio, r.quien || 'varela'); } }      // la radio solo si está libre, para que no llegue tarde a otra fase. Si no, lo dirá al siguiente golpe
 // Se pinta desde el mundo de cada jefe. Escudo de seis lados que tiembla, placa oscura y las dos líneas de texto
 function jmPintaInmune(S) {
@@ -340,8 +329,8 @@ function ahMuertePaso(m, dt) {
 // ================= FICHAS, PRÁCTICA Y BOT =================
 m9Ficha('jefeAntihelio', { n: 'Antihelium', real: 'Antihelium 4 nucleus', fam: 'Antimatter nucleus', carga: '-2', masa: 4, masaTxt: '3.73 GeV, like helium 4', comp: 'Two antiprotons and two antineutrons', quarks: [],
     vidaReal: 'Stable, until it touches matter', siente: 'All three', ataca: 'It drifts to the nearest matter and charges along a pink corridor. Gas atoms and walls make it annihilate into pions.', truco: 'Photon, double while its charge is −2, and Gluon. Immune to the W, it is stable. The trap wall hurts it too.',
-    datoJuega: false, dato: 'STAR at RHIC found 18 antihelium 4 nuclei in 2011, among a billion collisions of gold. It is the heaviest antinucleus seen.', fid: 'Simplificada', fidTxt: 'Its parts, charge, mass, annihilation into pions and the trap that holds only charges are real. Seeking matter is a game rule.', cuadro: 'ah_p0', aviso: '',
-    practica: { que: ['Two antiprotons and two antineutrons. Same mass as helium, opposite charge.', 'If it touches matter, all of its mass turns into energy.'], ataca: ['A pink corridor fills, then it charges along it. Step out sideways.', 'When it eats a gas atom, pions spiral out. Keep your distance.'], mata: ['Photon, double while its charge is minus two. Gluon too.', 'The W does nothing. It is stable, like helium.'], fuerza: 0, n: 1, jefe: true, quien: 'varela', sale: () => window.__saca('jefeAntihelio') } },
+    datoJuega: false, dato: 'STAR at RHIC found 18 antihelium 4 nuclei in 2011, among a billion collisions of gold. It is the heaviest antinucleus seen.', fid: 'Simplified', fidTxt: 'Its parts, charge, mass, annihilation into pions and the trap that holds only charges are real. Seeking matter is a game rule.', cuadro: 'ah_p0', aviso: '',
+    practica: { que: ['Two antiprotons and two antineutrons. Same mass as helium, opposite charge.', 'If it touches matter, all of its mass turns into energy.'], ataca: ['A pink corridor fills, then it charges along it. Step out sideways.', 'When it eats a gas atom, pions spiral out. Keep your distance.'], mata: ['Photon, double while its charge is minus two. Gluon too.', 'The W does nothing. It is stable, like helium.'], fuerza: 0, n: 1, jefe: true, quien: 'varela', sale: () => sacaEnte('jefeAntihelio') } },
   { sala: [['What it is here', 0, 'The boss of level 7. Four dark spheres with pink rims, drawn as a photographic negative. Four coils fall and close a magnetic trap around the room.'], ['Phase one, antihelium 4', 0, 'It drifts to the nearest matter. A pink corridor fills and it charges. Gas atoms leak in through the coils. If it reaches one, they annihilate into pions that curl in the field, each sign to its side.'],
       ['Phase two, antihelium 3', 0, 'An antineutron breaks off. It has no charge, so the trap cannot hold it and it annihilates on the wall. More leaks, double charges.'], ['Phase three, antideuteron', 0, 'An antiproton breaks off and hunts you. The charge drops to −1 and the Photon does half. The trap squeezes and it charges you three times in a row.']],
     rompe: [['What hurts it', 0, 'The Photon, by its charge, double at −2. The Gluon, by its antiquarks. The trap wall and gas atoms, by annihilation.', '*Immune to the W. Antihelium 4 is stable, there is nothing to decay.']],
@@ -350,16 +339,6 @@ m9Ficha('jefeAntihelio', { n: 'Antihelium', real: 'Antihelium 4 nucleus', fam: '
   { espin: '0', decae: 'Nothing. It annihilates with matter', tam: 'About 3.4 femtometres', vida: 'Stable', observa: null });
 m9Ficha('ahGas', { n: 'Gas Atom', real: 'Residual hydrogen in the vacuum', fam: 'Atom', carga: '0', masa: 1, masaTxt: 'One proton and one electron', comp: 'A proton and an electron', quarks: ['R', 'G', 'B'],
     vidaReal: 'Stable', siente: 'All three, weakly', ataca: 'It does not attack. It drifts in from a leaking coil.', truco: 'Nothing hurts it. The Z cannon pushes it. The antinucleus goes for it.',
-    datoJuega: false, dato: 'Antimatter traps keep a vacuum so good that one gas atom per cubic centimetre is a lot. Any atom left is a bomb for the antimatter.', fid: 'Simplificada', fidTxt: 'A real leak lets in billions of atoms. Here it is one at a time so you can see each annihilation.', cuadro: 'chispa_m0', aviso: '' },
+    datoJuega: false, dato: 'Antimatter traps keep a vacuum so good that one gas atom per cubic centimetre is a lot. Any atom left is a bomb for the antimatter.', fid: 'Simplified', fidTxt: 'A real leak lets in billions of atoms. Here it is one at a time so you can see each annihilation.', cuadro: 'chispa_m0', aviso: '' },
   { sala: [['What it is here', 0, 'A grey puff with a single electron. It leaks in through a coil during the antihelium fight and drifts. The antinucleus goes for it.']], rompe: [['What hurts it', 0, 'Nothing. It shows IMMUNE. The Z cannon pushes it.']], rigor: [['What the game simplifies', 0, 'One atom at a time.']] },
   { espin: '1/2', decae: 'Nothing. It is stable', tam: 'About 0.1 nanometres', vida: 'Stable', observa: null });
-J3BOT.jefeAntihelio = {
-  no(m) { return m.e9 !== 'vive'; }, arma() { return 0; },
-  mueve(m, J, vivos, huye, huyeRecta) { if (m.e9 !== 'vive') return [0, 0]; let mx = 0, my = 0;
-    huye(m.x, m.y, m.st === 'flota' ? 6.5 : 5, 5, Math.hypot(J.x - m.x, J.y - m.y) < 3.2);
-    if (m.st === 'apunta' || m.st === 'embiste') { huyeRecta(m.x, m.y, m.bx, m.by, 3.6, 10, true); if (m.pegaPared) huye(m.bx, m.by, AH.R + 1.4, 7, true); }
-    for (const o of vivos) if (o.t === 'ahGas') { const d = Math.hypot(o.x - m.x, o.y - m.y); if (d < 9) huye(o.x, o.y, AH.R + 2, 6, d < 4); }
-    const e = ahE(J.x, J.y); if (e > 0.6) { mx -= J.x / ahT().rx * 1.5; my -= J.y / ahT().ry * 1.5; }
-    return [mx, my]; } };
-J3BOT.ahGas = { no() { return true; } };
-j3Bot('jefeAntihelio'); j3Bot('ahGas');

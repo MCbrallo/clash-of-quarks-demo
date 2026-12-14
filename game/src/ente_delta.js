@@ -402,7 +402,7 @@ function deltaNace(sq, c) {
   if (dlEpicoVale()) { dlEpico(sq, c); return; }
   const T = dlTrioNuevo(); dlTrioSq(sq, azar() * 6.2832, T, null, c);
 }
-if (typeof NACE9 !== 'undefined') NACE9.delta = deltaNace;      /* El hueco del nivel 2 (niveles.js, NIV_HUECOS) sale ya como delta */
+if (typeof NACE9 !== 'undefined') NACE9.delta = deltaNace;
 
 // ---------- el trío ----------
 // Lo lleva el primer trozo vivo de cada trío, una vez por paso. Pauli al primer roce, luego el color, luego la unión
@@ -482,8 +482,6 @@ if (typeof M9 !== 'undefined') M9.deltaq = {
   },
   mata(m, fuerza) { dlTrozoMuere(m, fuerza); return true; },
   W(m) { return false; }, noW: 'it decays by the strong force. The W only hits it',
-  botArma(m, d, alG) { return d < alG + 1.2 ? 1 : 0; },
-  botMueve(m, J, huye) { if (m.desv) return [0, 0]; huye(m.x, m.y, m.est === 'ataca' && !m.hecho ? 2.3 : 1.5, m.est === 'ataca' ? 4 : 1.5, m.est === 'ataca' && m.q > 0.3); return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, T = m.trio, P = DL15.trozo.golpe; let st = 'q', i = 0;
     if (m.est === 'ataca') { st = 'a'; i = m.q < P.pega * 0.55 ? 0 : m.q < P.pega ? 1 : m.q < P.pega + 0.12 ? 2 : 3; }
@@ -568,8 +566,6 @@ if (typeof M9 !== 'undefined') M9.delta = {
     SON.muerte && SON.muerte(true, m.x, m.y); G.parada = Math.max(G.parada, 0.066); tiembla(2.6); texto(m.x, m.y + 5, 'measured before it blew', AMAR);
     dlDecae(m, 'mata'); return true; },
   W(m) { return false; }, noW: 'it decays by the strong force. The W only hits it',
-  botArma(m, d, alG) { return 1; },
-  botMueve(m, J, huye) { const left = (m.tFin || 0) - G.t; huye(m.x, m.y, DL15.gran.R + 1.2, 6, left < 0.8); return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, left = (m.tFin || t + 1) - t, k = clamp((t - (m.tUne || t)) / DL15.gran.vida, 0, 1), g0 = S(pies(m.x, m.y)), Rp = DL15.gran.R * M.PXM, late = 0.65 + 0.35 * Math.sin(t * 18);
     // el aro. Se llena desde dentro con los tres colores. Cuando toca el borde, estalla
@@ -627,8 +623,3 @@ if (typeof FICHAS !== 'undefined' && !FICHAS.delta) FICHAS.delta = { n: 'Triplet
     ataca: ['Alone they punch weakly. Together they become a delta that blows up in a ring.', 'Leave the ring, or break the big golem with the Gluon before it fills.'],
     mata: ['Kill one of the three before they meet and the other two fade.', 'The Gluon does double. Light hits them too.'],
     meta: 'Your turn. Measure two deltas.' } };
-// Para probar. window.__delta() saca un trío cerca de ti. window.__deltaEpico() saca el momento épico
-if (typeof window !== 'undefined') {
-  window.__delta = () => { const J = G.J, c = { x: clamp(J.x + 6, -20, 20), y: J.y }, e0 = G.estres; G.estres = true; const T = dlTrioNuevo(); dlTrioSq((t, an, a0) => engendra(t, clamp(c.x + Math.cos(a0) * 5.5, -25, 25), clamp(c.y + Math.sin(a0) * 5.5, -12, 12), c, an), azar() * 6.2832, T, null); G.estres = e0; return T; };
-  window.__deltaEpico = () => { dlS().epiNiv = -1; const e0 = G.estres; G.estres = true; dlEpico((t, an, a0) => engendra(t, clamp(G.J.x + Math.cos(a0) * 5.5, -25, 25), clamp(G.J.y + Math.sin(a0) * 5.5, -12, 12), { x: G.J.x, y: G.J.y + 3 }, an), { x: G.J.x, y: G.J.y }); G.estres = e0; };
-}

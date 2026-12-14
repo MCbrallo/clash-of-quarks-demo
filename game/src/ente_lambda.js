@@ -7,7 +7,7 @@
 // Los dos se curvan al revés, como dos cargas opuestas en el imán de una cámara de burbujas. Al final de cada brazo queda el monstruo vivo.
 // Una de cada tres veces no hay V. Neutrón y π⁰, que no dejan traza. Así se veían las V que salían de la nada en las cámaras de niebla.
 // Este archivo tiene tres partes. El dibujo (lbCuerpo en tres ejes, que usan la ficha y el horneado de los cuadros), la ficha ente2 y el monstruo de la sala.
-// El tipo lambda de TIPOS es tipo m9 desde aquí (m9Tipo). bots.sh no carga los ente_* y allí la lambda no sale.
+// El tipo lambda de TIPOS es tipo m9 desde aquí (m9Tipo).
 'use strict';
 
 // ===================== colores y cifras =====================
@@ -23,7 +23,6 @@ const LB_DECAY = [
 ];
 const lbCl = (v, a, b) => Math.max(a, Math.min(b, v));
 const lbSuave = (u) => { u = lbCl(u, 0, 1); return u * u * (3 - 2 * u); };
-const lbMix = (a, b, k) => [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k, a[2] + (b[2] - a[2]) * k];
 const lbH = (a, b) => { const v = Math.sin(a * 12.9898 + (b || 0) * 78.233) * 43758.5453; return v - Math.floor(v); };
 const lbF3 = (hex) => { const n = parseInt(hex.slice(1), 16); return [(n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255]; };
 
@@ -321,12 +320,12 @@ if (typeof m9Tipo === 'function') m9Tipo('lambda', { hp: LBS.hp, r: 0.9, vel: LB
 // La variante vieja choca con el tipo nuevo. Fuera, sin tocar juego.js. La clave KL la hace NACE9.KL
 if (typeof VARIANTES !== 'undefined' && VARIANTES.lambda) delete VARIANTES.lambda;
 // Se ve decaer para analizarla, como el pión y el kaón. OBSERVA vive en interfaz.js, que va después
-setTimeout(() => { try { if (typeof OBSERVA !== 'undefined' && !OBSERVA.lambda) OBSERVA.lambda = ['decaidos', 'Míralo decaer en la sala']; } catch (e) { } }, 0);
+setTimeout(() => { try { if (typeof OBSERVA !== 'undefined' && !OBSERVA.lambda) OBSERVA.lambda = ['decaidos', 'Watch it decay in the hall']; } catch (e) { } }, 0);
 const lbFr = (f) => (typeof M !== 'undefined' && M.frames && M.frames[f]) ? f : 'lb15_v90_q0';
 const lbS = () => { if (!G.lb15 || G.lb15.g !== G) G.lb15 = { g: G, tV: -9, foto: null, hecha: false, nivel: G.niv }; if (G.lb15.nivel !== G.niv) { G.lb15.nivel = G.niv; G.lb15.hecha = false; } return G.lb15; };
 const lbUn = (x, y) => { const l = Math.hypot(x, y) || 1; return [x / l, y / l]; };
 const lbDentro = (x, y, mg) => Math.abs(x) < LIM.x - mg && y > LIM.y0 + mg && y < LIM.y1 - mg;
-const lbPractica = () => { try { const UI = window.__coq && window.__coq.ui; return !!(UI && UI.practica); } catch (e) { return false; } };
+const lbPractica = () => { try { const UI = window.COQ && window.COQ.ui; return !!(UI && UI.practica); } catch (e) { return false; } };
 // Un arco de circunferencia en el suelo. Una carga en el campo de la cámara de burbujas. k es la curvatura con signo (positiva gira a la izquierda)
 function lbArco(O, f0, k, L, paso) { const out = []; for (let s = 0; s <= L + 1e-6; s += paso || 0.35) { const f = f0 + k * s; out.push(Math.abs(k) < 1e-6 ? [O[0] + Math.cos(f0) * s, O[1] + Math.sin(f0) * s] : [O[0] + (Math.sin(f) - Math.sin(f0)) / k, O[1] - (Math.cos(f) - Math.cos(f0)) / k]); } return out; }
 // La V entera. b es la bisectriz, sp el lado del protón. El protón se curva a la derecha y el pión negativo a la izquierda (cargas opuestas, mismo imán)
@@ -459,8 +458,6 @@ if (typeof M9 !== 'undefined') M9.lambda = {
   mata(m) { m.visto = G.t; return false; },
   W(m) { return !m.muerto; },
   transforma(m) { texto(m.x, m.y + 1.8, 'the W turns its strange quark. Its V comes now', VIOL); lbRompe(m, 'w'); return true; },
-  botArma() { return 1; },
-  botMueve(m, J, huye, huyeRecta) { const V = m.V; if (V && m.modo === 'avisa' && !V.neutro) for (const B of V.brazos) { const P = B.pts; for (let i = 3; i < P.length; i += 3) huyeRecta(P[i - 3][0], P[i - 3][1], P[i][0], P[i][1], B.r + 1.2, 6, true); } return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, g = S(pies(m.x, m.y)), z = m.z || 0, al = lbAlfa(m);
     const E = lbEstado(m), C = lbC(m, E[0], E[1], lbMira(m));      /* las ocho direcciones. El golpe lo pone m9Spr con su tinte */

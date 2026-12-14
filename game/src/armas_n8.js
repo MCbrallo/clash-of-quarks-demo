@@ -67,7 +67,7 @@ const dice89 = (x, y, txt, col) => texto(x, y, txt, col);
 const RADIO89 = {};
 function radio89(id) {
   const A = a89(); if (A.uso[id]) return; A.uso[id] = 1; const R = RADIO89[id]; if (!R) return;
-  try { const C = typeof window !== 'undefined' && window.__coq; if (!C || !C.ui) return; const UI = C.ui, GU = C.guarda(); if (UI.tutorial || UI.practica) return;
+  try { const C = typeof window !== 'undefined' && window.COQ; if (!C || !C.ui) return; const UI = C.ui, GU = C.guarda(); if (UI.tutorial || UI.practica) return;
     const k = 'r89_' + id; if (GU.conocidos[k]) return; GU.conocidos[k] = true;
     if (!R[1] || !String(R[1]).trim()) return; const r = { txt: R[1], t0: UI.t, dur: 6, quien: R[0] };
     if (UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur)) { UI.radioCola = (UI.radioCola || []).concat([r]).slice(-2); return; }

@@ -333,12 +333,10 @@ const gtU = (m) => gtCl(m.hp / (m.hpMax || GT.hp), 0, 1);
 const gtS = () => { if (!G.gt15 || G.gt15.g !== G) G.gt15 = { g: G, golpes: [], fin: [], dicho: {}, senal: [0, 0, 0], tTxt: {}, nuevos: [] }; return G.gt15; };
 function gtTexto(k, cada, x, y, txt, col) { const S = gtS(); if (G.t - (S.tTxt[k] || -99) < cada) return; S.tTxt[k] = G.t; texto(x, y, txt, col); }
 // La radio, una vez cada frase y solo si está libre, para que no llegue tarde a otro momento
-function gtRadioLibre() { const UI = typeof window !== 'undefined' && window.__coq && window.__coq.ui; if (!UI) return true; return !(UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur) || UI.radioCola && UI.radioCola.length); }
+function gtRadioLibre() { const UI = typeof window !== 'undefined' && window.COQ && window.COQ.ui; if (!UI) return true; return !(UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur) || UI.radioCola && UI.radioCola.length); }
 function gtRadio(k, txt, quien, dur, forzar) { const S = gtS(); if (S.dicho[k] || typeof m9Radio !== 'function') return false; if (!forzar && !gtRadioLibre()) return false; S.dicho[k] = 1; m9Radio(txt, quien, dur); return true; }
 function gtSenal(i, txt) { const S = gtS(); if (S.senal[i]) return; S.senal[i] = 1; const m = gtVive(); if (m) texto(m.x, m.y + 6.4, 'Sign ' + (i + 1) + ' of 3. ' + txt, AMAR); SON.hito && SON.hito(); }
 const gtVive = () => G.mon.find(q => !q.muerto && q.t === 'gota') || null;
-// El radio en el mundo, que crece al fluir y al expandirse
-const gtRadioM = (m) => GT.r * (m.flujo ? 1 + 0.15 * (m.flujo.k || 0) : 1);
 
 // ---------- el apagado de chorros ----------
 // Lo que pierde un tiro que cruza la gota por la recta (x0, y0) + s (ux, uy). b es la distancia de la recta al centro.
@@ -532,13 +530,6 @@ if (typeof M9 !== 'undefined') M9.gota = {
   W() { return false; },
   noW: 'Too slow. The weak force needs far longer than it lives',
   transforma() { return false; },
-  botArma(m, d, alG) { return d < alG + GT.r ? 1 : 0; },
-  botMueve(m, J, huye, huyeRecta) {
-    if (m.fase === 'entra') { huye(m.P.x, m.P.y, GT.entra.R + 2, 8, G.t - m.t0g > GT.entra.choque - 0.6); return [0, 0]; }
-    huye(m.x, m.y, GT.r + 2.6, 3, false);
-    if (m.ola) m.ola.angs.forEach((a, i) => { const ux = Math.cos(a), uy = Math.sin(a), bx = m.x + ux * GT.r, by = m.y + uy * GT.r; huyeRecta(bx, by, bx + ux * m.ola.L[i], by + uy * m.ola.L[i], GT.ola.ancho + 1.4, 7, m.ola.fase !== 'aviso' || G.t - m.ola.t0 > m.ola.dur * 0.4); });
-    if (m.flujo && m.flujo.fase === 'crece') huye(m.x, m.y, GT.flujo.R + 2, 9, true);
-    return [0, 0]; },
   dibuja(m, S, pon) { gtDibuja(m, S, pon); },
   finD(f, S, pon) { gtDibujaMundo(f, S, pon); },
 };
@@ -692,6 +683,3 @@ eliteRegistra('gota', { nivel: 3, olas: (typeof NIVS !== 'undefined' && NIVS[3] 
 });
 // La rareza del diseño. Una gota pequeña que hierve y se enfría en hadrones sin pelear. La puede llamar el plomo del nivel 2 con typeof
 function gotaAdelanto(x, y) { if (typeof G === 'undefined' || !G) return; const S = gtS(); gtMundo(); S.fin.push({ k: 'congela', t0: G.t, x, y }); texto(x, y + 4, 'A drop of plasma. A taste of Night 3', [1, 0.7, 0.4]); }
-// Para probar. window.__gota() la lanza ya, window.__gotaFlujo() salta a media vida
-if (typeof window !== 'undefined') { window.__gota = () => typeof window.__elite === 'function' && window.__elite('gota');
-  window.__gotaFlujo = () => { const m = gtVive(); if (m) { m.hp = m.hpMax * 0.5; m.hpFin = m.hp; } }; }

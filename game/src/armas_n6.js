@@ -89,7 +89,7 @@ const RADIO67 = {};
 const OIDO67 = {};
 function habla67(id) {
   if (OIDO67[id]) return; OIDO67[id] = 1; const R = RADIO67[id]; if (!R || typeof window === 'undefined' || !window.radioJuego) return;
-  let g = null; try { g = window.__coq && __coq.guarda && __coq.guarda(); } catch (e) { } if (g) { g.oido67 = g.oido67 || {}; if (g.oido67[id]) return; g.oido67[id] = 1; }
+  let g = null; try { g = window.COQ && COQ.guarda && COQ.guarda(); } catch (e) { } if (g) { g.oido67 = g.oido67 || {}; if (g.oido67[id]) return; g.oido67[id] = 1; }
   setTimeout(() => { try { window.radioJuego(R[0], 6.5, R[1]); } catch (e) { } }, 350);
 }
 

@@ -140,8 +140,6 @@ function nuRumbo(m) {
   return dirElige(m, { hacia: G.J, peso: m.sale ? 0 : 0.3 });
 }
 
-// ===================== en la sala =====================
-const NU15_FR = (s, i, n, viejo) => { const k = 'nu15_' + s + (i === null ? '' : i); return (typeof M !== 'undefined' && M.frames && M.frames[k]) ? k : viejo; };
 function nuIni(m) { if (m.nuIni) return; m.nuIni = true; const s = m.sabor === 'mu' ? 'mu' : m.sabor === 'tau' ? 'tau' : 'e'; m.nuNace = s === 'e' ? 0 : s === 'mu' ? 1 : 2; if (m.nuF0 === undefined) m.nuF0 = NU15.F0[s]; m.nuL = m.nuL || 0; m.nuR = []; m.nuPx = m.x; m.nuPy = m.y; }
 const nuOculto = (m) => !!(m.haz && (G.t < (G.nuHaz ? G.nuHaz.t0 + NU15.HAZ.aviso : 0) || Math.abs(m.nuHx) > LIM.x - 0.05));
 // Fotón y Gluon lo atraviesan. Se nota por la onda del color de la fuerza que lo cruza (danaMonstruo marca m.tNo y no hace nada más)

@@ -55,7 +55,7 @@ function pcentro(cy, px, fu) { const m = pmide(px, fu); return Math.round(cy - (
 // Letra de píxel con contorno duro. Jersey es una fuente de píxel y a múltiplos de 10 cae en la misma rejilla que las cajas.
 // El contorno es un trazo con esquinas en inglete, que no redondea, y se mide como un solo texto.
 function ptx(s, x, y, tam, col, al, o) {
-  o = o || {}; s = trK(s); const ctx = UI_CTX, px = tamMin(tam), fu = o.fu || 'Jersey';      /* pasa por la puerta de los idiomas */ ctx.font = px + 'px ' + fu + ', sans-serif'; ctx.textAlign = al || 'left';
+  o = o || {}; s = String(s); const ctx = UI_CTX, px = tamMin(tam), fu = o.fu || 'Jersey'; ctx.font = px + 'px ' + fu + ', sans-serif'; ctx.textAlign = al || 'left';
   if (o.filo !== false) { ctx.lineJoin = 'miter'; ctx.miterLimit = 2; ctx.strokeStyle = o.filo || P_TINTA; ctx.lineWidth = o.grueso || Math.max(2, Math.round(px / 7)); ctx.strokeText(s, x, y); }
   ctx.fillStyle = col || K.hielo; ctx.fillText(s, x, y); return ctx.measureText(s).width;
 }
@@ -101,7 +101,7 @@ function umenuArena(xr, y, cx) { const s = typeof demoActiva !== 'function' || d
 // Rótulo de cada pantalla en píxeles. Las mismas tres capas del logo, tinta, color oscuro y color claro, pero con esquinas en inglete y sin inclinar,
 // que la letra de píxel inclinada deja de ser de píxel. Ocupa lo mismo de alto que el de Goldman y algo menos de ancho.
 function prot(s, x, y, tam, al, c1, c2, c3) {
-  s = trK(s); const ctx = UI_CTX, px = Math.round(tam * 1.3), w = pancho(s, px), ox = al === 'center' ? -w / 2 : al === 'right' ? -w : 0, yy = Math.round(y + tam * 0.5 - (pmide(px, 'Jersey').arriba + pmide(px, 'Jersey').abajo) / 2), xx = Math.round(x + ox);
+  s = String(s); const ctx = UI_CTX, px = Math.round(tam * 1.3), w = pancho(s, px), ox = al === 'center' ? -w / 2 : al === 'right' ? -w : 0, yy = Math.round(y + tam * 0.5 - (pmide(px, 'Jersey').arriba + pmide(px, 'Jersey').abajo) / 2), xx = Math.round(x + ox);
   ctx.save(); ctx.font = px + 'px Jersey, sans-serif'; ctx.textAlign = 'left'; ctx.lineJoin = 'miter'; ctx.miterLimit = 2;
   const g = PXU; ctx.strokeStyle = K.borde; ctx.lineWidth = g * 3; ctx.strokeText(s, xx + PXU, yy + PXU); ctx.strokeText(s, xx, yy);
   ctx.strokeStyle = c1; ctx.lineWidth = g * 2; ctx.strokeText(s, xx, yy); ctx.strokeStyle = c2; ctx.lineWidth = g; ctx.strokeText(s, xx, yy);

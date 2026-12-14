@@ -88,10 +88,6 @@ const REGLA_MARCAS = {
   masa: [[1e-6, 'eV'], [1e-3, 'keV'], [1, 'MeV'], [1e3, 'GeV'], [1e5, '100 GeV']].map(([v, s]) => [reglaMasa(v), s]),
   vida: [[1e-24, 'ys'], [1e-21, 'zs'], [1e-18, 'as'], [1e-15, 'fs'], [1e-12, 'ps'], [1e-9, 'ns'], [1e-6, 'µs'], [1e-3, 'ms'], [1, 's'], [3.156e7, 'yr'], [3.156e16, 'Gyr']].map(([v, s]) => [reglaVida(v), s]).concat([[1, 'stable']]),
 };
-// Cifra corta para la regla. 0.511 MeV, 105.7 MeV, 125 GeV, 2.2 µs, stable
-function kitMasaTxt(mev) { if (!(mev > 0)) return '?'; const u = [[1e3, 'GeV'], [1, 'MeV'], [1e-3, 'keV'], [1e-6, 'eV']].find(([k]) => mev >= k) || [1e-6, 'eV']; const v = mev / u[0]; return (v >= 100 ? Math.round(v) : v >= 10 ? v.toFixed(1) : +v.toPrecision(3)) + ' ' + u[1]; }
-function kitVidaTxt(s) { if (s === Infinity) return 'stable'; if (!(s > 0)) return '?'; if (s >= 3.156e7) { const y = s / 3.156e7; return (y >= 1e9 ? +(y / 1e9).toPrecision(2) + ' Gyr' : y >= 1e6 ? +(y / 1e6).toPrecision(2) + ' Myr' : +y.toPrecision(2) + ' yr'); }
-  const u = [[1, 's'], [1e-3, 'ms'], [1e-6, 'µs'], [1e-9, 'ns'], [1e-12, 'ps'], [1e-15, 'fs'], [1e-18, 'as'], [1e-21, 'zs'], [1e-24, 'ys'], [1e-27, 'ys']].find(([k]) => s >= k); const v = s / u[0]; return (v >= 100 ? Math.round(v) : +v.toPrecision(2)) + ' ' + u[1]; }      // de 100 arriba, la cifra entera
 
 // ===================== los productos de la desintegración =====================
 // s es lo que se pinta, n el nombre en inglés, q la carga y tipo cómo se ve (traza, foton, nu, hadron, nucleo, chorro, boson).
@@ -158,7 +154,7 @@ function enteValida(id, F) {
   const qq = kitCargaQuarks(F.quarks); if (F.quarks && F.quarks.length && qq !== null && typeof F.carga === 'number' && Math.abs(qq - F.carga) > 0.01) out.push('los quarks suman carga ' + qq + ' y la ficha dice ' + F.carga);
   return out;
 }
-// Lista de los ente2 que salen en el bestiario. Los ocultos, como ente_zejemplo, no salen
+// Lista de los ente2 que salen en el bestiario. Los ocultos no salen
 function enteLista() { return Object.keys(ENTES2).filter(k => !ENTES2[k].oculto); }
 
 // ===================== los 28 de hoy (KIT28) =====================
@@ -265,8 +261,6 @@ function enteDatos(id) {
 // La clave del cuaderno donde cuenta un tipo que no tiene ficha propia.
 // Un ente2 oculto con cuenta: 'pion' hace que su monstruo (antipion, el π⁻) sume en la ficha del pión. Lo usan π⁻, K⁻ y K̄⁰
 function enteCuenta(k) { for (const id in ENTES2) { const F = ENTES2[id]; if (F.cuenta && F.monstruo === k) return F.cuenta; } return null; }
-// Todos los ids que el kit sabe pintar: los ente2 visibles y los 28 que no tienen aún su ente2
-function enteTodos() { const v = enteLista(); return v.concat(Object.keys(KIT28).filter(k => !v.includes(k) && !Object.values(ENTES2).some(F => F.monstruo === k))); }
 
 // ===================== en la sala =====================
 // El borde por carga para el pintor de sprites (pinta.js, uBorde). [r, g, b, modo]. modo 1 brillo del borde, 2 contorno doble
@@ -287,7 +281,7 @@ const KIT_CHAPA = { visto: null, t0: {} };
 function kitChapaSala(m, S) {
   if (!m || m.est === 'nace' || m.muerto || typeof G === 'undefined' || !G || G.tutorial) return; const k = (m.anti ? 'anti' : '') + m.t;
   if (KIT_CHAPA.g !== G) { KIT_CHAPA.g = G; KIT_CHAPA.t0 = {}; KIT_CHAPA.visto = {}; }
-  if (KIT_CHAPA.visto[k] === undefined) { let nuevo = false; try { const C = window.__coq && window.__coq.guarda().cuaderno; nuevo = !!C && (!!(C.nuevos && C.nuevos[k]) || (C.vistos[k] || 0) <= (G.vistos && G.vistos[k] || 0)); } catch (e) { } KIT_CHAPA.visto[k] = !nuevo; }      /* nueva para el cuaderno: todo lo visto es de esta partida */
+  if (KIT_CHAPA.visto[k] === undefined) { let nuevo = false; try { const C = window.COQ && window.COQ.guarda().cuaderno; nuevo = !!C && (!!(C.nuevos && C.nuevos[k]) || (C.vistos[k] || 0) <= (G.vistos && G.vistos[k] || 0)); } catch (e) { } KIT_CHAPA.visto[k] = !nuevo; }      /* nueva para el cuaderno: todo lo visto es de esta partida */
   if (KIT_CHAPA.visto[k]) return; if (KIT_CHAPA.t0[k] === undefined) KIT_CHAPA.t0[k] = G.t; const u = (G.t - KIT_CHAPA.t0[k]) / 4; if (u > 1) return;
   const F = enteDe(m.t, m.anti); if (!F || !F.simbolo) return; const T = TIPOS[m.t] || {}, p = S(pies(m.x, m.y, (m.z || 0) + (T.alto || 30) / M.PXM + 0.5));
   TXT_MUNDO.push({ s: F.simbolo, x: p[0], y: p[1] - 22, al: u < 0.85 ? 1 : (1 - u) / 0.15, col: kitCargaCol(F).luz, tam: 16, placa: true }); }

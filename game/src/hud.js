@@ -100,14 +100,14 @@ function hficha(ui) {
   const lista = J.ulti >= 1, pul = lista && Math.floor(t * 4) % 2;
   hicono('rayo', 55, 27, 1, lista ? (pul ? '#ffffff' : '#ffd23a') : H_C.ener);
   hbarra(63, 24, 69, 6, J.ulti, 4, lista && pul ? H_BEL : H_BE);
-  if (lista) ptx('LISTA', 171, pcentro(27, 16, 'Jersey'), 16, pul ? '#ffd23a' : '#ffffff', 'right');
+  if (lista) ptx('READY', 171, pcentro(27, 16, 'Jersey'), 16, pul ? '#ffd23a' : '#ffffff', 'right');
   HUD_POS.energia = [111, 28, 40, 124, 8];      /* El rectángulo del tutorial ya no corta por abajo la cifra de la vida */
   // esquiva
   const u = J.dashCd > 0 ? 1 - J.dashCd / (0.85 * J.m.dash) : 1;
   hicono('esquiva', 55, 37, 1, u >= 1 ? '#7cecff' : '#3a6a88');
   hbarra(63, 36, 40, 3, u, 1, H_BD);
   HUD_POS.esquiva = HUD_POS.esquiva || [77, 37, 22, 56, 8];
-  if (G.jefe && !G.reintento && !(typeof m9Practica === 'function' && m9Practica())) { hicono('cruz', 110, 37, 1, H_C.amb); ptx('1 rescate', 117, pcentro(37, 16, 'Jersey'), 16, H_C.amb, 'left'); }
+  if (G.jefe && !G.reintento && !(typeof m9Practica === 'function' && m9Practica())) { hicono('cruz', 110, 37, 1, H_C.amb); ptx('1 rescue', 117, pcentro(37, 16, 'Jersey'), 16, H_C.amb, 'left'); }
   // piezas que llevas, por fuerza
   const cuenta = [0, 0, 0, 0]; for (const q of ullevadas()) if (q.mej.fam < 4 && !q.mej.inst) cuenta[q.mej.fam]++;
   for (let f = 0; f < 4; f++) { const ix = 6 + f * 32, n = cuenta[f], c = n ? U_FAM[f] : '#4a5070'; hplaca(ix, 48, 28, 16, n ? c : '#2a3260', { c: 2, relleno: n ? 'rgba(10,14,40,0.88)' : 'rgba(6,9,28,0.7)' }); hicono(H_FZ_ICO[f], ix + (n ? 10 : 14), 56, 1, c); if (n) ptx(String(n), ix + 24, pcentro(56, 16, 'Jersey'), 16, H_C.crema, 'right'); }
@@ -119,7 +119,7 @@ function hficha(ui) {
 function holeada(ui) {
   const av = clamp(G.niv ? nivAvance() : G.c9 ? (CURVA9.jefe(G.oleada) ? 0 : G.tOleada / CURVA9.dura(G.oleada)) : Math.max((G.sigmaMax - (G.sigOla || 0)) / SIGMA_OLEADA, G.tOleada / OLEADA_MAX), 0, 1), w = G.niv ? 204 : 156, x = Math.round(VW / 2 - w / 2), y = 6, ctx = UI_CTX;      /* la oleada avanza con la señal. La barra se llena con cada tercio de sigma, o con el reloj si la sala se atasca */
   hplaca(x, y, w, 28, '#3a5ad8', { c: 4 });
-  ptx(G.niv ? 'LV ' + G.niv + '  WAVE ' + Math.min(G.oleada, NIV_OLAS) + '/' + NIV_OLAS : 'OLEADA ' + G.oleada, x + 8, pcentro(y + 11, 20, 'Jersey'), 20, K.hielo, 'left'); ptx(Math.round(av * 100) + ' %', x + w - 8, pcentro(y + 11, 20, 'Jersey'), 20, K.amarillo, 'right');
+  ptx(G.niv ? 'LV ' + G.niv + '  WAVE ' + Math.min(G.oleada, NIV_OLAS) + '/' + NIV_OLAS : 'WAVE ' + G.oleada, x + 8, pcentro(y + 11, 20, 'Jersey'), 20, K.hielo, 'left'); ptx(Math.round(av * 100) + ' %', x + w - 8, pcentro(y + 11, 20, 'Jersey'), 20, K.amarillo, 'right');
   hbarra(x + 8, y + 21, w - 16, 3, av, 3, { l: K.amarillo, luz: '#fff2a0', s: '#c08a10', v: '#1c2246' });
   HUD_POS.oleada = [VW / 2, y + 14, w / 2 + 4, w, 28];
 }
@@ -142,7 +142,7 @@ function udetector(x, y, ui) {
   ptx('3', hx + 57, ey + 4, 16, s3 ? '#9ff6ff' : H_C.gris, 'center'); ptx('5', hx + 95, ey + 4, 16, s5 ? '#9ff6ff' : H_C.gris, 'center');
   ctx.fillStyle = H_C.crema; ctx.fillRect(hx + 57, ey - 2, 1, 8); ctx.fillRect(hx + 95, ey - 2, 1, 8);
   // la sigma
-  ptx(G.sigma.toFixed(1).replace('.', ','), x + w - 6, pcentro(y + 14, 30, 'Jersey'), 30, s3 ? '#9ff6ff' : H_C.crema, 'right');
+  ptx(G.sigma.toFixed(1), x + w - 6, pcentro(y + 14, 30, 'Jersey'), 30, s3 ? '#9ff6ff' : H_C.crema, 'right');
   ptx('sigma', x + w - 6, pcentro(y + 31, 16, 'Jersey'), 16, H_C.gris, 'right');
   hicono('suceso', hx + 4, y + 43, 1, '#8a96c8'); ptx(String(G.eventos), hx + 11, pcentro(y + 43, 16, 'Jersey'), 16, H_C.gris, 'left');      // los sucesos que lleva la noche, con su chispa
   HUD_POS.sigma = [x + w / 2, y + h / 2, w / 2 + 2, w, h];      /* el panel entero. El tutorial lo rodea con un rectángulo que no se sale por la esquina */
@@ -157,7 +157,7 @@ function ujefe(ui) {
   if (typeof m9Barra === 'function' && m9Barra(ui)) return;      
   const ctx = UI_CTX, B = G.jefe, m = B.m, t = G.t, w = 270, x = Math.round(VW / 2 - w / 2), y = 6, ed = t - B.t0, pl = m.je === 'plasma', ab = m.je === 'abierto', col = pl ? '#ff8a2a' : '#ffd940';
   hplaca(x, y, w, 36, col, { c: 5, relleno: 'rgba(24,14,10,0.88)' });
-  ptx(pl ? 'Plasma de quarks y gluones' : 'Núcleo de ' + ELEMENTOS[m.elem], x + 8, pcentro(y + 11, 20, 'Jersey'), 20, K.crema, 'left');
+  ptx(pl ? 'Quark gluon plasma' : ELEMENTO_N[m.elem] + ' nucleus', x + 8, pcentro(y + 11, 20, 'Jersey'), 20, K.crema, 'left');
   ptx(pl ? Math.ceil(clamp(m.temp, 0, 1) * T_PLASMA) + ' s' : 'Z ' + (82 - m.elem), x + w - 8, pcentro(y + 11, 20, 'Jersey'), 20, pl ? '#9ff6ff' : H_C.amb, 'right');
   const u = pl ? clamp(m.hp / (B.hpPlasma || 1), 0, 1) : clamp(m.hp / B.hpMax, 0, 1), bc = ab && Math.floor(t * 8) % 2 ? { l: '#ffffff', luz: '#ffffff', s: '#ffd940', v: '#2a1a10' } : { l: col, luz: '#fff2b0', s: pl ? '#a04010' : '#a07a10', v: '#2a1a10' };
   hbarra(x + 8, y + 21, w - 16, 5, u, 1, bc);
@@ -167,7 +167,7 @@ function ujefe(ui) {
   if (ed < 2.6) {      // el aviso de entrada, una franja de lado a lado
     const al = ed < 0.3 ? ed / 0.3 : ed > 2.1 ? Math.max(0, 1 - (ed - 2.1) / 0.5) : 1; ctx.save(); ctx.globalAlpha = al; ctx.fillStyle = 'rgba(8,8,18,0.8)'; ctx.fillRect(0, 100, VW, 64);
     for (let i = 0; i < VW; i += 16) { ctx.fillStyle = Math.floor(i / 16 + t * 6) % 2 ? '#ffd940' : '#1a1408'; ctx.fillRect(i, 100, 16, 3); ctx.fillRect(i, 161, 16, 3); }      // cinta de peligro en píxeles
-    ptx('NÚCLEO DE PLOMO', VW / 2, 108, 40, '#ffd940', 'center', { filo: '#3a1a04', grueso: 4 }); ptx('208 protones y neutrones. Carga más 82', VW / 2, 142, 16, K.crema, 'center'); ctx.restore();
+    ptx('LEAD NUCLEUS', VW / 2, 108, 40, '#ffd940', 'center', { filo: '#3a1a04', grueso: 4 }); ptx('208 protons and neutrons. Charge plus 82', VW / 2, 142, 16, K.crema, 'center'); ctx.restore();
   }
 }
 
@@ -182,7 +182,7 @@ function ubarraAccion(ui) {
     hplaca(x, y, cw, h, lista ? '#e0fbff' : '#3a4270', { c: 4, relleno: lista ? 'rgba(20,30,80,0.92)' : 'rgba(8,10,30,0.88)' });
     if (T) { hobj(J.tec, x + cw / 2, y + 17, 26, lista ? 1 : 0.45); if (!lista) { ctx.fillStyle = 'rgba(6,9,28,0.55)'; const hh = Math.round((h - 4) * (1 - u)); ctx.fillRect(x + 2, y + 2, cw - 4, hh); ctx.fillStyle = '#9ff6ff'; ctx.fillRect(x + 2, y + 2 + hh, cw - 4, 1); } }
     else hicono('candado', x + cw / 2, y + 17, 2, '#4a5070');
-    ptx(T ? T.c : 'Técnica', x + cw / 2, pcentro(y + h - 9, 16, 'Jersey'), 16, T ? (lista ? '#ffffff' : H_C.gris) : '#5a6290', 'center');
+    ptx(T ? T.c : 'Skill', x + cw / 2, pcentro(y + h - 9, 16, 'Jersey'), 16, T ? (lista ? '#ffffff' : H_C.gris) : '#5a6290', 'center');
     htecla(x - 4, y - 5, 'Q', lista); HUD_POS.tecnica = [x + cw / 2 - 2.5, y + h / 2 - 3, cw / 2 + 4, cw + 5, h + 6]; }      /* la pieza lleva dentro su tecla, que asoma arriba a la izquierda */
   // las tres armas
   FUERZAS.forEach((F, i) => {
@@ -202,7 +202,7 @@ function ubarraAccion(ui) {
     hplaca(x, y, cw, h, lista ? (pul ? '#ffd23a' : '#ffffff') : '#3a4270', { c: 4, relleno: 'rgba(8,10,30,0.88)' });
     const hh = Math.round((h - 4) * clamp(J.ulti, 0, 1)); ctx.fillStyle = lista ? (pul ? 'rgba(255,210,58,0.35)' : 'rgba(56,214,255,0.35)') : 'rgba(56,214,255,0.22)'; ctx.fillRect(x + 2, y + h - 2 - hh, cw - 4, hh); if (hh && !lista) { ctx.fillStyle = H_C.ener; ctx.fillRect(x + 2, y + h - 2 - hh, cw - 4, 1); }
     if (!(typeof ultiIconoHud === 'function' && ultiIconoHud(UI_CTX, x + cw / 2, y + 16, 26, lista))) hicono('rayo', x + cw / 2, y + 16, 2, lista ? (pul ? '#ffd23a' : '#ffffff') : '#5a8ab0');      /* El dibujo y el nombre de la ulti que llevas */
-    ptx(typeof ultiCorto === 'function' ? ultiCorto() : 'Descarga', x + cw / 2, pcentro(y + h - 9, 16, 'Jersey'), 16, lista ? '#ffffff' : H_C.gris, 'center');
+    ptx(typeof ultiCorto === 'function' ? ultiCorto() : 'Discharge', x + cw / 2, pcentro(y + h - 9, 16, 'Jersey'), 16, lista ? '#ffffff' : H_C.gris, 'center');
     htecla(x - 4, y - 5, 'F', lista); HUD_POS.descarga = [x + cw / 2 - 2.5, y + h / 2 - 3, cw / 2 + 4, cw + 5, h + 6]; }
 }
 
@@ -224,7 +224,7 @@ function umandos(ui, D) {
     const q = pies(J.x, J.y, 0.9), x0 = q[0] - CX, y0 = q[1] - CY, l = Math.hypot(pt.x, pt.y) || 1; ctx.fillStyle = css(FUERZAS[J.fuerza].col, 0.85); for (let d = 14; d < 70; d += 8) ctx.fillRect(Math.round(x0 + pt.x / l * d) - 1, Math.round(y0 + pt.y / l * d) - 1, 3, 3); }      // apuntado a mano. Una línea corta de puntos desde el físico
   else if (ui.objetivo) { const m = G.mon.find(q => q.id === ui.objetivo && !q.muerto); if (m) { const p = pies(m.x, m.y, 0.5), x = Math.round(p[0] - CX), y = Math.round(p[1] - CY - TIPOS[m.t].alto * 0.5), r = Math.round(TIPOS[m.t].r * 12 + 10); ctx.fillStyle = css(FUERZAS[J.fuerza].col, 0.95);
     for (const [sx, sy] of [[-1, -1], [1, -1], [-1, 1], [1, 1]]) { ctx.fillRect(x + sx * r - (sx > 0 ? 1 : 0), y + sy * r - (sy > 0 ? 6 : 0), 2, 7); ctx.fillRect(x + sx * r - (sx > 0 ? 6 : 0), y + sy * r - (sy > 0 ? 1 : 0), 7, 2); } } }      // el blanco que ha elegido el apuntado
-  if (!pt && G.t < 60 && !G.modulos.some(m => !m.off && !m.cogido)) ptx('arrastra aquí para apuntar', D.fz[2].x - D.fz[2].r - 90, VH - 24, 16, 'rgba(243,234,214,0.75)', 'center');      // el palo derecho se enseña
+  if (!pt && G.t < 60 && !G.modulos.some(m => !m.off && !m.cogido)) ptx('drag here to aim', D.fz[2].x - D.fz[2].r - 90, VH - 24, 16, 'rgba(243,234,214,0.75)', 'center');      // el palo derecho se enseña
   // la peana del conjunto
   const cx = D.esq.x, cy = D.esq.y;
   pllena(hsector(cx, cy, 0, D.fz[0].r1 + 6 * k, Math.PI * 0.45, Math.PI * 1.1, P), 'rgba(3,5,16,0.34)');
@@ -252,7 +252,7 @@ function umandos(ui, D) {
     if (!(clave === '@ulti' ? typeof ultiIconoHud === 'function' && ultiIconoHud(UI_CTX, b.x, b.y - 6, Math.round(24 * k), listo) : clave && hobj(clave, b.x, b.y - 6, Math.round(22 * k), listo ? 1 : 0.5))) hicono(ico, b.x, b.y - 6, 2, listo ? (on ? '#ffd23a' : col) : '#5a7ab0');
     ptx(txt, b.x, pcentro(b.y + 12, 16, 'Jersey'), 16, listo ? '#ffffff' : H_C.gris, 'center'); };
   if (J.tec) { const T = TECNICAS[J.tec], l = J.tecCd <= 0; sat(D.tec, J.tec, 'candado', T.c, l, 1 - J.tecCd / (T.cd * J.m.tecCd), K.hielo, false); HUD_POS.tecnica = [D.tec.x, D.tec.y, D.tec.r + 4]; }
-  sat(D.ulti, '@ulti', 'rayo', typeof ultiCorto === 'function' ? ultiCorto(true) : 'Haz', J.ulti >= 1, J.ulti, K.naranja, true); HUD_POS.descarga = [D.ulti.x, D.ulti.y, D.ulti.r + 4];
+  sat(D.ulti, '@ulti', 'rayo', typeof ultiCorto === 'function' ? ultiCorto(true) : 'Beam', J.ulti >= 1, J.ulti, K.naranja, true); HUD_POS.descarga = [D.ulti.x, D.ulti.y, D.ulti.r + 4];
   if (ui.mando && performance.now() - ui.mando.t < 140) { const b = ui.mando.b, u = (performance.now() - ui.mando.t) / 140, r = Math.round(b.r + 6 * u + 2); pllena(hsector(b.x, b.y, r, r + 2, -Math.PI, Math.PI, P), 'rgba(255,255,255,' + (0.9 * (1 - u)).toFixed(2) + ')'); }      // respuesta al toque
 }
 
@@ -263,7 +263,7 @@ function upiezas(ui, tc) { if (G.eleccion) return;
   let cerca = null, dc = 1e9; for (const mo of vivas) { const d = Math.hypot(J.x - mo.x, J.y - mo.y); if (d < dc) { dc = d; cerca = mo; } }
   const D = disposicion(true), izq = tc ? 116 : 20, der = tc ? D.fz[2].x - D.fz[2].r - 8 : VW - 20, cw = Math.min(170, Math.floor((der - izq) / 3) - 6), ch = 58, tot = vivas.length * (cw + 6) - 6, x0 = Math.round(izq + (der - izq - tot) / 2), y0 = VH - (tc ? 66 : 112);      /* en táctil las tarjetas caben entre el palo y los mandos */
   const resta = clamp((vivas[0].hasta - t) / 18, 0, 1);
-  ptx('Elige una pieza', x0, pcentro(y0 - 10, 16, 'Jersey'), 16, H_C.amb, 'left'); hbarra(x0 + 92, y0 - 11, 60, 2, resta, 1, { l: H_C.amb, luz: H_C.amb, s: H_C.amb, v: '#3a2d1c' });
+  ptx('Pick a part', x0, pcentro(y0 - 10, 16, 'Jersey'), 16, H_C.amb, 'left'); hbarra(x0 + 92, y0 - 11, 60, 2, resta, 1, { l: H_C.amb, luz: H_C.amb, s: H_C.amb, v: '#3a2d1c' });
   vivas.forEach((mo, i) => {
     const x = x0 + i * (cw + 6), sel = mo === cerca && dc < 7, c = U_FAM[mo.mej.fam], p = pies(mo.x, mo.y);
     hplaca(x, y0, cw, ch, sel ? H_C.amb : c, { c: 4, relleno: sel ? 'rgba(40,30,70,0.95)' : 'rgba(10,12,34,0.92)' });      /* sin raya de color */
@@ -278,8 +278,8 @@ function upiezas(ui, tc) { if (G.eleccion) return;
 // ===================== la tira de lo nuevo =====================
 // Arriba durante 3 s. No para el juego ni oscurece. Un signo de admiración de píxel sale sobre el bicho nuevo.
 function utira(ui) {
-  const r = ui.tira; if (!r || ui.t - r.t0 > 3) return; const ctx = UI_CTX, ed = ui.t - r.t0, al = clamp(Math.min(ed / 0.15, (3 - ed) / 0.3), 0, 1), w = Math.min(380, VW - 330), ls = klineas(r.l, w - 24, 13, 'ChakraB').slice(0, 3),      /* A 16:9 la caja media 260 y con dos lineas la frase se quedaba a medias */ h = 30 + ls.length * 16, x = Math.round(VW / 2 - w / 2), y = (G.jefe || G.higgs) ? 84 : 70;      /* por debajo de la pausa y de la caja de la oleada */
-  ctx.save(); ctx.globalAlpha = al; kcaja(x, y, w, h, { col: 'azul', sombra: false }); { const s0 = r.de + '. ' + r.t.toUpperCase(), s1 = tr(s0); ketiqueta(s1 === s0 && r.de === 'NUEVO' ? trHecho('NEW. ' + r.t.toUpperCase()) : s1, x + 12, y - 10, 'azul'); }      /* nombres nuevos sin lote salían como NUEVO. X */ ls.forEach((l, i) => ktx(l, x + 12, y + 13 + i * 16, 13, '#ffffff', 'left', 'ChakraB'));
+  const r = ui.tira; if (!r || ui.t - r.t0 > 3) return; const ctx = UI_CTX, ed = ui.t - r.t0, al = clamp(Math.min(ed / 0.15, (3 - ed) / 0.3), 0, 1), w = Math.min(380, VW - 330), ls = kcabe(klineas(r.l, w - 24, 13, 'ChakraB'), 3, w - 24),      /* A 16:9 la caja media 260 y con dos lineas la frase se quedaba a medias */ h = 30 + ls.length * 16, x = Math.round(VW / 2 - w / 2), y = (G.jefe || G.higgs) ? 84 : 70;      /* por debajo de la pausa y de la caja de la oleada */
+  ctx.save(); ctx.globalAlpha = al; kcaja(x, y, w, h, { col: 'azul', sombra: false }); ketiqueta(r.de + '. ' + r.t.toUpperCase(), x + 12, y - 10, 'azul'); ls.forEach((l, i) => ktx(l, x + 12, y + 13 + i * 16, 13, '#ffffff', 'left', 'ChakraB'));
   if (r.pide) ptx(r.pide, x + w - 12, pcentro(y + h - 11, 20, 'Jersey'), 20, K.amarillo, 'right');
   if (r.m) { const m = G.mon.find(q => q.id === r.m && !q.muerto); if (m) { const p = pies(m.x, m.y, 1); const sx = Math.round(p[0] - CX), sy = Math.round(p[1] - CY - TIPOS[m.t].alto - 16 + Math.round(Math.sin(ui.t * 6)) * 2); const syc = clamp(sy, 52, VH - 84), sy2 = (sx > x - 12 && sx < x + w + 12 && syc > y - 26 && syc < y + h + 6) ? y + h + 10 : syc; hicono('exclama', clamp(sx, 14, VW - 14), sy2, 3, K.amarillo, '#ffffff'); } }      /* no pisa el texto de la tira */
   ctx.restore();

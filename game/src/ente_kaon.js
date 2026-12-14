@@ -4,7 +4,7 @@
 // Corre hacia ti, una chispa marca un punto del suelo, al llegar quiebra en ángulo y de ahí sale un muon de verdad (el de ente_muon.js)
 // que sigue la carrera por un carril avisado. La flecha del neutrino se va sin verse. Así se veía en las cámaras de burbujas.
 // Este archivo tiene tres partes. El dibujo (kcPinta, que usan la ficha y el horneado de los cuadros del atlas), la ficha ente2 y el monstruo de la sala.
-// El tipo kaon de TIPOS pasa a ser tipo m9 desde aquí (m9Tipo), así bots.sh, que no carga los ente_*, sigue con el de antes.
+// El tipo kaon de TIPOS pasa a ser tipo m9 desde aquí (m9Tipo).
 'use strict';
 
 // ===================== colores y cifras =====================
@@ -496,7 +496,7 @@ function kcQuiebra(m, por) {
 function kcEstrellaPrueba(dt) {
   const St = kcS(), J = G.J, t = G.t; if (St.hecha || St.estrella) return;
   if (!G.niv || G.niv < 3 || (G.oleada || 0) < 2 || t < 30 || (G.calma > 0) || !epicoLibre('estrella')) return;      /* árbitro común */
-  try { const UI = window.__coq && window.__coq.ui; if (UI && UI.practica) return; } catch (err) { }
+  try { const UI = window.COQ && window.COQ.ui; if (UI && UI.practica) return; } catch (err) { }
   if (G.mon.filter(q => !q.muerto).length > 10 || !kcDentro(J.x, J.y, 6.5) || azar() > dt * 0.06) return;
   const C = [J.x, J.y], R = KCS.R, rho = R / Math.cos(Math.PI / 6), b0 = azar() * 6.2832, tk = t + 1.7, planes = [];
   for (let i = 0; i < 3; i++) { const b = b0 + i * 2.0944, r = [Math.cos(b), Math.sin(b)], V = [C[0] + r[0] * rho, C[1] + r[1] * rho], d = kcRot(r, Math.PI / 3), e = kcRot(r, 2 * Math.PI / 3);
@@ -550,8 +550,6 @@ if (typeof M9 !== 'undefined') M9.kaon = {
     return true; },
   W(m) { return !m.muerto; },
   transforma(m) { texto(m.x, m.y + 1.8, 'the W makes it kink now', VIOL); kcQuiebra(m, 'w'); return true; },
-  botArma() { return 1; },
-  botMueve(m, J, huye, huyeRecta) { const Q = m.Q; if (Q && (m.modo === 'avisa' || m.modo === 'quiebro')) { huyeRecta(Q.P[0], Q.P[1], Q.P[0] + Q.e[0] * 14, Q.P[1] + Q.e[1] * 14, 1.9, 6, true); huyeRecta(m.x, m.y, Q.P[0], Q.P[1], 1.3, 3); } return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, g = S(pies(m.x, m.y)), z = m.z || 0;
     const corre = m.modo === 'corre' || m.modo === 'quiebro', E = kcEstado(m), C = kcC(m, E[0], E[1], kcMira(m));      /* las ocho direcciones. El golpe lo pone m9Spr con su tinte */

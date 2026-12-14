@@ -253,7 +253,7 @@ function positronPaso(m, dt) {
   if (!m.po16tr) m.po16tr = []; if (t - (m.po16trT || -9) > 0.07) { m.po16trT = t; m.po16tr.push([m.x, m.y, t]); while (m.po16tr.length && t - m.po16tr[0][2] > PO16S.rastro) m.po16tr.shift(); }
   if (m.est === 'ataca') { m.q += dt / (m.durA || T.dur); po16Ataque(m, ux, uy); if (m.q >= 1) { m.est = 'vive'; m.q = 0; m.cd = ent(T.cd[0], T.cd[1]) * (G.niv === 1 ? PO16S.cdN1 : 1); m.z = 0; }      /* en el nivel 1 dispara menos, que es la noche de aprender */ m.x = clamp(m.x, -LIM.x, LIM.x); m.y = clamp(m.y, LIM.y0, LIM.y1); return true; }
   // te toca a ti, que también eres materia. Se aniquila en tu cuerpo y los dos fotones salen de ti
-  if (d < T.r + 0.55) { m.muerto = true; m.po16fin = 'toque'; const a = azar() * 6.283; po16Fotones(m.x, m.y, a, { dano: 0, deMon: m }); danaJugador(PO16S.toque, m.x, m.y, PO16S.blanco, 'aniquilación'); SON.gamma && SON.gamma(m.x, m.y); return true; }
+  if (d < T.r + 0.55) { m.muerto = true; m.po16fin = 'toque'; const a = azar() * 6.283; po16Fotones(m.x, m.y, a, { dano: 0, deMon: m }); danaJugador(PO16S.toque, m.x, m.y, PO16S.blanco, 'annihilation'); SON.gamma && SON.gamma(m.x, m.y); return true; }
   const fase = ((t / PO16.fr + m.id * 0.37) % 1), hop = Math.max(0, Math.sin(fase * Math.PI)), lat = po16Sentido(m);
   const s = d < 6 ? -1 : d > 10 ? 1 : 0; let vx = (ux * s - uy * lat * 0.85) * T.vel * hop, vy = (uy * s + ux * lat * 0.85) * T.vel * hop;
   // Coulomb. Los positrones se repelen y los electrones lo atraen. Al más cercano, si queda a menos de 1,9 m, se engancha
@@ -339,7 +339,7 @@ function po16Epico(dt) {
   const W = po16S(), C = PO16S.ep, J = G.J, t = G.t;
   if (!W.ep) {
     if (W.epHecho || !(G.niv >= C.nivel) || (G.oleada || 0) < C.ola || G.oleada >= (typeof NIV_OLAS !== 'undefined' ? NIV_OLAS : 10) || G.tutorial || G.calma > 0) return;
-    try { const UI = window.__coq && window.__coq.ui; if (UI && UI.practica) return; } catch (err) { }
+    try { const UI = window.COQ && window.COQ.ui; if (UI && UI.practica) return; } catch (err) { }
     if (G.mon.filter(m => !m.muerto).length > C.vivos || azar() > dt / C.cada || typeof epicoLibre !== 'function' || !epicoLibre('pet')) return;
     po16EpicoSale(); return; }
   const E = W.ep, ed = t - E.t0;
@@ -371,8 +371,6 @@ function po16EpicoSale() {
   texto(V.x, V.y + 2.4, 'pair burst. Three pairs from one photon', PO16S.fot); try { SON.gamma(V.x, V.y); SON.aviso && SON.aviso(V.x, V.y); } catch (err) { }
   if (typeof m9Radio === 'function') m9Radio('One photon, two sparks, and one of them is anti. When they meet, get off the line.', 'souto', 4.5);
 }
-// Para las pruebas. Lo lanza ya en la partida en curso, si hay sitio
-function po16EpicoPrueba() { const W = po16S(); W.epHecho = false; W.ep = null; po16EpicoSale(); return !!W.ep; }
 
 // ----- lo que se pinta -----
 // Hacia dónde mira. Salta de lado y te mira, como el electrón (peso 2). Al avisar te mira. Enganchado mira a su electrón
@@ -459,5 +457,5 @@ function positronDibujaMundo(S, pon, dtR) {
     for (const q of E.q) { if (!q.pts || q.pts.length < 2) continue; const col = q.m && q.m.anti ? Lz : [0.35, 0.9, 1], al = Math.max(0, 1 - Math.max(0, ed - E.q.length * 0) / 6);
       for (let i = 1; i < q.pts.length; i++) { const g = P2(q.pts[i][0], q.pts[i][1], 0.05); if (i % 2) { PIN.mancha(g[0], g[1], 5, 4, col, 0.75 * al, 1.4); PIN.mancha(g[0], g[1], 2, 2, BLANCO, 0.6 * al, 1.2); } } } }
 }
-// El par del nivel 3 desde su hueco de niveles.js (NIV_HUECOS.par_e). Un electrón y un positrón espalda con espalda desde el choque
+// El par del nivel 3 desde su hueco de niveles.js. Un electrón y un positrón espalda con espalda desde el choque
 if (typeof NACE9 !== 'undefined') NACE9.par_e = function (sq, c) { const a = azar() * 6.283; sq('chispa', false, a); sq('chispa', true, a + Math.PI); G.pares++; };

@@ -1,103 +1,26 @@
-import sys
-import os
-# Junta código, capas, atlas y fuente en un solo HTML que se abre con doble clic y sin red.
-import base64, json, os
-R = os.path.dirname(os.path.abspath(__file__)) + '/'
-b64 = lambda p: base64.b64encode(open(p, 'rb').read()).decode()
-# Las texturas van en WebP sin pérdida cuando pesa menos que el PNG. Mismo píxel, menos que bajar.
-import io
+# Construye el juego a partir de juego/src, juego/assets y juego/plantilla.html.
+#
+#   python juego/construye.py          deja juego/jugable.html, un solo archivo que se abre con doble clic y sin red
+#   python juego/construye.py --web    deja web_vercel/ lista para subir a Vercel, con cada recurso en su archivo
+#
+# Necesita Python 3 con Pillow, numpy, fonttools y brotli (pip install pillow numpy fonttools brotli)
+# y Node para minificar con esbuild (se usa esbuild si está en el PATH y si no npx lo baja).
+# Funciona igual en Windows, macOS y Linux.
+
+import base64, hashlib, io, json, os, re, shutil, subprocess, sys
+import numpy as np
 from PIL import Image
-# La capa de abajo, el tubo azul, pierde el 65 por ciento del color y comprime sus valores para no comerse a los personajes. El dibujo no cambia.
-def apaga(png):
-    import numpy as np
-    im = np.asarray(Image.open(io.BytesIO(png)).convert('RGB')).astype(np.float32) / 255; lum = (im * [0.299, 0.587, 0.114]).sum(-1, keepdims=True)
-    out = np.clip((0.06 + (lum + (im - lum) * 0.35) * 0.62) * np.array([0.92, 0.97, 1.08]), 0, 1); b = io.BytesIO(); Image.fromarray((out * 255 + 0.5).astype(np.uint8)).save(b, 'PNG'); return b.getvalue()
-def normal5(png):      # las normales a 5 bits por canal. La luz no cambia a la vista y el atlas de normales pesa la mitad
-    import numpy as np
-    a = np.asarray(Image.open(io.BytesIO(png)).convert('RGBA')).copy(); a[..., :3] = (a[..., :3] >> 3 << 3) + 4; a[a[..., 3] == 0] = 0
-    b = io.BytesIO(); Image.fromarray(a).save(b, 'PNG'); return b.getvalue()
-POST = {'bajo': apaga, 'atlas_n': normal5}
-def textura(k, png=None):
-    t, b = textura_bin(k, png); return 'data:' + t + ';base64,' + base64.b64encode(b).decode()
-def textura_bin(k, png=None):      # el tipo y los bytes, WebP sin pérdida si pesa menos que el PNG
-    import base64, hashlib, os, re
-    png = png if png is not None else open(R + 'assets/' + k + '.png', 'rb').read(); post = POST.get(k) or (normal5 if re.fullmatch(r'atlas_p\d+_n', k) else None); png = post(png) if post else png; cache = R + 'assets/.webp/' + hashlib.md5(png).hexdigest() + '.webp'
-    if os.path.exists(cache): w = open(cache, 'rb').read()
-    else:
-        b = io.BytesIO(); Image.open(io.BytesIO(png)).save(b, 'WEBP', lossless=True, quality=100, method=6, exact=True); w = b.getvalue(); os.makedirs(R + 'assets/.webp', exist_ok=True); open(cache, 'wb').write(w)
-    return ('image/webp', w) if len(w) < len(png) else ('image/png', png)
-# Con --publica, que es lo que usa juego/publica.sh, las fuentes van en WOFF. Sin la opción todo sale como antes.
-PUBLICA = '--publica' in sys.argv[1:]
-assets = {k: textura(k) for k in ('bajo', 'lab', 'mascaras', 'cristal') + ('gira', 'piezas') + (('retratos',) if os.path.exists(R + 'assets/retratos.png') else ())}
-def atlas_paginas():
-    # El atlas va en páginas de 2048 por 4096 como mucho (lo hace el proceso de arte, fuera de este repositorio). La 0 es atlas y atlas_n, la k es atlas_p<k> y atlas_p<k>_n.
-    # Se comprueba que ninguna página pase de 4096 por lado.
-    meta = open(R + 'assets/meta.json', encoding='utf-8').read(); M = json.loads(meta); P = M.get('paginas') or [M['atlas']]
-    crudo = {('atlas' if q == 0 else 'atlas_p%d' % q) + s: open(R + 'assets/' + ('atlas' if q == 0 else 'atlas_p%d' % q) + s + '.png', 'rb').read() for q in range(len(P)) for s in ('', '_n')}
-    for q, d in enumerate(P):
-        k = 'atlas' if q == 0 else 'atlas_p%d' % q
-        for s in ('', '_n'):
-            w, h = Image.open(io.BytesIO(crudo[k + s])).size
-            if (w, h) != tuple(d): sys.exit('construye: %s mide %dx%d y meta.json dice %dx%d' % (k + s, w, h, d[0], d[1]))
-        if max(d) > 4096: sys.exit('construye: la página %d del atlas mide %dx%d y pasa de 4096' % (q, d[0], d[1]))
-    for k, f in M['frames'].items():
-        q = f.get('p', 0)
-        if not (0 <= q < len(P) and f['x'] + f['w'] <= P[q][0] and f['y'] + f['h'] <= P[q][1]): sys.exit('construye: el cuadro %s se sale de su página' % k)
-    if not APARTE: return meta, {k: textura(k, v) for k, v in crudo.items()}
-    # Con --atlas-aparte cada página va en su propio archivo junto al HTML y ASSETS lleva su nombre. principal.js lo lee con fetch.
-    # Es para publicar el juego en varios archivos de hasta 16 MiB cada uno. Solo funciona servido por http, no abierto desde la carpeta.
-    fuera = {}
-    for k, v in crudo.items():
-        t, b = textura_bin(k, v); n = k + ('.webp' if t == 'image/webp' else '.png'); open(os.path.join(os.path.dirname(os.path.abspath(SALIDA)), n), 'wb').write(b); fuera[k] = n
-    return meta, fuera
-APARTE = '--atlas-aparte' in sys.argv[1:]
-_args = [a for a in sys.argv[1:] if not a.startswith('--')]
-SALIDA = _args[0] if _args and _args[0].endswith('.html') else R + 'jugable.html'      # se puede construir en otro archivo sin pisar el de siempre
-if APARTE and os.path.abspath(SALIDA) == os.path.abspath(R + 'jugable.html'): sys.exit('construye: --atlas-aparte necesita una salida .html propia')
-META_TXT, _pag = atlas_paginas(); assets.update(_pag)
-def fuente(n):
-    # La fuente en WOFF, que es el mismo TTF con sus tablas comprimidas. Ninguna tabla se recalcula.
-    if not PUBLICA: return b64(R + 'assets/' + n)
-    crudo = open(R + 'assets/' + n, 'rb').read(); cache = R + 'assets/.webp/f_' + hashlib.md5(crudo).hexdigest() + '.woff'
-    if not os.path.exists(cache):
-        from fontTools.ttLib import TTFont
-        t = TTFont(io.BytesIO(crudo), recalcBBoxes=False, recalcTimestamp=False); t.flavor = 'woff'; t.save(cache + '.tmp'); os.replace(cache + '.tmp', cache)
-    return b64(cache)
-import re, hashlib
-videos = {}
-for k in ('prologo', 'menu'):      # la película del principio y el fondo del menú
-    import os
-    if os.path.exists(R + 'assets/' + k + '.webm'): videos[k] = 'data:video/webm;base64,' + b64(R + 'assets/' + k + '.webm')
-# Si existe assets/peli8.webm, es la película nueva y entra con la clave prologo en lugar de la vieja, que no caben las dos.
-if os.path.exists(R + 'assets/peli8.webm'): videos['prologo'] = 'data:video/webm;base64,' + b64(R + 'assets/peli8.webm')
-# El guion de la película, si existe src/guion8.js.
-# Sin ninguno de los dos, escena.js usa su guion de prueba con los fondos provisionales de assets/escenas/prueba_*.webp.
-import re, hashlib
-GUION8 = R + 'src/guion8.js'
-guion8 = open(GUION8, encoding='utf-8').read() if os.path.exists(GUION8) else ''
-def webp8(ruta, pieza):
-    # los fondos y piezas de Blender llegan en PNG. Se pasan a WebP con pérdida y alfa, y se guardan en caché por su contenido
-    crudo = open(ruta, 'rb').read(); cache = R + 'assets/.webp/e8_' + hashlib.md5(crudo).hexdigest() + '.webp'
-    if not os.path.exists(cache):
-        b = io.BytesIO(); im = Image.open(io.BytesIO(crudo)); im = im.convert('RGBA' if pieza or im.mode in ('RGBA', 'LA', 'P') else 'RGB')
-        im.save(b, 'WEBP', quality=82, alpha_quality=90, method=6); os.makedirs(R + 'assets/.webp', exist_ok=True); open(cache, 'wb').write(b.getvalue())
-    return 'data:image/webp;base64,' + b64(cache)
-if guion8:
-    # los fondos (f_*) y las piezas de assets/escena/, en PNG o WebP. Cada uno entra como esc_<nombre del fichero>
-    for _f in sorted(os.listdir(R + 'assets/escena')) if os.path.isdir(R + 'assets/escena') else []:
-        _n, _e = os.path.splitext(_f)
-        if _e.lower() in ('.png', '.webp'): assets['esc_' + _n] = webp8(R + 'assets/escena/' + _f, not _n.startswith('f_'))
-    # dónde empieza y acaba cada plano de vídeo dentro del webm, lo deja la fotografía
-    if os.path.exists(R + 'assets/prologo_mapa.json'): guion8 += '\nconst MAPA8 = ' + json.dumps(json.load(open(R + 'assets/prologo_mapa.json', encoding='utf-8'))) + ';\n'
-    # los letreros de dentro de la imagen, que el motor pinta encima en cada idioma
-    if os.path.exists(R + 'assets/escena/rotulos.json'): guion8 += '\nconst ROTULOS8 = ' + json.dumps(json.load(open(R + 'assets/escena/rotulos.json', encoding='utf-8')), ensure_ascii=False) + ';\n'
-else:
-    for _f in sorted(set(re.findall(r"fondo\s*:\s*['\"]([\w.-]+)['\"]", open(R + 'src/escena.js', encoding='utf-8').read()))):
-        if os.path.exists(R + 'assets/escenas/' + _f + '.webp'): assets['esc_' + _f] = 'data:image/webp;base64,' + b64(R + 'assets/escenas/' + _f + '.webp')
-assets['logo'] = 'data:image/svg+xml;base64,' + b64(R + 'assets/wordmark.svg'); assets['simbolo'] = 'data:image/svg+xml;base64,' + b64(R + 'assets/symbol.svg')
-# Orden de carga. Los scripts comparten el ámbito global, así que el orden importa.
+
+RAIZ = os.path.dirname(os.path.abspath(__file__))
+SRC = os.path.join(RAIZ, 'src')
+ASSETS = os.path.join(RAIZ, 'assets')
+CACHE = os.path.join(ASSETS, '.cache')
+WEB = os.path.join(os.path.dirname(RAIZ), 'web_vercel')
+SITIO = 'https://clashofquarks.com'
+
+# Orden de carga. Todos los archivos comparten el ámbito global, así que cada uno solo puede usar al cargar lo que ya ha cargado antes.
 ORDEN = (
-    'pinta.js', 'juego.js', 'datos.js', 'idiomas.js', 'bestiario.js', 'dibuja.js',
+    'pinta.js', 'juego.js', 'datos.js', 'bestiario.js', 'dibuja.js',
     'armas9.js', 'armas_area.js', 'armas_melee.js', 'armas_n6.js', 'armas_n7.js', 'armas_n8.js',
     'armas_n9.js', 'armas_demo.js', 'armas_foton.js', 'armas_golpe.js', 'armas_obj_gluon.js', 'armas_objazar.js',
     'armas_objdebil.js', 'armas_mano.js', 'tecnica_comun.js', 'tecnica_absorbente.js', 'tecnica_avalancha.js', 'tecnica_bragg.js',
@@ -107,17 +30,225 @@ ORDEN = (
     'jefe_gemelo.js', 'jefe_higgs.js', 'jefe_kilonova.js', 'jefe_omega.js', 'jefe_plomo.js', 'jefe_top.js',
     'jefe_uranio.js', 'jefe_z.js', 'ulti_ob15.js', 'ulti_agujero.js', 'ulti_burbujas.js', 'ulti_cincosigma.js',
     'ulti_inflacion.js', 'ulti_kit.js', 'ulti_magnetar.js', 'ulti_ondag.js', 'ulti_plomo.js', 'ulti_quench.js',
-    'ulti_supernova.js', 'carrera.js', 'niveles.js', 'kit.js', 'pixel.js', 'escena.js',
-    'ente_elite.js', 'ente_fichas.js', 'ente_kit.js', 'ente_qa.js', 'ente_vistas.js', 'ente_vitrina.js',
+    'ulti_supernova.js', 'carrera.js', 'niveles.js', 'kit.js', 'pixel.js',
+    'ente_elite.js', 'ente_fichas.js', 'ente_kit.js', 'ente_vistas.js', 'ente_vitrina.js',
     'ente_chispa.js', 'ente_chorro.js', 'ente_delta.js', 'ente_gota.js', 'ente_k0.js', 'ente_kaon.js',
     'ente_lambda.js', 'ente_mensajero.js', 'ente_muon.js', 'ente_neutrino.js', 'ente_neutron.js', 'ente_omega.js',
     'ente_pi0.js', 'ente_pion.js', 'ente_plomo.js', 'ente_positron.js', 'ente_proton.js', 'ente_rho.js',
-    'ente_tau.js', 'ente_z.js', 'ente_ejemplo.js', 'ente_rend.js', 'ente_cajas.js', 'ente_menu.js',
-    'ente_textos.js', 'interfaz.js', 'hud.js', 'tuto.js', 'practica.js', 'principal.js',
+    'ente_tau.js', 'ente_z.js', 'ente_rend.js', 'ente_cajas.js',
+    'interfaz.js', 'hud.js', 'tuto.js', 'practica.js', 'principal.js',
 )
-codigo = '\n'.join(open(R + 'src/' + f, encoding='utf-8').read() for f in ORDEN)
-codigo = codigo + '\n' + guion8      # el guion de la película, con su MAPA8 si lo hay. Va al final para no quitar el modo estricto del principio y solo se lee en marcha
-h = open(R + 'plantilla.html', encoding='utf-8').read()
-if PUBLICA: h = h.replace('url(data:font/ttf;base64,', 'url(data:font/woff;base64,').replace("format('truetype')", "format('woff')")
-h = h.replace('/*FUENTE*/', fuente('PixelifySans.ttf')).replace('/*FUENTE2*/', fuente('Jersey10.ttf')).replace('/*FUENTE3*/', fuente('Goldman.ttf')).replace('/*FUENTE4*/', fuente('Chakra.ttf')).replace('/*FUENTE5*/', fuente('ChakraB.ttf')).replace('/*GIRA*/', open(R + 'assets/gira.json').read()).replace('/*META*/', META_TXT).replace('/*ASSETS*/', json.dumps(assets)).replace('/*VIDEOS*/', json.dumps(videos)).replace('/*CODIGO*/', codigo)
-open(SALIDA, 'w', encoding='utf-8').write(h); print(os.path.basename(SALIDA), round(len(h) / 1e6, 2), 'MB')
+
+# Las texturas. Las páginas del atlas que no son la primera se cargan después del menú (principal.js), así el juego arranca antes.
+TEXTURAS = ('bajo', 'lab', 'mascaras', 'cristal', 'gira', 'piezas', 'retratos')
+FUENTES = (('Pixelify', 'PixelifySans.ttf'), ('Jersey', 'Jersey10.ttf'), ('Goldman', 'Goldman.ttf'), ('Chakra', 'Chakra.ttf'), ('ChakraB', 'ChakraB.ttf'))
+
+
+def falla(msg):
+    sys.exit('construye: ' + msg)
+
+
+def lee(ruta, modo='r'):
+    with open(ruta, modo, **({} if 'b' in modo else {'encoding': 'utf-8'})) as f:
+        return f.read()
+
+
+def en_cache(clave, ext, hacer):
+    """Guarda en assets/.cache lo que tarda en hacerse, por el contenido de lo que entra."""
+    os.makedirs(CACHE, exist_ok=True)
+    ruta = os.path.join(CACHE, hashlib.md5(clave).hexdigest() + ext)
+    if not os.path.exists(ruta):
+        datos = hacer()
+        with open(ruta + '.tmp', 'wb') as f:
+            f.write(datos)
+        os.replace(ruta + '.tmp', ruta)
+    return lee(ruta, 'rb')
+
+
+# ---------- texturas ----------
+
+def apaga(png):
+    """La capa de abajo, el tubo azul, pierde el 65 % del color y comprime sus valores para no comerse a los personajes."""
+    im = np.asarray(Image.open(io.BytesIO(png)).convert('RGB')).astype(np.float32) / 255
+    lum = (im * [0.299, 0.587, 0.114]).sum(-1, keepdims=True)
+    out = np.clip((0.06 + (lum + (im - lum) * 0.35) * 0.62) * np.array([0.92, 0.97, 1.08]), 0, 1)
+    b = io.BytesIO(); Image.fromarray((out * 255 + 0.5).astype(np.uint8)).save(b, 'PNG'); return b.getvalue()
+
+
+def normal5(png):
+    """Las normales a 5 bits por canal. La luz se ve igual y el atlas de normales pesa la mitad."""
+    a = np.asarray(Image.open(io.BytesIO(png)).convert('RGBA')).copy()
+    a[..., :3] = (a[..., :3] >> 3 << 3) + 4; a[a[..., 3] == 0] = 0
+    b = io.BytesIO(); Image.fromarray(a).save(b, 'PNG'); return b.getvalue()
+
+
+def textura(nombre, png=None):
+    """Devuelve (tipo, bytes). WebP sin pérdida si pesa menos que el PNG. Mismos píxeles."""
+    png = png if png is not None else lee(os.path.join(ASSETS, nombre + '.png'), 'rb')
+    if nombre == 'bajo': png = apaga(png)
+    if re.fullmatch(r'atlas(_p\d+)?_n', nombre): png = normal5(png)
+
+    def webp():
+        b = io.BytesIO(); Image.open(io.BytesIO(png)).save(b, 'WEBP', lossless=True, quality=100, method=6, exact=True); return b.getvalue()
+    w = en_cache(png, '.webp', webp)
+    return ('image/webp', w) if len(w) < len(png) else ('image/png', png)
+
+
+# Lo que va en la primera página del atlas, la que espera la pantalla de carga: el personaje y lo que sale en el menú.
+# Todo lo demás llega mientras estás en el menú.
+PRIMERA = ('fisico', 'nucleo', 'grieta', 'llama', 'bengala', 'modulo', 'bloque', 'chispa', 'antichispa')
+ANCHO, ALTO_MAX = 2048, 4096
+
+
+def atlas():
+    """Lee el atlas del proceso de arte y lo reparte de nuevo en páginas para la carga.
+    Cada cuadro se copia entero, en color y en normales, al mismo sitio de las dos. Devuelve el meta nuevo y {nombre: png}."""
+    M = json.loads(lee(os.path.join(ASSETS, 'meta.json')))
+    P = M.get('paginas') or [M['atlas']]
+    origen = []
+    for q, (w, h) in enumerate(P):
+        base = 'atlas' if q == 0 else 'atlas_p%d' % q
+        par = [Image.open(os.path.join(ASSETS, base + s + '.png')).convert('RGBA') for s in ('', '_n')]
+        if any(im.size != (w, h) for im in par): falla('%s no mide lo que dice meta.json' % base)
+        origen.append(par)
+    for k, f in M['frames'].items():
+        q = f.get('p', 0)
+        if not (0 <= q < len(P) and f['x'] + f['w'] <= P[q][0] and f['y'] + f['h'] <= P[q][1]): falla('el cuadro %s se sale de su página' % k)
+        if f['w'] > ANCHO: falla('el cuadro %s es más ancho que una página' % k)
+    primero = lambda k: re.split(r'[_\d]', k)[0] in PRIMERA
+    grupos = [[k for k in M['frames'] if primero(k)], [k for k in M['frames'] if not primero(k)]]
+    paginas, sitio = [], {}
+    for grupo in grupos:      # por estantes, de más alto a más bajo. Un píxel de hueco entre cuadros, como el original
+        grupo.sort(key=lambda k: (-M['frames'][k]['h'], k)); x = y = alto = 0; paginas.append([])
+        for k in grupo:
+            f = M['frames'][k]
+            if x + f['w'] > ANCHO: x, y, alto = 0, y + alto + 1, 0
+            if y + f['h'] > ALTO_MAX: paginas.append([]); x = y = alto = 0
+            sitio[k] = (len(paginas) - 1, x, y); paginas[-1].append(k); x += f['w'] + 1; alto = max(alto, f['h'])
+    medidas = [[ANCHO, max(sitio[k][2] + M['frames'][k]['h'] for k in pag)] for pag in paginas]
+    lienzos = [[Image.new('RGBA', tuple(d), (0, 0, 0, 0)) for _ in range(2)] for d in medidas]
+    marcos = {}
+    for k, f in M['frames'].items():
+        q0, (q, x, y) = f.get('p', 0), sitio[k]
+        for c in range(2): lienzos[q][c].paste(origen[q0][c].crop((f['x'], f['y'], f['x'] + f['w'], f['y'] + f['h'])), (x, y))
+        g = dict(f, x=x, y=y); g.pop('p', None)
+        if q: g['p'] = q
+        marcos[k] = g
+    M['frames'], M['paginas'], M['atlas'] = marcos, medidas, medidas[0]
+    pngs = {}
+    for q, par in enumerate(lienzos):
+        base = 'atlas' if q == 0 else 'atlas_p%d' % q
+        for s, im in zip(('', '_n'), par):
+            b = io.BytesIO(); im.save(b, 'PNG', compress_level=1); pngs[base + s] = b.getvalue()
+    return json.dumps(M, separators=(',', ':')), pngs
+
+
+# ---------- fuentes ----------
+
+def woff2(ttf):
+    from fontTools.ttLib import TTFont
+    crudo = lee(os.path.join(ASSETS, ttf), 'rb')
+
+    def hacer():
+        t = TTFont(io.BytesIO(crudo), recalcBBoxes=False, recalcTimestamp=False); t.flavor = 'woff2'
+        b = io.BytesIO(); t.save(b); return b.getvalue()
+    return en_cache(crudo + b'woff2', '.woff2', hacer)
+
+
+# ---------- código ----------
+
+def esbuild():
+    if shutil.which('esbuild'): return ['esbuild']
+    npx = shutil.which('npx') or shutil.which('npx.cmd')
+    if not npx: falla('hace falta Node (npx) o esbuild en el PATH para minificar')
+    return [npx, '--yes', 'esbuild@0.24.2']
+
+
+def codigo(cabecera):
+    fuente = cabecera + '\n'.join(lee(os.path.join(SRC, f)) for f in ORDEN)
+    sueltos = sorted(set(f for f in os.listdir(SRC) if f.endswith('.js')) - set(ORDEN))
+    if sueltos: falla('hay archivos en src que no están en ORDEN: ' + ', '.join(sueltos))
+    r = subprocess.run(esbuild() + ['--minify', '--charset=utf8', '--loader=js', '--target=es2020', '--log-level=warning'], input=fuente.encode('utf-8'), capture_output=True)
+    if r.returncode: falla('esbuild\n' + r.stderr.decode('utf-8', 'replace'))
+    js = r.stdout.decode('utf-8')
+    if re.search(r'</script', js, re.I): falla('el código lleva un </script> dentro')
+    return js
+
+
+def datos_url(tipo, b):
+    return 'data:%s;base64,%s' % (tipo, base64.b64encode(b).decode())
+
+
+# ---------- salidas ----------
+
+def plantilla(fuentes_css, cabeza_extra, script):
+    h = lee(os.path.join(RAIZ, 'plantilla.html'))
+    for marca, valor in (('/*FUENTES*/', fuentes_css), ('<!--CABEZA-->', cabeza_extra), ('<!--SCRIPT-->', script)):
+        if h.count(marca) != 1: falla('falta %s en la plantilla' % marca)
+        h = h.replace(marca, valor)
+    return h
+
+
+def css_fuente(familia, url, formato):
+    return "@font-face { font-family: '%s'; src: url(%s) format('%s'); font-weight: 400; font-display: block; }" % (familia, url, formato)
+
+
+def un_archivo():
+    """jugable.html. Todo dentro, para jugar sin red."""
+    meta, pags = atlas()
+    texturas = {k: datos_url(*textura(k)) for k in TEXTURAS}
+    texturas.update({k: datos_url(*textura(k, png)) for k, png in pags.items()})
+    texturas['logo'] = datos_url('image/svg+xml', lee(os.path.join(ASSETS, 'wordmark.svg'), 'rb'))
+    texturas['simbolo'] = datos_url('image/svg+xml', lee(os.path.join(ASSETS, 'symbol.svg'), 'rb'))
+    videos = {'menu': datos_url('video/webm', lee(os.path.join(ASSETS, 'menu.webm'), 'rb'))}
+    cab = 'const META=%s;const GIRA=%s;const ASSETS=%s;const VIDEOS=%s;\n' % (meta, lee(os.path.join(ASSETS, 'gira.json')), json.dumps(texturas), json.dumps(videos))
+    css = '\n'.join(css_fuente(f, datos_url('font/woff2', woff2(t)), 'woff2') for f, t in FUENTES)
+    h = plantilla(css, '', '<script>\n' + codigo(cab) + '\n</script>')
+    sal = os.path.join(RAIZ, 'jugable.html')
+    with open(sal, 'w', encoding='utf-8', newline='\n') as f: f.write(h)
+    print('jugable.html', round(len(h.encode('utf-8')) / 1e6, 2), 'MB')
+
+
+def web():
+    """web_vercel/. Cada recurso en su archivo con la huella del contenido en el nombre, así el navegador lo guarda para siempre."""
+    os.makedirs(WEB, exist_ok=True)
+    for n in os.listdir(WEB):      # se vacía todo menos el enlace con el proyecto de Vercel
+        if n == '.vercel': continue
+        p = os.path.join(WEB, n); shutil.rmtree(p) if os.path.isdir(p) else os.remove(p)
+    os.makedirs(os.path.join(WEB, 'a'))
+    pesos = {}
+
+    def sube(nombre, ext, b):
+        ruta = 'a/%s.%s.%s' % (nombre, hashlib.sha256(b).hexdigest()[:10], ext)
+        with open(os.path.join(WEB, ruta), 'wb') as f: f.write(b)
+        pesos[ruta] = len(b); return ruta
+
+    meta, pags = atlas()
+    texturas = {}
+    for k in TEXTURAS:
+        tipo, b = textura(k); texturas[k] = sube(k, tipo.split('/')[1], b)
+    for k, png in pags.items():
+        tipo, b = textura(k, png); texturas[k] = sube(k, tipo.split('/')[1], b)
+    texturas['logo'] = sube('logo', 'svg', lee(os.path.join(ASSETS, 'wordmark.svg'), 'rb'))
+    texturas['simbolo'] = sube('simbolo', 'svg', lee(os.path.join(ASSETS, 'symbol.svg'), 'rb'))
+    videos = {'menu': sube('menu', 'webm', lee(os.path.join(ASSETS, 'menu.webm'), 'rb'))}
+    css = '\n'.join(css_fuente(f, sube(f.lower(), 'woff2', woff2(t)), 'woff2') for f, t in FUENTES)
+    cab = 'const META=%s;const GIRA=%s;const ASSETS=%s;const VIDEOS=%s;\n' % (meta, lee(os.path.join(ASSETS, 'gira.json')), json.dumps(texturas), json.dumps(videos))
+    js = sube('juego', 'js', codigo(cab).encode('utf-8'))
+    # Lo que hace falta para el menú se pide en cuanto llega el HTML, a la vez que el código.
+    previas = ['<link rel="preload" href="%s" as="script">' % js]
+    previas += ['<link rel="preload" href="%s" as="image">' % texturas[k] for k in ('atlas', 'atlas_n', 'lab', 'bajo', 'mascaras', 'cristal', 'piezas', 'gira')]
+    previas += ['<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' % u for u in re.findall(r'url\((a/[^)]+\.woff2)\)', css)]
+    social = ['<link rel="canonical" href="%s/">' % SITIO, '<meta property="og:url" content="%s/">' % SITIO, '<meta property="og:image" content="%s/og.jpg">' % SITIO]
+    h = plantilla(css, '\n'.join(social + previas), '<script src="%s"></script>' % js)
+    with open(os.path.join(WEB, 'index.html'), 'w', encoding='utf-8', newline='\n') as f: f.write(h)
+    for n in ('og.jpg', 'icon.png'): shutil.copy(os.path.join(ASSETS, 'web', n), os.path.join(WEB, n))
+    shutil.copy(os.path.join(RAIZ, 'vercel.json'), os.path.join(WEB, 'vercel.json'))
+    pesos['index.html'] = len(h.encode('utf-8'))
+    total = sum(pesos.values())
+    for r, b in sorted(pesos.items(), key=lambda x: -x[1])[:8]: print('  %-40s %6.0f KB' % (r, b / 1024))
+    print('web_vercel', round(total / 1e6, 2), 'MB en', len(pesos), 'archivos')
+
+
+if __name__ == '__main__':
+    web() if '--web' in sys.argv[1:] else un_archivo()

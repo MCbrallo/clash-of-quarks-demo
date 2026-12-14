@@ -192,7 +192,6 @@ function ob15Icono(ctx, id, x, y, s) { const c = ob15Lienzo(id); if (!c) return 
   ctx.save(); ctx.imageSmoothingEnabled = false; ctx.drawImage(img, 0, 0, img.width, img.height, Math.round(x - w / 2), Math.round(y - w / 2), w, w); ctx.restore(); return true; }
 // Para armas_melee.js. Pinta el dibujo de 56 en el lienzo de 56 de DIBUJOMA
 function ob15Pieza(q, id) { const c = ob15Lienzo(id); if (!c) return false; q.imageSmoothingEnabled = false; q.drawImage(c, 0, 0); return true; }
-if (typeof window !== 'undefined') window.__ob15 = { lienzo: ob15Lienzo, icono: ob15Icono, ids: Object.keys(OB15_DIBUJO), borra() { OB15.lz = {}; OB15.peq = {}; } };
 
 // ---------- Beam Discharge en la sala ----------
 // En el LHC diez imanes de dilución barren el haz en bucles sobre la cara del bloque de carbono, para que ningún punto se funda.

@@ -26,7 +26,7 @@ function tutoObstaculos(ui) {
   return o;
 }
 // La etiqueta de la caja de arriba. LECCIÓN 2 DE 5 en el tutorial y PRACTICE en la práctica del bestiario.
-function tutoLeccionTxt(L) { return L.practica ? 'PRACTICE' : 'LECCIÓN ' + L.n + ' DE ' + (L.de || 5); }
+function tutoLeccionTxt(L) { return L.practica ? 'PRACTICE' : 'LESSON ' + L.n + ' OF ' + (L.de || 5); }
 const tutoPisa = (a, b, m) => { m = m || 0; return Math.max(0, Math.min(a.x + a.w, b.x + b.w) + m - Math.max(a.x, b.x)) * Math.max(0, Math.min(a.y + a.h, b.y + b.h) + m - Math.max(a.y, b.y)); };
 
 // ----- lo que se señala -----
@@ -111,7 +111,7 @@ function tutoSaltar(ui, c, obst, crit) {
   const T = ktoque(), w = 100;
   let x = 12, y; if (ui.dedos) { y = 62; for (const o of obst) if (o.k === 'hud' && o.x < x + w && o.x + o.w > x && o.y < VH / 2) y = Math.max(y, o.y + o.h + 6); } else y = VH - T - 12;
   const r = { x, y, w, h: T, k: 'saltar' }; if (crit.some(q => tutoPisa(q, r) > 0)) return null;      // si tapa lo que se señala, este fotograma no sale
-  kboton('t_saltar', x, y, w, T, 'SALTAR', ui, { tam: 14, accion: 't_saltar', fantasma: true }); tutoApunta('saltar', x, y, w, T, 'saltar'); return r;
+  kboton('t_saltar', x, y, w, T, 'SKIP', ui, { tam: 14, accion: 't_saltar', fantasma: true }); tutoApunta('saltar', x, y, w, T, 'saltar'); return r;
 }
 
 // ----- dónde va una caja -----
@@ -148,7 +148,7 @@ const tutoBaja = (w, izq, der, xi) => !!der && (xi || 12) + 2 + (izq ? kancho(iz
 function tutoDialogo(c, ui, ed, obst, crit) {
   if (!c.txt || !String(c.txt).trim()) return;      /* Sin texto no hay caja */
   const ctx = UI_CTX, q = c.quien || 'souto', P = tutoQuien(q), txt = conNombre(c.txt), tam = 14, lh = TUTO_LH(tam), izq = 60, vivo = c.espera === 'sigue' && !c.para;
-  const eti = (P.n + ' · ' + P.cargo).toUpperCase(), der = c.espera !== 'sigue' ? c.pide : ui.dedos ? 'TOCA PARA SEGUIR' : 'ENTER PARA SEGUIR';
+  const eti = (P.n + ' · ' + P.cargo).toUpperCase(), der = c.espera !== 'sigue' ? c.pide : ui.dedos ? 'TAP TO CONTINUE' : 'ENTER TO CONTINUE';
   const lineas = (w) => klineas(txt, w - izq - 14, tam, 'ChakraB'), medir = (w) => Math.max(58, 24 + lineas(w).length * lh) + (tutoBaja(w, eti, der, izq - 4) ? 11 : 0);      /* arriba queda sitio para la etiqueta del nombre */
   const anchos = [Math.min(640, VW - 24), Math.min(640, VW - 140), Math.min(540, VW - 40), Math.min(460, VW - 40), Math.min(380, VW - 40), 300];      /* VW - 140 cabe junto al botón de saltar. La de 300 es la estrecha que cabe a un lado de quien juega */
   const s = tutoHueco(c, anchos, medir, obst, crit, ui); if (!s) return;
@@ -166,7 +166,7 @@ function tutoDialogo(c, ui, ed, obst, crit) {
 
 // ----- la tira del objetivo -----
 function tutoTira(c, ui, obst, crit) {
-  const obj = c.obj || c.txt, pide = c.pide, tam = 14, lh = TUTO_LH(tam), et = 'TU TURNO';
+  const obj = c.obj || c.txt, pide = c.pide, tam = 14, lh = TUTO_LH(tam), et = 'YOUR TURN';
   const medir = (w) => 22 + klineas(obj, w - 24, tam, 'ChakraB').length * lh + (tutoBaja(w, et, pide) ? 11 : 0);
   const ancho = Math.min(VW - 40, Math.max(kancho(obj, tam, 'ChakraB') + 30, 14 + kancho(et, KE.dato) + 20 + 16 + (pide ? kancho(pide, KE.dato) + 20 : 0) + 12));
   const s = tutoHueco('tira:' + obj, [ancho, Math.min(ancho, 380)], medir, obst, crit, ui); if (!s) return;
@@ -184,10 +184,10 @@ function tutoFicha(c, ui, ed) {
   ctx.save(); ctx.globalAlpha = u; ctx.fillStyle = 'rgba(4,6,20,0.8)'; ctx.fillRect(0, 0, VW, VH); ctx.restore();      // velo entero: la sala queda quieta detrás
   uzona('capa', 0, 0, VW, VH, 'sigue_capa');
   const wMax = Math.min(600, VW - 28), vw = wMax < 520 ? 100 : 118, tx0 = P + vw + P + 4, cu = KE.cuerpo, lc = TUTO_LH(13), lq = TUTO_LH(14), cara = 38;
-  const nom = F.real.toUpperCase(), sig = ui.dedos ? 'TOCA PARA SEGUIR' : 'ENTER PARA SEGUIR', eti = 'NUEVO EN EL CUADERNO';
+  const nom = F.real.toUpperCase(), sig = ui.dedos ? 'TAP TO CONTINUE' : 'ENTER TO CONTINUE', eti = 'NEW IN THE LOGBOOK';
   const mide = (ls, tam) => { ctx.font = kfu(tam, 'ChakraB'); return ls.reduce((m, l) => Math.max(m, ctx.measureText(l).width), 0); };
   const parte = (tw) => { const cuerpo = []; for (const l of F.l) for (const ln of klineas(l, tw, 13, 'ChakraB')) cuerpo.push(ln); return { cuerpo, lore: klineas(F.lore, tw, cu) }; };
-  let T = parte(wMax - tx0 - P); const nw = (typeof pancho === 'function' ? pancho(trK(nom), Math.round(tamMin(20) * 1.3)) : kancho(nom, 20, 'Goldman'));
+  let T = parte(wMax - tx0 - P); const nw = (typeof pancho === 'function' ? pancho(String(nom), Math.round(tamMin(20) * 1.3)) : kancho(nom, 20, 'Goldman'));
   const tw = Math.ceil(Math.max(nw, kancho(F.apodo, 13, 'ChakraB'), mide(T.cuerpo, 13), mide(T.lore, cu)));
   const diceTxt = conNombre(c.txt || ''), diceUna = Math.ceil(kancho(diceTxt, 14, 'ChakraB'));
   const minEti = Math.max(kancho(eti, KE.dato) + 60, kancho(sig, KE.dato) + 60);

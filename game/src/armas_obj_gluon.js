@@ -11,7 +11,6 @@
 //   2. Los efectos en partida. Se pintan desde una envoltura de pintaArmas9 y reemplazando por su nombre pintaQgp, pintaGota, pintaCuerdas
 //      y trenzaLiana. El daño, la cadencia, la recarga y el alcance no cambian. Solo se mueve lo que se ve.
 //   3. Las fichas en inglés con la voz nueva, puestas en marcha sobre las tablas de siempre.
-// Sin ventana (los bots de node) no se envuelve nada, así sus medidas no cambian.
 
 // ===================== 1. los iconos =====================
 const GL15 = { L: (() => { const v = [-0.55, -0.68, 0.62], n = Math.hypot(...v); return v.map(x => x / n); })(), LIN: '#080a18' };
@@ -26,7 +25,6 @@ const gl15B = () => (typeof BIBLIA !== 'undefined' ? BIBLIA : { color: { R: '#ff
 const gl15Tec = () => (typeof K !== 'undefined' && K.hielo) || '#e0fbff';      // INV_COL de la técnica
 const GL15_GOTA = ['#3e0818', '#7a1222', '#bf2a1e', '#ec5a1a', '#ff8e26', '#ffc84a', '#fff0c4'];      // la paleta de la Gota Primordial (GT_PAL de ente_gota.js)
 const gl15Gota = () => (typeof GT_PAL !== 'undefined' ? GT_PAL.map(c => '#' + c.map(v => Math.round(v).toString(16).padStart(2, '0')).join('')) : GL15_GOTA);
-const GL15_ACERO = '#8c97ab';
 
 // Un lienzo de 56 texeles. px guarda el color de cada texel, som la sombra del suelo aparte
 function gl15Lz() { return { W: 56, px: new Array(56 * 56).fill(null), som: new Uint8Array(56 * 56) }; }
@@ -61,9 +59,6 @@ function gl15Tubo(Z, P, r, col, o) {
 // Un tubo con un aro de otro color entre s0 y s1 a lo largo, para los aros del Gluon en los cuerpos
 function gl15TuboAro(Z, x0, y0, x1, y1, r, col, aro, s0, s1) { const T = gl15Tonos(aro), dx = x1 - x0, dy = y1 - y0, l2 = dx * dx + dy * dy;
   gl15Tubo(Z, [x0, y0, x1, y1], r, col, { tono: (x, y) => { const s = ((x - x0) * dx + (y - y0) * dy) / l2; if (s < s0 || s > s1) return null; const n = gl15Seg(x, y, x0, y0, x1, y1), k = (n.ox * -0.6 + n.oy * -0.8) / r; return k > 0.35 ? T.cla : k < -0.35 ? T.osc : T.med; } }); }
-function gl15Poli(Z, pts, col, o) { let xa = 1e9, ya = 1e9, xb = -1e9, yb = -1e9; for (let i = 0; i < pts.length; i += 2) { xa = Math.min(xa, pts[i]); xb = Math.max(xb, pts[i]); ya = Math.min(ya, pts[i + 1]); yb = Math.max(yb, pts[i + 1]); }
-  const dentro = (x, y) => { let c = false; for (let i = 0, j = pts.length - 2; i < pts.length; j = i, i += 2) { const xi = pts[i], yi = pts[i + 1], xj = pts[j], yj = pts[j + 1]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
-  gl15Forma(Z, [xa, ya, xb, yb], dentro, col, o); }
 function gl15Pon(Z, x, y, c) { x = Math.round(x); y = Math.round(y); if (x >= 0 && y >= 0 && x < Z.W && y < Z.W) Z.px[y * Z.W + x] = typeof c === 'string' ? gl15RGB(c) : c; }
 // Un quark. Bola pequeña del color de su carga de color, con su brillo. Los anticolores para el antiquark
 function gl15Quark(Z, x, y, r, cc) { gl15Bola(Z, x, y, r, gl15B().color[cc]); }

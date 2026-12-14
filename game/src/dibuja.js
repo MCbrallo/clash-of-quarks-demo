@@ -486,11 +486,6 @@ function dibuja(dtR, raton) {
   LUZ_JEFE += ((G.jefe ? 1 : 0) - LUZ_JEFE) * Math.min(1, dtR * 1.5);
   PIN.pinta({ camx, camy, t, jefe: LUZ_JEFE, destello: G.destello * 0.7, dano: Math.max(0, J.golpe / 0.16) + (J.hp < 30 && !G.fin ? 0.25 + 0.15 * Math.sin(t * 6) : 0) });
 }
-// Ningún ataque es una raya =====================
-// Todo en píxeles de pantalla (como S(pies(...))) salvo fxGolpe, que va en metros del mundo. Lo puede usar cualquier archivo.
-// fxBanda: volumen de color sin núcleo. fxTubo: rayo con cuerpo, núcleo, textura que corre y luz. fxCometa: cabeza y cola que se afila.
-// fxZona y fxCarril: avisos en el suelo con forma, relleno que crece, suelo oscurecido debajo y pulso. fxGolpe: impacto con parada, temblor, destello, onda, restos con rebote y quemadura.
-const FX11 = { tope: 0 };
 // el destello del golpe. Un golpe suelto destella entero. Con daño seguido (una ulti, un rayo continuo) baja a un latido suave, para que el monstruo no se quede quemado en blanco.
 function golpeFl(m, t) { if (!m.fl0 || t - (m.flU || -9) > 0.5) m.fl0 = t; m.flU = t; return t - m.fl0 < 0.08 ? 1 : 0.18 + 0.12 * Math.sin(t * 22 + m.id); }
 function fxBanda(x0, y0, x1, y1, r, col, al) { if (al <= 0.01 || r <= 0.3) return; PIN.linea(x0, y0, x1, y1, 1, col, 1.2 * al, r * 0.6); PIN.linea(x0, y0, x1, y1, 1, col, 0.5 * al, r * 2); const L = Math.hypot(x1 - x0, y1 - y0); if (L > r * 1.5 && PIN.efectoR) PIN.efectoR((x0 + x1) / 2, (y0 + y1) / 2, (x1 - x0) / L, (y1 - y0) / L, L / 2 + r * 0.5, r, col, 0.75 * al, 6, Math.min(0.5, r * 0.8 / (L / 2 + r * 0.5)), 1, 0); }

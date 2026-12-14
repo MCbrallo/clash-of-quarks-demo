@@ -283,7 +283,7 @@ ente2('pionmenos', {
 });
 
 // ===================== en la sala =====================
-// Tipo m9 desde este archivo. Sin este archivo (bots.sh) el pión de siempre sigue en juego.js. Tabla de fuerzas Fotón 1, Gluon 2, W 1.
+// Tipo m9 desde este archivo. Tabla de fuerzas Fotón 1, Gluon 2, W 1.
 // q 2 hace que, roto a golpes, deje sus dos quarks atados como todo hadrón (la ruta de mata de juego.js).
 if (typeof m9Tipo === 'function') m9Tipo('pion', { hp: PI15.hp, r: PI15.r, vel: PI15.vel, rs: [13, 4], q: 2, alto: PI15.alto, an: 8, at: 6, dur: PI15.pica.dur, cd: [2.4, 3.6], vida: PI15.vida }, [1, 2, 1]);
 const piF = (f) => (typeof M !== 'undefined' && M.frames && M.frames[f]) ? f : 'pion_m0';
@@ -370,8 +370,6 @@ if (typeof M9 !== 'undefined') M9.pion = {
   mata(m, fuerza) { return false; },
   W(m) { return !m.acerca; },
   transforma(m) { m.wHecho = true; m.wDecae = G.t; marcaW(m); G.cambios++; G.cambiados[clave(m)] = (G.cambiados[clave(m)] || 0) + 1; evento(2, '*'); texto(m.x, m.y + 1.6, 'the W brings its decay forward', VIOL); SON.cambia && SON.cambia(m.x, m.y); pionAcerca(m, 'w', PI15.telW); return true; },
-  botArma(m, d) { return d < 7 ? 1 : 0; },
-  botMueve(m, J, huye) { if (m.est === 'ataca' && m.fijo && m.q < PI15.pica.fin) huye(m.bx, m.by, 1.6, 5, true); return [0, 0]; },
   dibuja(m, S, pon) {
     const t = G.t, P = PI15.pica, cu = pionCuadro(m), C = typeof dirCuadro === 'function' ? dirCuadro(PION_VISTAS, pionRumbo(m), cu[0], cu[1], 'pion_m0', (m.d8 && m.d8.lr) || (m.esp ? -1 : 1)) : { f: 'pion_m0', esp: m.esp, v: 180 }, g = S(pies(m.x, m.y)), z = m.z || 0;
     let dx = 0, ex = 1, ey = 1; if (m.acerca) dx = Math.round(Math.sin(t * 60) * 1.5); if (m.atur > 0) ex *= 1 + 0.05 * Math.sin(t * 30);

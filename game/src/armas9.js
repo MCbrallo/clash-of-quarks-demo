@@ -33,7 +33,7 @@ function bloque9(x, y, ux, uy, L) { let o = null, s = L; for (const q of G.objet
 function cerca9(x, y, rmax, filtro, salvo) { let best = null, bd = rmax; for (const m of G.mon) { if (!vivo9(m) || m === salvo || (salvo && salvo.has && salvo.has(m.id)) || (filtro && !filtro(m))) continue; const d = Math.hypot(m.x - x, m.y - y) - R9(m); if (d < bd) { bd = d; best = m; } } return best; }
 function enLinea9(x0, y0, ux, uy, L, w, cb) { for (const m of G.mon) { if (!vivo9(m)) continue; const dx = m.x - x0, dy = m.y - y0, s = dx * ux + dy * uy, r = R9(m); if (s < -r || s > L + r) continue; if (Math.abs(dx * uy - dy * ux) < r + w) cb(m, s); } }
 const boca9 = (J) => [J.x + J.fx * 1.79, J.y + J.fy * 1.41];
-// Un letrero quieto en el mundo. Usa los textos del juego, que ya se traducen y llevan sombra. Mientras se refresca no sube ni se apaga.
+// Un letrero quieto en el mundo. Usa los textos del juego, que llevan sombra. Mientras se refresca no sube ni se apaga.
 function rotulo9(k, x, y, txt, col) { const A = a9(); let r = A.rotulos[k]; if (!r || !G.textos.includes(r)) { r = { x, y, txt, col, t0: G.t }; G.textos.push(r); A.rotulos[k] = r; } r.x = x; r.y = y; r.txt = txt; r.col = col; r.t0 = G.t - 0.04; }
 // Frena a un monstruo un rato. k es lo que le queda de velocidad. El paso de A9 lo aplica sobre lo que se movió en el fotograma.
 function frena9(m, k, dur) { if (!m || jefe9(m)) return; const A = a9(), q = A.lentos.get(m.id); if (!q || q.k > k || q.hasta < G.t + dur) A.lentos.set(m.id, { k: q ? Math.min(q.k, k) : k, hasta: G.t + dur }); }
@@ -136,7 +136,6 @@ function equipa9(id) {
   return false;
 }
 function iconoArma9(id) { const A = ARMAS9[id]; return A && typeof PIEZA_ORDEN !== 'undefined' ? PIEZA_ORDEN.indexOf(A.pz) : -1; }
-if (typeof window !== 'undefined') window.__arma = (id) => { const ok = equipa9(id); if (ok && INSTRUMENTOS[id]) { const f = INSTRUMENTOS[id].fuerza; G.J.fuerza = f; for (const ty of ['keydown', 'keyup']) window.dispatchEvent(new KeyboardEvent(ty, { key: String(f + 1) })); }      /* la fuerza elegida vive en principal.js: se cambia como con el teclado */ if (!ok) console.warn('arma desconocida', id, Object.keys(ARMAS9).join(' ')); return ok; };
 // Lo que está en archivos que cargan después (interfaz.js y hud.js) se rellena cuando el guion entero ha corrido.
 queueMicrotask(() => { try {
   for (const id of ORDEN9) { const A = ARMAS9[id];

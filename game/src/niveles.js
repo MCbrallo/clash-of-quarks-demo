@@ -1,6 +1,6 @@
 // El juego por niveles.
 // Diez niveles de diez oleadas. El jefe del nivel sale en la oleada 10 y ganar es derrotarlo. Cinco sigma da la exclusiva del nivel en el momento.
-// Este archivo no toca el DOM. Lo cargan el juego y el medidor de bots, así que mide lo mismo que se juega.
+// Este archivo no toca el DOM.
 'use strict';
 // ---------- la tabla ----------
 // jefe. id del plan y sust, el jefe que ya existe y que sale mientras el suyo no esté en JEFES9 ('plomo', 'higgs' o 'cosmica').
@@ -9,7 +9,7 @@
 // d. Desfase de la curva, la oleada 1 del nivel se juega como la 1 + d de CURVA9. dano, cura y presion van a DIF. fondo multiplica el fondo del detector. vida es G.nivJefeVida.
 // ola. La curva de las oleadas 1 a 9. o1 y o9 son la ola efectiva de CURVA9 en la primera y en la novena, dano1 y dano9 el daño, cura y presion los de esas oleadas.
 // d, dano, cura y presion quedan para la oleada 10, la del jefe, tal como se midieron.
-// Lo marcado con s es provisional. NIV_HUECOS, más abajo, dice qué ente nuevo ocupará cada hueco, quién lo hace y cómo se engancha. nivHuecos() da su estado.
+// Lo marcado con s es provisional.
 // elite. La élite del nivel y entre qué oleadas sale. La lee la élite al registrarse (eliteRegistra con olas: NIVS[L].elite.olas).
 const NIVS = [
   null,
@@ -25,31 +25,31 @@ const NIVS = [
     base: { pion: 2, KK: 1 }, orden: [{ k: 'par_k0', s: 'KK', o: 2 }, { k: 'bengala', o: 3 }, { k: 'lambda', s: 'KK', o: 4 }, { k: 'par_e', o: 5 }], elite: { id: 'gota', olas: [5, 7] },      /* La extrañeza. Kaones, π⁰, lambda y positrón nuevos, pión y electrón viejos. Fuera protón, neutrón, We y Wmu */
     premios: [{ id: 'kaonDos', s: 'canonZ' }, { id: 'plasmaG', s: 'chorro' }], excl: { id: 'cuerda', s: 'liana' },      /* La extrañeza y la gota de plasma */ d: 2, dano: 1.32, cura: 0.84, presion: -0.3, kf: 0.04, vida: 0.36,      /* kf de 0,87 a 0,36 y el Omega con menos vida (de 0,68 a 0,5), que eran tres minutos de disparo seguido */      /* El Omega un poco más duro, vida de 0,53 a 0,58 y dano de 1,18 a 1,2 */
     ola: { o1: 1.33, o9: 12.3, dano1: 1.14, dano9: 1.36, cura: 0.78, presion: -0.1 } },      /* dano1 de 1,12 a 1,14 y dano9 de 1,32 a 1,36, para que el 3 siga costando más que el 2 */      /* Sin gólems ni enjambres de electrones el 3 era más fácil que el 2. o9 de 11,4 a 12,3, dano1 de 1,08 a 1,12, dano9 de 1,24 a 1,32, cura de 0,86 a 0,78 y presion de menos 0,37 a menos 0,1 */
-  { n: 4, nom: 'Mass', jefe: { id: 'higgs', s: 'higgs' }, obj: 'chispa', objN: 'El Z, que se deshace en electrón y positrón', fondo: 6,
+  { n: 4, nom: 'Mass', jefe: { id: 'higgs', s: 'higgs' }, obj: 'chispa', objN: 'The Z boson, which carries the weak force. | It can decay into an electron and a positron', fondo: 6,
     base: { chispa: 1, proton: 2 }, orden: [{ k: 'pion', o: 1 }, { k: 'KK', o: 1 }, { k: 'We', o: 1 }, { k: 'par_e', o: 2 }, { k: 'neutron', o: 3 }, { k: 'Wmu', o: 5 }, { k: 'par_p', o: 6 }, { k: 'par_tau', o: 6 }, { k: 'bengala', o: 4 }],
     premios: [{ id: 'sincrotron', s: 'laser' }, { id: 'fel', s: 'laser' }, { id: 'katana', s: 'colimador' }],      /* plasmaG sube al nivel 3 y el láser de electrones libres baja aquí, para que nada salga en dos niveles */ excl: { id: 'gluones', s: 'chorro' }, d: 3, dano: 1.22, cura: 0.81, presion: -0.2, kf: 2.02, vida: 0.6,
     ola: { o1: 1.5, o9: 11.4, dano1: 1.1, dano9: 1.26, cura: 0.83, presion: -0.3 } },
-  { n: 5, nom: 'Fission', jefe: { id: 'jefeUranio', s: 'plomo' }, obj: 'proton', objN: 'El protón por dentro, roto por el electrón', fondo: 4.5,
+  { n: 5, nom: 'Fission', jefe: { id: 'jefeUranio', s: 'plomo' }, obj: 'proton', objN: 'What is inside the proton. | The electrons hit protons hard enough to see their quarks', fondo: 4.5,
     base: { chispa: 1, proton: 2 }, orden: [{ k: 'pion', o: 1 }, { k: 'neutron', o: 1 }, { k: 'We', o: 1 }, { k: 'KK', o: 3 }, { k: 'alfa', s: 'par_p', o: 4 }, { k: 'par_k0', s: 'KK', o: 5 }, { k: 'neutronLento', s: 'neutron', o: 6 }, { k: 'Wmu', o: 7 }],
     premios: [{ id: 'fuenteAlfa', s: 'laser' }, { id: 'fision', s: 'chorro' }, { id: 'moderador', s: 'campo' }],      /* La fisión en cadena vuelve a su nivel, el de la fisión. El racimo es de la categoría al azar */ excl: { id: 'reactor', s: 'chorro' }, d: 4, dano: 1.26, cura: 0.78, presion: -0.1, kf: 0.62, vida: 0.67,
     ola: { o1: 1.67, o9: 11.2, dano1: 1.12, dano9: 1.25, cura: 0.81, presion: -0.23 } },      /* dano9 de 1,21 a 1,25, entre el 4 (1,26) y el 6 (1,24). Era el bache de la última oleada del nivel 5 */
-  { n: 6, nom: 'Heavy flavour', jefe: { id: 'jefeTop', s: 'cosmica' }, obj: 'muon', objN: 'El quark top, por el muon de su W', fondo: 3,
+  { n: 6, nom: 'Heavy flavour', jefe: { id: 'jefeTop', s: 'cosmica' }, obj: 'muon', objN: 'The top quark, the heaviest elementary particle. | It decays at once and can leave a muon behind', fondo: 3,
     base: { chispa: 1, proton: 2 }, orden: [{ k: 'pion', o: 1 }, { k: 'KK', o: 1 }, { k: 'Wmu', o: 1 }, { k: 'neutron', o: 2 }, { k: 'jpsi', s: 'par_e', o: 2 }, { k: 'par_k0', s: 'KK', o: 3 }, { k: 'par_p', o: 5 }, { k: 'bengala', o: 3 }],
     premios: [{ id: 'chorroB', s: 'chorro' }, { id: 'conoMuerto', s: 'liana' }, { id: 'cherenkov', s: 'laser' }],      /* El kaón de dos vidas sube al nivel 3. Cherenkov, el RICH que separa kaones de piones en el sabor pesado */ excl: { id: 'tresChorros', s: 'chorro' }, d: 5, dano: 1.3, cura: 0.75, presion: 0.0, kf: 1.03, vida: 0.73,
     ola: { o1: 1.83, o9: 10.67, dano1: 1.13, dano9: 1.24, cura: 0.79, presion: -0.1 } },
-  { n: 7, nom: 'Antimatter', jefe: { id: 'jefeAntihelio', s: 'plomo' }, obj: 'proton', objN: 'El protón por dentro, roto por el electrón', fondo: 4.5,
+  { n: 7, nom: 'Antimatter', jefe: { id: 'jefeAntihelio', s: 'plomo' }, obj: 'proton', objN: 'What is inside the proton. | The electrons hit protons hard enough to see their quarks', fondo: 4.5,
     base: { chispa: 1, proton: 1 }, orden: [{ k: 'pion', o: 1 }, { k: 'par_e', o: 1 }, { k: 'par_p', o: 2 }, { k: 'neutron', o: 2 }, { k: 'KK', o: 4 }, { k: 'We', o: 5 }, { k: 'bengala', o: 3 }],
     premios: [{ id: 'positrones', s: 'laser' }, { id: 'separador', s: 'campo' }, { id: 'botella', s: 'colimador' }], excl: { id: 'antiatomos', s: 'chorro' }, d: 6, dano: 1.34, cura: 0.72, presion: 0.1, kf: 0.62, vida: 0.8,
     ola: { o1: 2, o9: 11, dano1: 1.15, dano9: 1.27, cura: 0.77, presion: 0.45 } },
-  { n: 8, nom: 'Cosmic rays', jefe: { id: 'jefeDucha', s: 'cosmica' }, obj: 'muon', objN: 'El quark top, por el muon de su W', fondo: 3,
+  { n: 8, nom: 'Cosmic rays', jefe: { id: 'jefeDucha', s: 'cosmica' }, obj: 'muon', objN: 'The top quark, the heaviest elementary particle. | It decays at once and can leave a muon behind', fondo: 3,
     base: { chispa: 1, proton: 2 }, orden: [{ k: 'pion', o: 1 }, { k: 'Wmu', o: 1 }, { k: 'neutron', o: 1 }, { k: 'KK', o: 3 }, { k: 'apilamiento', o: 6 }, { k: 'bengala', o: 2 }],
     premios: [{ id: 'lluviaMuones', s: 'canonZ' }, { id: 'relojMuones', s: 'canonZ' }, { id: 'camaraNiebla', s: 'campo' }], excl: { id: 'disparador', s: 'colimador' }, d: 7, dano: 1.38, cura: 0.69, presion: 0.2, kf: 1.27, vida: 0.87,
     ola: { o1: 2.17, o9: 11.4, dano1: 1.17, dano9: 1.29, cura: 0.74, presion: -0.08 } },
-  { n: 9, nom: 'Exotic hadrons', jefe: { id: 'jefeKilonova', s: 'plomo' }, obj: 'kaon', objN: 'El mesón B, por sus kaones, como LHCb', fondo: 3,
+  { n: 9, nom: 'Exotic hadrons', jefe: { id: 'jefeKilonova', s: 'plomo' }, obj: 'kaon', objN: 'The B meson, which shows how matter and antimatter differ. | It often decays into kaons', fondo: 3,
     base: { chispa: 1, proton: 2 }, orden: [{ k: 'pion', o: 1 }, { k: 'KK', o: 1 }, { k: 'neutron', o: 1 }, { k: 'pentaquark', o: 2 }, { k: 'par_k0', s: 'KK', o: 3 }, { k: 'tetraquark', o: 4 }, { k: 'bengala', o: 3 }],
     premios: [{ id: 'espalacion', s: 'chorro' }, { id: 'yukawa', s: 'liana' }, { id: 'rayoDuro', s: 'laser' }], excl: { id: 'fusionSolar', s: 'canonZ' }, d: 8, dano: 1.42, cura: 0.66, presion: 0.3, kf: 1.4, vida: 0.93,
     ola: { o1: 2.33, o9: 10.95, dano1: 1.18, dano9: 1.32, cura: 0.72, presion: -0.09 } },
-  { n: 10, nom: 'Your antimatter twin', jefe: { id: 'jefeGemelo', s: 'higgs' }, obj: 'pion', objN: 'El rho, que se deshace en dos piones', fondo: 4,
+  { n: 10, nom: 'Your antimatter twin', jefe: { id: 'jefeGemelo', s: 'higgs' }, obj: 'pion', objN: 'The rho, a particle we know well. | It decays into two pions. Finding it shows the detector works', fondo: 4,
     base: { chispa: 1, proton: 2 }, orden: [{ k: 'pion', o: 1 }, { k: 'We', o: 1 }, { k: 'KK', o: 1 }, { k: 'neutron', o: 2 }, { k: 'par_e', o: 2 }, { k: 'par_p', o: 3 }, { k: 'Wmu', o: 3 }, { k: 'pentaquark', o: 4 }, { k: 'par_k0', s: 'KK', o: 4 }, { k: 'par_tau', o: 5 }, { k: 'tetraquark', o: 5 }, { k: 'bengala', o: 4 }],
     premios: [{ id: 'bragg', s: 'laser' }, { id: 'ciclotron', s: 'chorro' }, { id: 'coulomb', s: 'canonZ' }], excl: { id: 'beta', s: 'tunel' }, d: 9, dano: 1.46, cura: 0.63, presion: 0.4, kf: 1.9, vida: 1,
     ola: { o1: 2, o9: 12.3, dano1: 1.2, dano9: 1.35, cura: 0.7, presion: 0.2 } },
@@ -59,7 +59,6 @@ const NIV_RITMO = [0.8, 0.9, 0.97, 1.04, 1.1, 1.16, 1.24, 1.34, 1.48, 1];      /
 let NIV_K = 1.5;      /* La curva de las oleadas sube en curva y no en recta. Las primeras se juegan más suaves y la 7, la 8 y la 9 aprietan */
 let NIV_JEFE_VIDA = 60;      /* Al empezar la oleada del jefe la vida sube al menos a esto. El pico es la novena y el jefe se pelea entero */
 const BOLSA_FIJA = { chispa: 1, proton: 1, pion: 1, We: 1, Wmu: 1, KK: 1, par_e: 1, par_p: 1, par_tau: 1, neutron: 1, KL: 1 };      /* las claves que estalla ya sabe sacar */
-const JEFE_EXISTE = { plomo: 1, higgs: 1, cosmica: 1 };
 // Lo que de verdad sale, con lo provisional resuelto
 const nivMonstruo = (e) => BOLSA_FIJA[e.k] || (typeof TIPOS !== 'undefined' && TIPOS[e.k]) || (typeof NACE9 !== 'undefined' && NACE9[e.k]) ? e.k : (e.s || 'pion');
 // Los huecos de los entes nuevos de los niveles 1 a 3 ----------
@@ -67,24 +66,9 @@ const nivMonstruo = (e) => BOLSA_FIJA[e.k] || (typeof TIPOS !== 'undefined' && T
 // TIPOS[k] o NACE9[k], sin tocar este archivo. Lo mejor es NACE9[k] = function (sq, c) { ... }, que decide cómo nace del choque (sq(tipo, anti, ángulo)
 // crea un monstruo y cuenta su carga, c es el choque). En juego.js NACE9 manda sobre las claves fijas, así que también sirve para cambiar cómo nace par_e.
 // Los entes que ya tienen tipo (proton, neutron, chispa con anti) no necesitan hueco. Su archivo ente_<id>.js rehace ese tipo y sale solo donde ya salía.
-const NIV_HUECOS = {
-  delta: { ente: 'Delta doble más', tanda: 'A', archivo: 'ente_delta.js', como: 'NACE9.delta. Tres trozos blancos que llegan desde tres lados y se buscan' },
-  par_chorro: { ente: 'Chorro de quark', tanda: 'A', archivo: 'ente_chorro.js', como: 'NACE9.par_chorro. Dos chorros espalda con espalda desde el choque. El tipo no puede llamarse chorro, que es un arma' },
-  lambda: { ente: 'Lambda', tanda: 'A', archivo: 'ente_lambda.js', como: 'NACE9.lambda. Producción asociada, la lambda con un K⁺ (sq(\'kaon\', false)) o un K⁰. Así se conserva la extrañeza' },      /* El K⁻ también es extraño, la pareja de la lambda lleva el antiextraño */
-  par_e: { ente: 'Positrón', tanda: 'B', archivo: 'ente_positron.js', como: 'El par de hoy es chispa y chispa con anti. Si el positrón pasa a tipo propio, NACE9.par_e hace el par', listo: () => typeof ENTES2 !== 'undefined' && !!ENTES2.positron },
-};
-const NIV_ELITES = { gota: { ente: 'La Gota Primordial', tanda: 'B', archivo: 'ente_gota.js', como: 'eliteRegistra(\'gota\', { nivel: 3, olas: NIVS[3].elite.olas, ... }) con ente_elite.js' } };
-// El estado de los huecos, para la prueba y el informe. lleno es que ya sale el ente nuevo y no el sustituto
-function nivHuecos() {
-  const r = []; for (let L = 1; L <= NIV_N; L++) { const N = NIVS[L];
-    for (const e of N.orden) if (NIV_HUECOS[e.k]) { const H = NIV_HUECOS[e.k]; r.push(Object.assign({ L, k: e.k, o: e.o, s: e.s || null, sale: nivMonstruo(e), lleno: H.listo ? H.listo() : nivMonstruo(e) === e.k }, H)); }
-    if (N.elite && NIV_ELITES[N.elite.id]) r.push(Object.assign({ L, k: N.elite.id, o: N.elite.olas.join(' a '), s: null, lleno: typeof ELITES !== 'undefined' && !!ELITES[N.elite.id] }, NIV_ELITES[N.elite.id])); }
-  return r;
-}
 const nivJefe = (L) => { const J = NIVS[L].jefe; if (typeof JEFES9 !== 'undefined' && JEFES9[J.id]) return J.id; return J.id === 'nucleo' ? 'plomo' : J.s || 'plomo'; };
 const armaExiste = (id) => !!((typeof ARMAS9 !== 'undefined' && ARMAS9[id]) || INSTRUMENTOS[id] || TECNICAS[id]);
 const nivArma = (e) => armaExiste(e.id) ? e.id : e.s;      /* el arma que se entrega de verdad */
-const nivProvisional = (e) => !armaExiste(e.id);
 // Ficha de un arma o técnica para el premio y la taquilla. tipo inst o tec, fam, n, ficha, fis
 function fichaArma(id) {
   const A = typeof ARMAS9 !== 'undefined' ? ARMAS9[id] : null; if (A) return A;

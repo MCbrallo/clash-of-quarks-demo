@@ -12,17 +12,12 @@
 //    no enseñe ni nombre ni línea ni cómo se abre, y para que un guardado con cosas de fuera de la demo siga cargando igual.
 //    El guardado no se toca. Lo que tenías sigue en GU y vuelve a verse cuando la demo se apague (DEMO.activa false).
 // Todo se lee en marcha, nunca al cargar, porque este archivo carga antes que niveles.js, carrera.js e interfaz.js.
-// Sin ventana (los bots de node) la demo no se aplica, así sus medidas del juego entero no cambian.
 
 const DEMO = { activa: true, nivMax: 3 };
-// Lo que puede caer al azar en una partida de la demo. Los ocho primeros son lo de diseño más avanzado. Con solo esos las victorias del bot
-// medio bajaban de 94, 83 y 72 % a 84, 74 y 69 %. Coordinación pidió compensar desde la lista y no desde los jefes, así que entran
-// también las seis técnicas y las tres armas de área que más pesan en la pelea.
-// Se quedan fuera lo de movilidad y efecto pobre (Lorentz Boost, Townsend Avalanche, Bragg Mirror, Elastic Collision) y dos de cuerpo a cuerpo.
+// Lo que puede caer al azar en una partida de la demo: lo de diseño más acabado, las seis técnicas y las tres armas de área que más pesan.
 const DEMO_AZAR = ['canonZ', 'campo', 'tunel', 'colimador', 'liana', 'faraday', 'katana', 'punos',
   'ip', 'rf', 'absorbente', 'ciclotronQ', 'vandegraaff', 'zeno', 'granada', 'coulomb', 'decaimiento'];
-// Por nivel, medido con 300 partidas del bot medio por nivel. El 1 necesita toda la categoría para volver al 94 %. El 2 con la lista
-// entera sobraba (87 %) y con solo técnicas faltaba (77 %), así que lleva DEMO_AZAR sin Coulomb Bomb. El 3 lleva DEMO_AZAR. Lo que no está en DEMO_NIV usa DEMO_AZAR.
+// Lo que cae en cada nivel de la demo.
 const DEMO_NIV = {
   1: DEMO_AZAR.concat(['lorentz', 'avalancha', 'espejoBragg', 'elastico', 'bragg', 'ciclotron']),
   2: DEMO_AZAR.filter(id => id !== 'coulomb'),
@@ -145,5 +140,3 @@ DEMO_ENV.nivEstado = function (L, gu) { const r = DEMO_ORIG.nivEstado(L, gu); re
   try { if (typeof uinvIcono === 'function') { DEMO_ORIG.uinvIcono = uinvIcono; uinvIcono = DEMO_ENV.uinvIcono; } else no('uinvIcono'); } catch (e) { no('uinvIcono', e); }
   try { if (typeof interfaz === 'function') { DEMO_ORIG.interfaz = interfaz; interfaz = DEMO_ENV.interfaz; } else no('interfaz'); } catch (e) { no('interfaz', e); }
 }
-// Para probar. window.__demo(false) apaga la demo y window.__demo(true) la enciende
-if (typeof window !== 'undefined') window.__demo = (on) => { if (on !== undefined) DEMO.activa = !!on; if (typeof INV_CAT !== 'undefined') { try { INV_CAT = null; } catch (e) { } } return DEMO.activa; };

@@ -59,7 +59,7 @@ function mensPasada(m, k) {
   return { k, ux, uy, x0: cx + ux * s0, y0: cy + uy * s0, x1: cx + ux * s1, y1: cy + uy * s1, L: s1 - s0, t0: G.t, dur: (s1 - s0) / C_LUZ, hecho: false };
 }
 // ¿Está libre la radio? Nadie hablando ni esperando turno
-function mensRadioLibre() { const UI = typeof window !== 'undefined' && window.__coq && window.__coq.ui; if (!UI) return true; return !(UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur) || UI.radioCola && UI.radioCola.length); }
+function mensRadioLibre() { const UI = typeof window !== 'undefined' && window.COQ && window.COQ.ui; if (!UI) return true; return !(UI.radio && (!UI.radio.partes || UI.t - UI.radio.t0 < UI.radio.dur) || UI.radioCola && UI.radioCola.length); }
 function mensEntra() {
   const J = G.J; G.mens = mensRed(); const e = G.estres; G.estres = true; const m = engendra('mensajero', J.x, J.y); G.estres = e;
   Object.assign(m, { fase: 'red', q: 0, sale: true, z: 30, n: 0, pips: [0, 0, 0], hist: [], eliteSigue: true });
@@ -103,7 +103,6 @@ M9.mensajero = {
   W(m) { return m.fase === 'pasa' && m.P && m.P.k > 0; },
   noW: 'too fast this time. Read the spheres',
   transforma(m, s) { return mensAtrapa(m, m.x, m.y); },
-  botArma() { return 2; },
   dibuja(m, S, pon) {
     const t = G.t; if (m.fase === 'pasa') mensPintaFantasma(m, S, pon, 1);
     else if (m.fase === 'atrapa') mensPintaAtrapa(m, S, pon);
@@ -169,7 +168,6 @@ M9.mensajeroMu = {
   W(m) { return m.fase === 'vive' && G.t - (m.tW || -9) > 1.2; },
   noW: 'its decay is already on the way',
   transforma(m) { m.tW = G.t; m.tCambio = G.t; m.hp -= MS.muHp * 0.07; m.vida -= 3; texto(m.x, m.y + 4.6, 'the W hurries its decay', MS.VIOL); SON.cambia && SON.cambia(m.x, m.y); efecto({ k: 'onda', x: m.x, y: m.y, z: 1, r0: 10, r1: 70, dur: 0.4, col: MS.VIOL, gr: 3 }); if (m.hp <= 0) mensMuonMuere(m, false); return true; },
-  botArma() { return 0; },
   dibuja(m, S, pon) { mensPintaMuon(m, S, pon); },
 };
 // ======================= el dibujo en la sala =======================

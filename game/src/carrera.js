@@ -9,10 +9,10 @@
 // Campos. id, rango (1 a 10), n, nc (corto, opcional), ficha (1 o 2 líneas), lic (opcional), radio { quien, l }, col [r, g, b],
 // icono(ctx, x, y, s) opcional, usa(J) que devuelve el estado U o null, paso(U, dt) que devuelve false al acabar,
 // pinta(U, t, dtR) con PIN debajo de los personajes, pintaArriba(U, t) opcional encima de todo en el lienzo de la interfaz.
-// usa y paso no tocan la pantalla, porque los bots corren juego.js en node.
+// usa y paso no tocan la pantalla.
 
 (globalThis.ULTIS_REG = globalThis.ULTIS_REG || []).push({
-  id: 'descarga', rango: 1, n: 'Beam Discharge', nc: 'Descarga', col: [1, 0.72, 0.25],
+  id: 'descarga', rango: 1, n: 'Beam Discharge', nc: 'Discharge', col: [1, 0.72, 0.25],
   ficha: ['Fifteen fast magnets throw the whole beam out of the CERN ring in one lap.', 'Ten more magnets sweep it in loops over a carbon block almost 8 metres long, so no spot melts.'],      
   lic: 'The real beam dump is a block in its own tunnel, not in the hall.',
   radio: null,
@@ -21,7 +21,7 @@
 
 // ---------- los rangos ----------
 // xp es lo que hace falta acumulado. La curva da un rango por nivel ganado a la primera, más o menos.
-// Umbrales medidos con bots que juegan la carrera entera (juego/poderes12_sim.js xp). Ganar el nivel L da el rango L + 1 hasta el 9, y el Nobel llega con el gemelo.
+// Ganar el nivel L da el rango L + 1 hasta el 9, y el Nobel llega con el gemelo.
 // esc es la escena de ascenso. Dos mensajes de dos líneas como mucho, con quien lo dice.
 const RANGOS = [null,
   { n: 'Intern', xp: 0, col: '#e0b232', tin: '#2a1c00' },
@@ -103,7 +103,7 @@ function ultiLanza(E) {
 function ultiPaso(dt) { const U = G.ulti; if (!U) return; const R = ultiDe(U.id); let sigue = false;
   try { sigue = !!R && R.paso(U, dt) !== false; } catch (e) { ultiFallo(e); sigue = false; }
   if (!sigue || G.t - U.t0 > 15) G.ulti = null; }
-// Lo que cuesta llenar la barra en un nivel. Medido con bots, con 100 sucesos la ulti salía cada 25 a 45 s de pelea.
+// Lo que cuesta llenar la barra en un nivel. Con 100 sucesos la ulti sale cada 25 a 45 s de pelea.
 // Con el precio base (1,6) sale cada 50 a 70 s, y las ultis de rango alto, que llevan su propio precio (carga, de 1,1 a 1,4), cada 60 a 90 s.
 // Fuera de los niveles (tutorial, práctica, partida libre) el precio es 1 y nada cambia.
 const ULTI_PRECIO_BASE = 1.6;
@@ -117,8 +117,8 @@ function ultiRadio(R) {
 function ultiPinta(t, dtR) { const U = G.ulti; if (!U) return; const R = ultiDe(U.id); if (!R || typeof R.pinta !== 'function') return; try { R.pinta(U, t, dtR); } catch (e) { ultiFallo(e); } }
 // Desde interfaz.js, encima de la sala y debajo del marcador
 function ultiArriba(ui) { if (typeof G === 'undefined' || !G || !G.ulti) return; const R = ultiDe(G.ulti.id); if (!R || typeof R.pintaArriba !== 'function') return; try { UI_CTX.save(); R.pintaArriba(G.ulti, G.t); } catch (e) { ultiFallo(e); } UI_CTX.restore(); }
-// El nombre del botón de la F. La Descarga sigue usando su clave en español para que la traduzca el diccionario
-function ultiCorto(tactil) { const id = (typeof G !== 'undefined' && G && G.ultiId) || 'descarga'; if (id === 'descarga') return tactil ? 'Haz' : 'Descarga'; const R = ultiDe(id); return R ? (R.nc || R.n) : 'Descarga'; }
+// El nombre del botón de la F.
+function ultiCorto(tactil) { const id = (typeof G !== 'undefined' && G && G.ultiId) || 'descarga'; if (id === 'descarga') return tactil ? 'Beam' : 'Discharge'; const R = ultiDe(id); return R ? (R.nc || R.n) : 'Discharge'; }
 function ultiIconoHud(ctx, x, y, s, lista) { const id = (typeof G !== 'undefined' && G && G.ultiId) || 'descarga'; if (id === 'descarga' && typeof ob15Icono !== 'function') return false; const R = ultiDe(id);      /* La Descarga también lleva su dibujo en el HUD y no el rayo genérico */ if (!R) return false;
   ctx.save(); if (!lista) ctx.globalAlpha *= 0.55; ultiIcono(ctx, R, x, y, s); ctx.restore(); return true; }
 function ultiIcono(ctx, R, x, y, s) { if (R && typeof R.icono === 'function') { try { R.icono(ctx, x, y, s); return; } catch (e) { ultiFallo(e); } }
@@ -151,7 +151,7 @@ function u11Corta(m) { if (m.est === 'ataca') { m.est = 'vive'; m.q = 0; m.cd = 
 // Lo que una ulti no toca. Sin carga ni color solo siente la débil, salvo que la ulti la lleve (aNeutrino, la Supernova)
 const u11Pasa = (U, m) => !U.aNeutrino && (m.t === 'neutrino' || (typeof soloDebil === 'function' && soloDebil(m)));
 function u11Dana(U, m, d, col, f) { if (!u11Vivo(m) || !(d > 0)) return 0; let q = d;
-  if (u11Pasa(U, m)) { if (G.t - (m.tNo || -9) > 0.6) { m.tNo = G.t; texto(m.x, m.y + 0.6, 'lo atraviesa', [0.6, 0.66, 0.75]); } return 0; }      /* Neutrino, mensajero y Z. Sin carga ni color solo lo toca la débil */
+  if (u11Pasa(U, m)) { if (G.t - (m.tNo || -9) > 0.6) { m.tNo = G.t; texto(m.x, m.y + 0.6, 'it goes through', [0.6, 0.66, 0.75]); } return 0; }      /* Neutrino, mensajero y Z. Sin carga ni color solo lo toca la débil */
   if (u11Jefe(m)) { q *= ULTI_JEFE_K; const mx = ultiVidaJefe(m), cap = mx * (U.capJefe || 0.12); U.dJ = U.dJ || {}; const ya = U.dJ.jefe || 0; q = Math.min(q, cap - ya); if (q <= 0) return 0; U.dJ.jefe = ya + q; }      /* El tope es de la barra entera del jefe, sume los cuerpos que sume */
   m.hp -= q; if (q >= 4) m.golpe = 0.12; if (typeof numero === 'function') numero(m, q, col || BLANCO); else texto(m.x, m.y, String(Math.round(q)), col || BLANCO);
   if (m.hp <= 0 && !m.muerto) mata(m, f === undefined ? 3 : f); return q; }
@@ -170,8 +170,6 @@ function u11PintaChispas(arr) { for (const p of arr) { const u = p.t / p.v, s = 
     if (p.z < 0.05 && p.glow) PIN.mancha(s[0], s[1] + 1, p.glow * 1.4, p.glow * 0.5, c, 0.15 * al, 2); } }
 const u11Suave = (u) => { u = clamp(u, 0, 1); return u * u * (3 - 2 * u); };
 const u11Sale = (u) => 1 - Math.pow(1 - clamp(u, 0, 1), 3);
-// Dónde cae algo a d metros delante del físico, dentro de la sala
-function u11Delante(J, d) { return [clamp(J.x + J.fx * d, -LIM.x + 2, LIM.x - 2), clamp(J.y + J.fy * d, LIM.y0 + 2, LIM.y1 - 2)]; }
 
 // ---------- la interfaz ----------
 // El rango en la banda amarilla del carnet de la taquilla. Si no cabe en una línea, en dos con la banda más alta. Devuelve cuánto creció la banda
@@ -186,28 +184,6 @@ function carreraDorso(ui, C) { const ctx = UI_CTX, c = carreraDe(ui.guarda), r =
   ktx('CAREER', C.x + 18, y, KE.dato, '#1d3f84', 'left'); ktx('Rank ' + r + ' of ' + RANGO_MAX, C.x + C.cw - 18, y, KE.dato, '#5a6478', 'right');
   const bw = C.cw - 36, u = sig ? clamp((c.xp - R.xp) / (sig.xp - R.xp), 0, 1) : 1; ctx.fillStyle = '#d4d9e2'; ctx.fillRect(C.x + 18, y + 18, bw, 8); ctx.fillStyle = R.col; ctx.fillRect(C.x + 18, y + 18, Math.round(bw * u), 8); ctx.fillStyle = 'rgba(0,0,0,0.25)'; ctx.fillRect(C.x + 18, y + 25, Math.round(bw * u), 1);
   ktx(sig ? 'Next ' + sig.n + ' in ' + (sig.xp - c.xp) + ' XP' : 'Top of the ladder. ' + c.xp + ' XP', C.x + 18, y + 31, KE.cuerpo, '#1b2136', 'left'); }
-// En el menú, encima de la mejor noche
-function carreraMenu(g, x, yb, w) { const c = carreraDe(g), r = carreraRango(c.xp), R = RANGOS[r], sig = RANGOS[r + 1], ctx = UI_CTX; yb -= 24;
-  const ew = ketiqueta(R.n.toUpperCase(), x + 2, yb, R.col); const bx = x + ew + 14, bw = Math.max(40, Math.min(110, w - ew - 20)), u = sig ? clamp((c.xp - R.xp) / (sig.xp - R.xp), 0, 1) : 1;
-  ctx.fillStyle = 'rgba(3,5,16,0.7)'; ctx.fillRect(bx, yb + 7, bw, 7); ctx.fillStyle = R.col; ctx.fillRect(bx + 1, yb + 8, Math.round((bw - 2) * u), 5);
-  return yb; }
-// La fila de la ulti en INVENTORY. Las abiertas y la siguiente cerrada como pista
-function carreraFila(g) { const c = carreraDe(g), r = carreraRango(c.xp), L = ultiLista(), ab = L.filter(u => u.rango <= r), sig = L.find(u => u.rango > r); const ops = ab.map(u => u.id); if (sig) ops.push(sig.id);
-  return { f: 5, n: 'ULTIMATE', ops, ulti: true, pinta: (x, ry, w, rh, lw, gap, sel, t) => carreraPintaFila(g, ops, r, x, ry, w, rh, lw, gap, sel, t) }; }
-function carreraPintaFila(g, ops, r, x, ry, w, rh, lw, gap, sel, t) { const ctx = UI_CTX, puesta = carreraUltiPuesta(g), n = ops.length, sw = Math.floor((w - lw - gap) / Math.max(2, n)), corto = sw < 120, vis = g.vistoTaquilla || {};
-  ktx(kancho('ULTIMATE', KE.dato) <= lw - 4 ? 'ULTIMATE' : 'ULT', x, ry + 6, KE.dato, K.amarillo, 'left'); if (!UI_TACTIL && rh >= 40) ktx('Tecla F', x, ry + 26, KE.dato, K.tenue, 'left');
-  ops.forEach((id, k) => { const R = ultiDe(id), sx = x + lw + k * sw, lista = R.rango <= r, es = sel === 'U:' + id, pu = puesta === id, cw = sw - gap / 2;
-    kcaja(sx, ry, cw, rh, { col: es ? 'naranja' : pu ? 'verde' : lista ? 'azul3' : 'apagado', c: 6, sombra: es, arriba: pu ? '#123a3a' : K.panel, abajo: K.panel2 });
-    const l = Math.min(rh - 10, cw - 10), ix = sx + (corto ? Math.round(cw / 2) : 5 + l / 2), iy = ry + 5 + l / 2 + (pu ? Math.round(Math.sin(t * 3) * 1.5) : 0);
-    ctx.save(); if (!lista) ctx.globalAlpha *= 0.25; ultiIcono(ctx, R, ix, iy, l); ctx.restore(); if (!lista) kcandado(ix - 5, iy - 7, K.gris);
-    if (!corto) { const tx = sx + l + 10, nm = R.nc && kancho(R.n, KE.cuerpo) > sx + cw - 8 - tx ? R.nc : R.n; ktx(klineas(lista ? (nm === 'Descarga' ? 'Discharge' : nm) : 'Rank ' + R.rango, sx + cw - 8 - tx, KE.cuerpo)[0], tx, ry + Math.round((rh - 13) / 2), KE.cuerpo, lista ? '#ffffff' : K.tenue, 'left'); }
-    if (pu) { kpoli(sx + cw - 16, ry + 5, 11, 8, 2, 0); ctx.fillStyle = K.verde; ctx.fill(); }
-    if (lista && id !== 'descarga' && !vis['u_' + id]) { ctx.fillStyle = K.amarillo; ctx.beginPath(); ctx.arc(sx + cw - 5, ry + rh - 6, 4, 0, 6.2832); ctx.fill(); }
-    kzona('ulti_' + id, sx, ry, sw, rh, 'ulti:' + id); }); }
-// La línea de abajo cuando miras una ulti. Devuelve true si la pintó
-function carreraInfo(sel, x, yy, w, fondo, nf) { if (typeof sel !== 'string' || !sel.startsWith('U:')) return false; const R = ultiDe(sel.slice(2)); if (!R) return false; const g = UI_GU(), r = carreraRango(carreraDe(g).xp);
-  const nl = Math.max(1, Math.min(2, Math.floor((fondo - yy) / 16))), txt = (R.id === 'descarga' ? 'Beam Discharge' : R.n) + '. ' + (R.ficha || []).join(' ') + (R.rango > r ? ' Unlocks at rank ' + R.rango + ', ' + RANGOS[R.rango].n + '.' : '');
-  klineas(txt, w, KE.cuerpo).slice(0, nl).forEach((l, i) => ktx(l, x, yy + i * 16, KE.cuerpo, i === 0 ? K.hielo : K.gris, 'left')); return true; }
 // Los botones de la carrera. Devuelve true si la acción era suya
 function carreraAccion(a, ui, g, guarda) {
   if (ui.ascenso && /^f_/.test(a)) return true;      // con la escena delante, el final no se toca
@@ -278,7 +254,4 @@ function ucarreraChip(ui) { const F = ui.carreraFin, ctx = UI_CTX, ed = ui.t - (
 
 // ---------- para probar desde la consola ----------
 if (typeof window !== 'undefined') {
-  window.__ulti = (id) => { if (!ultiDe(id)) return 'no existe ' + id; G.ultiId = id; G.J.ulti = 1; return id; };
-  window.__xp = (n) => { const g = window.UI && UI.guarda; if (!g) return null; const c = carreraDe(g); c.xp = Math.max(0, c.xp + (+n || 0)); return [c.xp, carreraRango(c.xp)]; };
-  window.__ascenso = (a) => { const g = window.UI && UI.guarda; if (!g) return null; const c = carreraDe(g), de = clamp((a || 2) - 1, 1, RANGO_MAX - 1); a = de + 1; c.xp = Math.max(c.xp, RANGOS[a].xp); c.visto = a; UI.ascenso = { de, a, nuevas: ultiLista().filter(u => u.rango === a), t0: null }; return a; };
 }

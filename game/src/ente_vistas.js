@@ -3,7 +3,6 @@
 // (225, 270 y 315) son las de 135, 90 y 45 en espejo con esp, que el pintor ya sabe hacer. Los cuadros se llaman <pre>_v<vista>_<estado><i>.
 // Ojo. El físico (fisico_<g8>_*) usa 0 de frente. Los entes usan 0 de espalda, como un rumbo de brújula (0 arriba en la pantalla).
 // Aquí vive lo común. dirElige escoge la dirección con histéresis, dirCuadro da el cuadro con su espejo y su respaldo,
-// kitVistasLista dice qué hornear, enteVistasQA lo comprueba y enteHojaDir8 pinta la hoja de las ocho direcciones.
 'use strict';
 
 const VISTAS = [0, 45, 90, 135, 180];
@@ -16,8 +15,6 @@ function dirRumbo(dx, dy) { const se = (typeof M !== 'undefined' && M && M.SE) |
 const dir45 = (g) => ((Math.round(g / 45) * 45) % 360 + 360) % 360;
 // La vista dibujada y el espejo de un rumbo de ocho
 function dirVista(g) { g = dir45(g); return g <= 180 ? { v: g, esp: false } : { v: 360 - g, esp: true }; }
-// El vector de pantalla de un rumbo, para mover ojos, brillos y estelas por código (x a la derecha, y hacia abajo)
-function dirVec(g) { const r = g * Math.PI / 180; return { x: Math.sin(r), y: -Math.cos(r) }; }
 
 // Escoge la dirección de un monstruo y la guarda en m.d8 = { g, t, lr, vx, vy }.
 // o.dx, o.dy fuerzan el paso (por ejemplo hacia el objetivo al atacar). Si no, sale de lo que se ha movido desde el último cuadro, suavizado.
@@ -67,61 +64,4 @@ function dirCuadro(V, g, st, i, viejo, lr) {
   if (V) { const f = dirNombre(V.pre, v, st, ii, n); if (fr[f]) return { f, esp, v, g, resp: false };
     const l = V.lado || 90, f2 = dirNombre(V.pre, l, st, ii, n); if (fr[f2]) return { f: f2, esp: g > 180 || ((g === 0 || g === 180) && lr < 0), v: l, g, resp: true }; }
   return { f: viejo, esp: lr < 0, v: null, g, resp: true };
-}
-// Lo de siempre en una llamada, para un monstruo de la sala. Elige la dirección (o la pasa o.g) y da el cuadro
-function dirSala(m, V, st, i, viejo, o) { const g = o && o.g !== undefined ? o.g : dirElige(m, o); const C = dirCuadro(V, g, st, i, viejo, (m.d8 && m.d8.lr) || (m.esp ? -1 : 1)); m.esp = C.esp; return C; }
-
-// ===================== hornear =====================
-// La lista de cuadros que pide un ente para sus vistas. El ente declara en su ente2
-//   vistas: { pre, v: [0, 45, 90, 135, 180], n: { q: 1, m: 8, a: 10 }, lado: 90, hornea(v, st, i) { return { e, te, t, extra } } }
-// y juego/ente_vistas.mjs hornea cada uno con kitCrudo en sus pases (color, emisión y normales), con o.vista = v.
-function kitVistasLista(id) {
-  const F = enteDatos(id), V = F && F.vistas; if (!V || typeof V.hornea !== 'function') return [];
-  const out = []; for (const v of V.v || VISTAS) for (const st in (V.n || {})) for (let i = 0; i < V.n[st]; i++) { const h = V.hornea(v, st, i); if (!h) continue;
-    out.push({ clave: dirNombre(V.pre, v, st, i, V.n[st]), v, st, i, e: h.e, te: h.te, t: h.t === undefined ? h.te : h.t, extra: h.extra || {} }); }
-  return out;
-}
-
-// ===================== calidad =====================
-// La comprobación de vistas. ok si tiene sus cinco vistas con todos sus cuadros, o si declara menos con su porque y lo que reacciona a la dirección.
-// falla si no declara vistas, si le falta algún cuadro o si declara menos sin decir por qué. revisar si dos vistas distintas salen iguales sin declararlo.
-function enteVistasQA(id) {
-  const F = enteDatos(id), V = F && F.vistas, fr = (typeof M !== 'undefined' && M && M.frames) || {};
-  if (!V) return { estado: 'falla', detalle: 'No declara vistas. Sin ocho direcciones sale siempre de lado.', cuadros: 0 };
-  const lista = V.v || VISTAS, faltan = [], menos = VISTAS.filter(v => !lista.includes(v)); let n = 0;
-  for (const v of lista) for (const st in (V.n || {})) for (let i = 0; i < V.n[st]; i++) { const k = dirNombre(V.pre, v, st, i, V.n[st]); n++; if (!fr[k]) faltan.push(k); }
-  const p = []; if (!Object.keys(V.n || {}).length) p.push('vistas sin estados (n)'); if (faltan.length) p.push('faltan ' + faltan.length + ' cuadros en el atlas, como ' + faltan.slice(0, 3).join(', '));
-  if (menos.length && !(V.porque && V.reacciona)) p.push('declara ' + lista.length + ' vistas y no dice porque ni reacciona');
-  // dos vistas que salen iguales sin declararlo (comparten sitio en el atlas)
-  const iguales = []; if (!faltan.length && !V.iguales) for (const st in (V.n || {})) { const a = fr[dirNombre(V.pre, lista[0], st, 0, V.n[st])]; for (const v of lista.slice(1)) { const b = fr[dirNombre(V.pre, v, st, 0, V.n[st])]; if (a && b && a.x === b.x && a.y === b.y && (a.p || 0) === (b.p || 0)) iguales.push(st + ' ' + lista[0] + '=' + v); } }
-  const estado = p.length ? 'falla' : iguales.length ? 'revisar' : 'ok';
-  const det = p.length ? p.join('. ') + '.' : (lista.length === 5 ? 'Cinco vistas' : !menos.length ? lista.length + ' vistas dibujadas (' + lista.join(', ') + '), sin espejo' : lista.length + ' vistas (' + lista.join(', ') + '). ' + V.porque + ' Reacciona con ' + V.reacciona) + '. ' + n + ' cuadros ' + V.pre + '_v*.' + (iguales.length ? ' Salen iguales ' + iguales.join(', ') + '.' : '');
-  return { estado, detalle: det, cuadros: n, faltan, vistas: lista };
-}
-
-// La hoja de las ocho direcciones. Arriba la rosa (el ente en sus ocho rumbos alrededor de un centro). Debajo una columna por rumbo
-// y una fila por cuadro de cada estado, con el espejo hecho como en la sala. En rojo lo que cae en un respaldo.
-function enteHojaDir8(id, o) {
-  o = o || {}; const F = enteDatos(id), V = F && F.vistas, fr = M.frames, e = o.escala || 2, G8 = [0, 45, 90, 135, 180, 225, 270, 315];
-  const filas = []; if (V) for (const st in V.n) for (let i = 0; i < V.n[st]; i++) filas.push([st, i]);
-  const viejo = o.viejo || (V ? dirNombre(V.pre, V.lado || 90, Object.keys(V.n)[0], 0, V.n[Object.keys(V.n)[0]]) : id + '_m0');
-  let mw = 30, mh = 30; for (const [st, i] of filas) for (const g of G8) { const C = dirCuadro(V, g, st, i, viejo, 1), f = fr[C.f]; if (f) { mw = Math.max(mw, f.w); mh = Math.max(mh, f.h); } }
-  const cw = mw * e + 16, ch = mh * e + 12, W = 120 + 8 * cw, rosa = Math.max(360, mh * e * 4.2), H = 90 + rosa + filas.length * ch + 30, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
-  x.fillStyle = '#050818'; x.fillRect(0, 0, W, H); x.imageSmoothingEnabled = false;
-  const Q = enteVistasQA(id); kitTx(x, (F ? F.n : id).toUpperCase() + '. EIGHT DIRECTIONS', 20, 36, 22, '#ffffff', 'left', 'Goldman');
-  kitTx(x, 'vistas ' + Q.estado + '. ' + Q.detalle, 20, 62, 13, QA_COL[Q.estado] || '#e0fbff');
-  const pinta = (C, cx, pie, k) => { const f = fr[C.f]; if (!f) return; x.save(); x.translate(Math.round(cx), Math.round(pie)); x.scale(C.esp ? -k : k, k); x.drawImage(atlasImg(f), f.x, f.y, f.w, f.h, -f.px, -f.py, f.w, f.h); x.restore(); };
-  // la rosa
-  { const cx = W / 2, cy = 90 + rosa / 2, R = rosa * 0.36, st0 = V ? Object.keys(V.n).find(s => s === 'm') || Object.keys(V.n)[0] : 'm';
-    x.strokeStyle = '#22307a'; x.lineWidth = 2; x.beginPath(); x.ellipse(cx, cy, R, R * 0.85, 0, 0, 6.2832); x.stroke();
-    for (const g of G8) { const d = dirVec(g), C = dirCuadro(V, g, st0, 0, viejo, 1), px = cx + d.x * R, py = cy + d.y * R * 0.85 + mh * e * 0.45;
-      x.strokeStyle = '#3a4a9a'; x.beginPath(); x.moveTo(cx + d.x * 18, cy + d.y * 15); x.lineTo(cx + d.x * 40, cy + d.y * 34); x.stroke(); pinta(C, px, py, e);
-      kitTx(x, g + (C.esp ? ' esp' : '') + (C.resp ? ' resp' : ''), px, py + 16, 13, C.resp ? '#ff5a4a' : '#9aa6d6', 'center'); }
-    kitTx(x, 'moving', cx, cy + 5, 13, '#9aa6d6', 'center'); }
-  // la tabla
-  let Y = 90 + rosa; G8.forEach((g, j) => kitTx(x, String(g), 120 + j * cw + cw / 2, Y + 4, 14, '#ffd23a', 'center', 'Goldman')); Y += 14;
-  for (const [st, i] of filas) { kitTx(x, st + (V.n[st] === 1 ? '' : i), 20, Y + ch * 0.6, 14, '#ffffff', 'left', 'Goldman');
-    G8.forEach((g, j) => { const C = dirCuadro(V, g, st, i, viejo, 1); x.fillStyle = C.resp ? '#3a0c14' : '#0a1238'; x.fillRect(120 + j * cw + 2, Y, cw - 4, ch - 4); pinta(C, 120 + j * cw + cw / 2, Y + ch - 10, e); });
-    Y += ch; }
-  return c.toDataURL('image/png');
 }
